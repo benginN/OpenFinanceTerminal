@@ -1,0 +1,11 @@
+/* Yıllık rapor karşılaştırması. Listenin adı ve soldaki çizginin biçimi (düz: eklenen, kesik: çıkarılan) yeter; aynı kalan cümleler de görünüyorsa eklenenin altı, çıkarılanın üstü çizilir. */
+.fk{display:grid;gap:10px;max-width:110ch;line-height:1.6}
+.fk section{border-left:3px solid var(--s1);padding:1px 0 1px 11px}.fk section[data-yon="-1"]{border-left-color:var(--s2);border-left-style:dashed}
+.fk h4{margin:0 0 3px;font-size:1em;font-weight:600;color:var(--ink);overflow-wrap:anywhere}.fk p{margin:0 0 6px;color:var(--ink);overflow-wrap:anywhere}.fk p:last-child{margin-bottom:0}
+.fk ins,.fk del{text-decoration:none;color:var(--ink)}
+.fk-k ins,.fk-s ins{text-decoration:underline;text-decoration-color:var(--s1);text-decoration-thickness:1px;text-underline-offset:3px}
+.fk-k del,.fk-s del{text-decoration:line-through;text-decoration-color:var(--s2);color:var(--ink2)}
+.fk-a{color:var(--ink3)}.fk-g{color:var(--link);padding:0 5px;border:1px solid var(--line2);line-height:1.2}
+.fk-y{color:var(--accent);font-weight:600;margin-right:7px}
+.fk mark{background:var(--sel);color:var(--accent);padding:0 1px}
+.fk-s{border-bottom:1px solid var(--line);padding-bottom:8px;color:var(--ink2)}.fk-s:last-child{border:0}

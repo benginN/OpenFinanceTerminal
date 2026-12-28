@@ -1,0 +1,17 @@
+/* Veri kaynaklarının seçimi ve listesi (web/js/ui/kaynaksec.js), örnek veri şeridi (web/js/ui/ornek.js) */
+.kyk{border:1px solid var(--accent);background:var(--panel);padding:12px 14px;max-width:1180px}
+.kyb{font-size:1.2em;color:var(--ink)}.kyk p{margin:5px 0 0;color:var(--ink2);max-width:110ch}.kyk p.mute{color:var(--ink3)}.kyk code{color:var(--accent);font:inherit}
+.kyt{margin-top:11px;padding-top:9px;border-top:1px solid var(--line)}.kyt>label{display:flex;gap:7px;align-items:center;cursor:pointer}.kyt>label .mute{font-size:.92em}
+.kyt details{margin-top:6px}.kyt summary{color:var(--link);cursor:pointer;width:max-content}
+.kyk ul,.kyg ul{list-style:none;margin:6px 0 0;padding:0}
+.kys{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,1fr);gap:1px 14px;padding:4px 0;border-bottom:1px solid var(--grid);align-items:start}
+.kys label{display:flex;gap:7px;align-items:baseline;cursor:pointer;color:var(--ink)}.kys label input{align-self:center;flex:none;margin:0}.kys b{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.kys span{color:var(--ink2);display:block}.kys small{color:var(--ink3);font-size:.94em;display:block;max-width:110ch}.kys small a{color:var(--link)}.kys em{font-style:normal;color:var(--warn)}
+.kys.yok label{cursor:default;color:var(--ink3)}
+.kyr{font-style:normal;flex:none;width:1.1em;text-align:center;font-size:.85em}.kyr[data-r=yesil]{color:var(--good)}.kyr[data-r=sari]{color:var(--warn)}.kyr[data-r=kirmizi]{color:var(--bad)}
+.kyg{border:0;margin:12px 0 0;padding:0;min-width:0}.kyg legend{padding:0;color:var(--ink2);font-weight:600;display:flex;gap:6px;align-items:baseline}
+.kyd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.kyd .bt{height:28px;padding:0 14px}
+#orn{display:flex;gap:4px 14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:3px 10px;background:var(--warn);color:#0a0a0a;font-size:.95em;line-height:1.5}
+#orn b{letter-spacing:.06em}#orn button{border:1px solid currentColor;padding:0 10px;height:22px;line-height:20px;background:transparent;color:inherit;font-weight:600;cursor:pointer}#orn button:hover{background:#0a0a0a;color:#fff}
+:root[data-theme=acik] #orn{background:#ffd873}
+@container (max-width:560px){.kys{grid-template-columns:minmax(0,1fr)}.kys label{padding:4px 0}.kys div{padding-left:22px}.kyd .bt{height:38px;flex:1 1 100%}}

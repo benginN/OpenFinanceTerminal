@@ -1,0 +1,136 @@
+OpenFinanceTerminal
+Copyright (C) 2026 bengin and the OpenFinanceTerminal contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. It is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY. The full text is in the file LICENSE.
+
+The license covers the code. It gives you no rights to the data the program
+downloads; that data belongs to its sources.
+
+
+BUNDLED OPEN SOURCE COMPONENTS
+
+TradingView Lightweight Charts(tm) 5.4.0
+  Copyright (c) 2026 TradingView, Inc. https://www.tradingview.com/
+  Apache License 2.0. Text: web/vendor/lightweight-charts.LICENSE
+  Location: web/vendor/lightweight-charts.js (single-file release build,
+  unmodified; includes TradingView's fancy-canvas library in compiled form)
+  Attribution: the link in the corner of every price chart, and the end of the
+  HELP screen
+
+IBM Plex Mono 2.3
+  Copyright 2017 IBM Corp. All rights reserved.
+  SIL Open Font License 1.1. Text: web/fonts/LICENSE
+  Location: web/fonts/ (Latin and extended Latin subsets, woff2)
+
+Mozilla root certificate list, 3 December 2026
+  https://curl.se/docs/caextract.html
+  Mozilla Public License 2.0. https://mozilla.org/MPL/2.0/
+  Location: bt/vendor/cacert.pem (unmodified)
+
+FinanceDatabase (downloaded while the program runs; its data is not in this
+  repository) https://github.com/JerBouma/FinanceDatabase, MIT License
+  Names, countries, sectors and short descriptions of companies around the
+  world; names, issuers and classes of exchange-traded funds. The files
+  bt/sources/findb.py, bt/sources/findb_etf.py and config/borsa_ek.csv use its
+  sector, industry and fund class names.
+
+CPython (only if the launcher downloads it; not in this repository)
+  Python Software Foundation License. The python-build-standalone distribution,
+  https://github.com/astral-sh/python-build-standalone
+  Location: runtime/
+
+
+FILES UNDER ANOTHER LICENSE
+
+config/dunya_endeks_ad.csv
+  Company names as they appear in the Wikipedia pages listing the members of
+  world indices, matched to ticker codes. Wikipedia contributors, CC BY-SA 4.0,
+  https://creativecommons.org/licenses/by-sa/4.0/. Changed: only names that
+  could not be matched by themselves were kept, and a ticker code was added.
+  This file stays under CC BY-SA 4.0 and is not covered by the AGPL.
+
+
+DATA SOURCES
+
+The program connects to publicly accessible pages and services from each
+user's own computer. Downloaded data stays only on that computer (data/); it
+is not in this repository and is not published. The rights to the data belong
+to its sources, and their terms apply to any use beyond your own.
+The full list of addresses, with a link to each site's terms, is in README.md.
+
+DATA SOURCES: REQUIRED CREDITS
+
+Source: Borsa İstanbul A.Ş.
+Source: Public Disclosure Platform (KAP), Türkiye.
+Source: CBRT Electronic Data Delivery System (EVDS). Translations into
+  languages other than Turkish and English are not official.
+Source: Central Bank of the Republic of Türkiye (CBRT).
+Source: Turkish Statistical Institute (TurkStat).
+Source: TEFAS, Takasbank.
+Source: ECB statistics. Derived figures are calculated by this program.
+Source: Board of Governors of the Federal Reserve System. U.S. government
+  data.
+Source: U.S. Securities and Exchange Commission (EDGAR). U.S. government data.
+Source: U.S. Commodity Futures Trading Commission. U.S. government data.
+Source: World Bank, World Development Indicators. CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/. Rankings, medians and
+  similarity scores are calculated by this program.
+Source: International Monetary Fund, World Economic Outlook.
+  https://www.imf.org/en/About/copyright-and-terms
+Crypto market data: Binance. CC BY-NC-SA 4.0, non-commercial use only,
+  https://creativecommons.org/licenses/by-nc-sa/4.0/.
+Powered by CoinGecko. https://www.coingecko.com
+Index membership lists: Wikipedia contributors, CC BY-SA 4.0,
+  https://creativecommons.org/licenses/by-sa/4.0/. The page and its revision
+  date are shown on screen; lists are matched to ticker codes.
+Company and fund directory: FinanceDatabase by Jeroen Bouma, MIT License.
+  https://github.com/JerBouma/FinanceDatabase
+(c) 2026 Federal Reserve Bank of New York. Content from the New York Fed
+  subject to the Terms of Use at newyorkfed.org.
+Source: U.S. Department of the Treasury. U.S. government data.
+Source: Bank of England.
+(c) Bundesanstalt für Finanzdienstleistungsaufsicht, www.bafin.de
+Source: Finansinspektionen, Sweden.
+Source: Autorité des marchés financiers through data.gouv.fr. Licence Ouverte
+  2.0.
+Source: Finanstilsynet, Norway.
+Source: Takasbank.
+Source: Capital Markets Board of Türkiye.
+Headlines: BBC News, The New York Times and The Guardian, through their public
+  RSS feeds.
+Source: U.S. Bureau of Economic Analysis. U.S. government data.
+
+All product and company names are trademarks of their owners. They are used
+here only to identify a data source. No affiliation or endorsement is implied.
+
+
+LISTS PREPARED BY HAND (config/)
+
+kaynaklar.csv: the sites the program can read, what their terms say and when
+  they were last read.
+tufe.csv: monthly values of the Turkish consumer price index (2003=100),
+  Turkish Statistical Institute.
+borsa_ek.csv: stocks missing from the company directory; sector names follow
+  the classification of FinanceDatabase.
+takvim.csv: Turkish names of the events in the economic calendar, and the
+  meeting days announced by the Turkish central bank.
+sec_cik.csv: company numbers at the U.S. SEC (U.S. government data).
+sermaye_ek.csv: capital changes verified from KAP filings.
+unluler.csv: SEC filer numbers of the well-known investors whose portfolios are
+  shown, with their short names (U.S. government data).
+dunya_endeks_ad.csv: see "FILES UNDER ANOTHER LICENSE" above.
+toplanti.csv: rate-meeting days announced by the Fed, the ECB, the Bank of
+  England and the Turkish central bank on their own pages; every row carries
+  the address of the page.
+faizanket.csv: quartiles of the rate question in the New York Fed's Survey of
+  Market Expectations (since 2023) and the ECB's Survey of Monetary Analysts
+  (since 2021), compiled from the survey files.
+sec_onceki.csv: old SEC filer numbers of companies whose registration moved to
+  a new entity, compiled by hand from the SEC's public index.
+The other lists (borsalar, borsa_cift, dunya, dunya_endeks, etf, ulkeler,
+endeksler, seriler, adlar, sektor_ek) were prepared for this project. They
+hold names, codes, classifications and short descriptions, and no prices.

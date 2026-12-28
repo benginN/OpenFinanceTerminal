@@ -1,0 +1,50 @@
+/* Durum renkleri: artış/azalış ayarından bağımsızdır. Üçü de kırmızı-yeşil renk körlüğünde birbirinden ayrılır; yine de her yerde simge ve sözcükle birlikte kullanılır. */
+:root{--d-yesil:#46b37c;--d-sari:#fdcd5c;--d-kirmizi:#d3162f;--d-gri:#7d7d7d}
+:root[data-theme=gece]{--d-kirmizi:#e0283e;--d-gri:#718097}
+:root[data-theme=acik]{--d-yesil:#1b6a42;--d-sari:#b37905;--d-kirmizi:#c40a0a;--d-gri:#7a7a7a}
+.ik[data-r=yesil],.d-yesil::first-letter{color:var(--d-yesil)}.ik[data-r=sari],.d-sari::first-letter{color:var(--d-sari)}.ik[data-r=kirmizi],.d-kirmizi::first-letter{color:var(--d-kirmizi)}.ik[data-r=gri],.d-gri::first-letter{color:var(--d-gri)}
+.ik{display:inline-block;width:1.15em;text-align:center;font-weight:700}
+
+/* Üst çubuktaki ışık */
+#stat .ld{display:inline-flex;align-items:center;gap:4px;min-width:24px;height:24px;justify-content:center;font-weight:600;color:var(--ink)}
+#stat .ld .ik{font-size:1.15em}#stat .ld:hover{background:var(--raise2)}
+
+/* Hüküm */
+.dh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start;background:var(--raise);border:1px solid var(--line);border-left:5px solid var(--d-gri);padding:10px 14px 11px;margin:2px 0 10px}
+.dh[data-r=yesil]{border-left-color:var(--d-yesil)}.dh[data-r=sari]{border-left-color:var(--d-sari)}.dh[data-r=kirmizi]{border-left-color:var(--d-kirmizi)}
+.dl{font-size:2em;line-height:1.1;font-weight:700;color:var(--d-gri)}[data-r=yesil]>.dl{color:var(--d-yesil)}[data-r=sari]>.dl{color:var(--d-sari)}[data-r=kirmizi]>.dl{color:var(--d-kirmizi)}
+.dh h2{margin:0;font-size:1.45em;font-weight:700;line-height:1.35;overflow-wrap:anywhere}.dh p{margin:2px 0 7px;color:var(--ink2);max-width:110ch}
+.dsay{display:flex;flex-wrap:wrap;gap:2px 18px}.dg{display:grid;gap:4px;justify-items:end;text-align:right;max-width:240px}.dg .pr{width:150px;margin:0}
+.dg .bt:disabled,.dq .bt:disabled{opacity:1;background:var(--raise2);color:var(--ink2);border-color:var(--line2);cursor:default;filter:none}
+
+/* İlgilenilecekler */
+.dk{display:grid;gap:8px;margin-bottom:10px}.dk:empty{display:none}
+.dq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 9px;border:1px solid var(--line);border-left:5px solid var(--d-sari);padding:6px 10px 7px}.dq[data-r=kirmizi]{border-left-color:var(--d-kirmizi)}
+.dq h3{margin:0;font-size:1em;font-weight:600}.dq h3 small{color:var(--ink2);font-weight:400}.dq p{margin:0;max-width:120ch;overflow-wrap:anywhere}.dq p b{font-weight:500;color:var(--ink2)}
+
+/* Satırlar */
+.dt{margin-bottom:4px}.dt td{text-align:left;white-space:normal;vertical-align:top;padding:2px 7px}.dt th{text-align:left}.dt .di{width:22px;padding-right:0}.dt .dad{min-width:230px}
+.da{font-weight:500;text-align:left;color:var(--ink)!important}.da::after{content:" ›";color:var(--ink3)}.da[aria-expanded=true]::after{content:" ⌄"}.da:hover{color:var(--accent)!important;text-decoration:none!important}
+.dn{color:var(--ink2);margin-left:9px}.dt .ds1,.dt .ds3{white-space:nowrap;color:var(--ink2)}.dt .ds2{color:var(--ink2);max-width:46ch}.dt .ds4{width:252px}.dt .dd1{text-align:right;white-space:nowrap;width:92px}
+.dgr th{color:var(--accent);background:var(--raise);font-weight:600;border-bottom:1px solid var(--line);cursor:default;padding-top:3px;padding-bottom:3px}.dgr small{color:var(--ink2);font-weight:400;margin-left:6px}
+.ds{display:block;width:238px;height:18px;shape-rendering:crispEdges}.ds .c-y{fill:var(--d-yesil)}.ds .c-s{fill:var(--d-sari)}.ds .c-r{fill:var(--d-kirmizi)}.ds .c-n{fill:var(--d-gri)}.ds .c-b,.ds .c-k{fill:var(--line2)}
+.db:disabled{color:var(--ink3);cursor:default;text-decoration:none!important}
+.dd td{background:var(--raise);padding:6px 10px 8px 29px!important}.dd dl{margin:0;display:grid;gap:1px}.dd dl>div{display:grid;grid-template-columns:20ch minmax(0,1fr);gap:0 10px}.dd dt{color:var(--ink2)}.dd dd{margin:0;max-width:110ch;overflow-wrap:anywhere}
+
+/* Dünya borsaları */
+.dbt>td{padding:4px 7px 8px!important}.dbt:hover td{background:none!important}.dbr h4{margin:5px 0 3px;font-size:.93em;font-weight:500;color:var(--ink2)}.dbr h4 small{color:var(--ink3);font-weight:400}
+.dbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px}
+.bo{display:grid;grid-template-columns:auto minmax(0,1fr) auto 4ch;gap:0 5px;align-items:baseline;min-height:24px;padding:2px 6px;background:var(--raise);border:1px solid transparent;color:var(--ink)}.bo:hover{border-color:var(--accent);text-decoration:none}
+.bo b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bo span:last-child{text-align:right}.bo[data-r=sari]{border-color:var(--d-sari)}.bo[data-r=kirmizi]{border-color:var(--d-kirmizi)}
+
+@container (min-width:1200px){.dt .ds2{min-width:34ch}}
+@container (max-width:980px){.dn{display:block;margin-left:0}}
+@container (max-width:760px){
+  .dh{grid-template-columns:auto minmax(0,1fr);padding:9px 10px}.dg{grid-column:1/-1;justify-items:stretch;text-align:left;max-width:none}.dg .pr{width:100%}.dl{font-size:1.6em}.dh h2{font-size:1.25em}
+  .dq{grid-template-columns:auto minmax(0,1fr)}.dq>.bt{grid-column:2;justify-self:start;margin-top:4px}
+  .dt,.dt tbody{display:block}.dt thead{display:none}.dt tr.dgr,.dt tr.dd,.dt tr.dbt{display:block}.dt tr:is(.dgr,.dd,.dbt)>*{display:block}
+  .dt tr.r{display:grid;grid-template-columns:22px minmax(0,1fr) auto;border-bottom:1px solid var(--grid);padding:5px 0}.dt tr.r td{border:0;padding:1px 4px}
+  .dt .di{grid-row:1}.dt .dad{grid-column:2;min-width:0}.dt .dd1{grid-column:3;grid-row:1;width:auto}.dt :is(.ds1,.ds2,.ds3){grid-column:2/-1;font-size:.93em}.dt :is(.ds1,.ds2,.ds3):empty,.dt .ds4:empty{display:none}.dt :is(.ds1,.ds2,.ds3)::before{content:attr(data-l) ": ";color:var(--ink3)}
+  .dt .ds4{grid-column:2/-1;width:auto}.ds{width:100%}.db{min-height:30px;padding:0 4px}.dd td{padding-left:26px!important}.dd dl>div{grid-template-columns:minmax(0,1fr)}
+  .bo{min-height:34px;padding:5px 7px}.dbg{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}.bo span:last-child{display:none}.bo{grid-template-columns:auto minmax(0,1fr) auto}
+}

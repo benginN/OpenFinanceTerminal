@@ -1,0 +1,13 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Title,Transaction History
+Summary,Header,Field Name,Field Value
+Summary,Data,Base Currency,EUR
+Transaction History,Header,Date,Account,Description,Transaction Type,Symbol,Quantity,Price,Price Currency,Gross Amount ,Commission,Net Amount
+Transaction History,Data,2026-10-01,U***0000,APPLE INC,Buy,AAPL,10.0,110.0,USD,-1000.0,-0.9090909,-1000.9090909
+Transaction History,Data,2026-06-01,U***0000,SAP SE,Buy,SAP,2.0,180.0,EUR,-360.0,-3.0,-363.0
+Transaction History,Data,2026-11-12,U***0000,AAPL(US0378331005) Cash Dividend USD 0.26 per Share (Ordinary Dividend),Dividend,AAPL,-,-,-,2.4,-,2.4
+Transaction History,Data,2026-11-12,U***0000,AAPL(US0378331005) Cash Dividend USD 0.26 per Share - US Tax,Foreign Tax Withholding,AAPL,-,-,-,-0.36,-,-0.36
+Transaction History,Data,2026-05-29,U***0000,Electronic Fund Transfer,Deposit,-,-,-,-,2000.0,-,2000.0
+Transaction History,Data,2026-10-01,U***0000,Net Amount in Base from Forex Trade: 100 EUR.USD,Forex Trade Component,EUR.USD,100.0,1.1,USD,0.01,-,0.01
+Transaction History,Data,2026-11-30,U***0000,FX Translations P&L,Adjustment,-,-,-,-,0.55,-,0.55
+Transaction History,Data,2026-07-03,U***0000,EUR Credit Interest for Jun-2026,Credit Interest,-,-,-,-,1.3,-,1.3

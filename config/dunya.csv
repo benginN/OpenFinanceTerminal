@@ -1,0 +1,296 @@
+# Dünya enstrümanları. Satır ekleyebilir ya da silebilirsin; program açılışta okur.
+# kod;ad;tür;grup;kaynak;para;ondalık;yedek;getiri
+# getiri: T, dağıtılan temettüyü de sayan endeks (DAX gibi); boşsa yalnız fiyat endeksi
+# tür: W endeks, FX döviz, CMD emtia, RT faiz, CRY kripto, US ABD menkulü
+# yedek: uzun geçmiş ve kaynak düşünce kullanılır (fred:SERİ, ecb:EUR/USD, evds:SERİ)
+# kaynak: CNBC sembolü | yh:Yahoo kodu | bin:Binance çifti | =ifade (diğer kodlardan hesaplanır)
+SPX;S&P 500;W;Amerika;.SPX;USD;2;fred:SP500
+NDX;Nasdaq 100;W;Amerika;.NDX;USD;2;fred:NASDAQ100
+IXIC;Nasdaq Bileşik;W;Amerika;.IXIC;USD;2;fred:NASDAQCOM
+DJI;Dow Jones;W;Amerika;.DJI;USD;2;fred:DJIA
+RUT;Russell 2000;W;Amerika;.RUT;USD;2;
+SPXEW;S&P 500 eşit ağırlık;W;Amerika;.SPXEW;USD;2;
+SOX;Filadelfiya yarı iletken;W;Amerika;.SOX;USD;2;
+BKX;KBW bankalar;W;Amerika;.BKX;USD;2;
+DJT;Dow ulaştırma;W;Amerika;.DJT;USD;2;
+MID;S&P MidCap 400;W;Amerika;.MID;USD;2;
+SML;S&P SmallCap 600;W;Amerika;.SPCY;USD;2;
+SPTSX;Kanada TSX;W;Amerika;.GSPTSE;CAD;2;
+TSX60;Kanada TSX 60;W;Amerika;.SPTSE;CAD;2;
+IBOV;Brezilya Bovespa;W;Amerika;.BVSP;BRL;0;;T
+MEXBOL;Meksika IPC;W;Amerika;.MXX;MXN;0;
+COLCAP;Kolombiya COLCAP;W;Amerika;.COLCAP;COP;2;
+ES1;S&P 500 vadeli;W;Vadeli;@SP.1;USD;2;
+NQ1;Nasdaq 100 vadeli;W;Vadeli;@ND.1;USD;2;
+YM1;Dow Jones vadeli;W;Vadeli;@DJ.1;USD;0;
+SX5E;Euro Stoxx 50;W;Avrupa;.STOXX50E;EUR;2;
+SXXP;Stoxx Europe 600;W;Avrupa;.STOXX;EUR;2;
+DAX;Almanya DAX;W;Avrupa;.GDAXI;EUR;2;;T
+UKX;İngiltere FTSE 100;W;Avrupa;.FTSE;GBP;2;
+UKM;İngiltere FTSE 250;W;Avrupa;.FTMC;GBP;2;
+CAC;Fransa CAC 40;W;Avrupa;.FCHI;EUR;2;
+FTSEMIB;İtalya FTSE MIB;W;Avrupa;.FTMIB;EUR;2;
+IBEX;İspanya IBEX 35;W;Avrupa;.IBEX;EUR;2;
+AEX;Hollanda AEX;W;Avrupa;.AEX;EUR;2;
+SMI;İsviçre SMI;W;Avrupa;.SSMI;CHF;2;
+BEL20;Belçika BEL 20;W;Avrupa;.BFX;EUR;2;
+PSI20;Portekiz PSI;W;Avrupa;.PSI20;EUR;2;
+OMX;İsveç OMXS30;W;Avrupa;.OMXS30;SEK;2;
+OBX;Norveç OBX;W;Avrupa;.OBX;NOK;2;;T
+OMXC25;Danimarka OMXC25;W;Avrupa;yh:^OMXC25;DKK;2;
+HEX25;Finlandiya OMXH25;W;Avrupa;.OMXH25;EUR;2;
+OMXI;İzlanda OMXI;W;Avrupa;.OMXIPI;ISK;2;
+ISEQ;İrlanda ISEQ;W;Avrupa;.ISEQ;EUR;2;
+ATX;Avusturya ATX;W;Avrupa;yh:^ATX;EUR;2;
+ASE;Yunanistan ATG;W;Avrupa;.ATG;EUR;2;
+BUX;Macaristan BUX;W;Avrupa;.BUX;HUF;0;;T
+PX;Çekya PX;W;Avrupa;.PX;CZK;2;
+WIG20;Polonya WIG20;W;Avrupa;yh:WIG20.WA;PLN;2;
+BET;Romanya BET;W;Avrupa;yh:^BET.RO;RON;2;
+OMXT;Estonya OMXT;W;Avrupa;yh:^OMXTGI;EUR;2;;T
+OMXR;Letonya OMXR;W;Avrupa;yh:^OMXRGI;EUR;2;;T
+OMXV;Litvanya OMXV;W;Avrupa;yh:^OMXVGI;EUR;2;;T
+MDAX;Almanya MDAX;W;Avrupa;.MDAXI;EUR;2;;T
+SDAX;Almanya SDAX;W;Avrupa;.SDAXI;EUR;2;;T
+TECDAX;Almanya TecDAX;W;Avrupa;.TECDAX;EUR;2;;T
+CN20;Fransa CAC Next 20;W;Avrupa;.CN20;EUR;2;
+SX7E;Euro Stoxx Bankalar;W;Avrupa;.SX7E;EUR;2;
+SX7P;Stoxx 600 Bankalar;W;Avrupa;.SX7P;EUR;2;
+NKY;Japonya Nikkei 225;W;Asya;.N225;JPY;2;fred:NIKKEI225
+TPX;Japonya Topix;W;Asya;.TOPX;JPY;2;
+HSI;Hong Kong Hang Seng;W;Asya;.HSI;HKD;2;
+HSCEI;Hang Seng Çin;W;Asya;.HSCE;HKD;2;
+HSTECH;Hang Seng Tech;W;Asya;.HSTECH;HKD;2;
+SHCOMP;Çin Şanghay;W;Asya;.SSEC;CNY;2;
+SZCOMP;Çin Shenzhen;W;Asya;.SZSC;CNY;2;
+KOSPI;Güney Kore KOSPI;W;Asya;.KS11;KRW;2;
+KS200;Güney Kore KOSPI 200;W;Asya;.KS200;KRW;2;
+KOSDAQ;Güney Kore KOSDAQ;W;Asya;.KQ11;KRW;2;
+TWSE;Tayvan;W;Asya;.TWII;TWD;2;
+NIFTY;Hindistan Nifty 50;W;Asya;.NSEI;INR;2;
+STI;Singapur STI;W;Asya;.STI;SGD;2;
+KLCI;Malezya KLCI;W;Asya;.KLSE;MYR;2;
+SET;Tayland SET;W;Asya;.SETI;THB;2;
+JCI;Endonezya JCI;W;Asya;yh:^JKSE;IDR;2;
+VNI;Vietnam VN-Index;W;Asya;.VNI;VND;2;
+PCOMP;Filipinler PSEi;W;Asya;.PSI;PHP;2;
+AS51;Avustralya ASX 200;W;Asya;.AXJO;AUD;2;
+NZX;Yeni Zelanda NZX 50;W;Asya;.NZ50;NZD;2;;T
+TA125;İsrail TA-125;W;Orta Doğu;.TA125;ILS;2;;T
+TA35;İsrail TA-35;W;Orta Doğu;.TA35;ILS;2;;T
+EGX30;Mısır EGX 30;W;Afrika;.EGX30;EGP;2;
+DFM;Dubai DFM;W;Orta Doğu;.DFMGI;AED;2;
+TASI;Suudi Arabistan TASI;W;Orta Doğu;yh:^TASI.SR;SAR;2;
+QE;Katar QE;W;Orta Doğu;yh:^GNRI.QA;QAR;2;
+JALSH;Güney Afrika JSE;W;Afrika;yh:^J203.JO;ZAR;0;
+VIX;VIX oynaklık;W;Oynaklık;.VIX;USD;2;fred:VIXCLS
+VXN;Nasdaq oynaklık;W;Oynaklık;.VXN;USD;2;
+VVIX;VIX oynaklığı;W;Oynaklık;.VVIX;USD;2;
+MOVE;MOVE tahvil oynaklığı;W;Oynaklık;.MOVE;USD;2;
+GVZ;Altın oynaklığı;W;Oynaklık;.GVZ;USD;2;fred:GVZCLS
+OVX;Petrol oynaklığı;W;Oynaklık;.OVX;USD;2;fred:OVXCLS
+DXY;Dolar endeksi;FX;Majör;.DXY;USD;3;
+USDTRY;Dolar/TL;FX;TL;TRY=;TRY;4;evds:TP.DK.USD.S.YTL
+EURTRY;Avro/TL;FX;TL;EURTRY=;TRY;4;evds:TP.DK.EUR.S.YTL
+GBPTRY;Sterlin/TL;FX;TL;GBPTRY=;TRY;4;ecb:GBP/TRY
+CHFTRY;İsviçre frangı/TL;FX;TL;=USDTRY/USDCHF;TRY;4;ecb:CHF/TRY
+JPYTRY;100 yen/TL;FX;TL;=100*USDTRY/USDJPY;TRY;4;
+SARTRY;Suudi riyali/TL;FX;TL;=USDTRY/USDSAR;TRY;4;
+AEDTRY;BAE dirhemi/TL;FX;TL;=USDTRY/USDAED;TRY;4;
+AZNTRY;Azerbaycan manatı/TL;FX;TL;=USDTRY/USDAZN;TRY;4;
+RUBTRY;Rus rublesi/TL;FX;TL;=USDTRY/USDRUB;TRY;4;
+CNYTRY;Çin yuanı/TL;FX;TL;=USDTRY/USDCNY;TRY;4;ecb:CNY/TRY
+CADTRY;Kanada doları/TL;FX;TL;=USDTRY/USDCAD;TRY;4;ecb:CAD/TRY
+AUDTRY;Avustralya doları/TL;FX;TL;=USDTRY*AUDUSD;TRY;4;ecb:AUD/TRY
+SEPET;Döviz sepeti (½ USD + ½ EUR);FX;TL;=(USDTRY+EURTRY)/2;TRY;4;
+EURUSD;Avro/Dolar;FX;Majör;EUR=;USD;4;ecb:EUR/USD
+GBPUSD;Sterlin/Dolar;FX;Majör;GBP=;USD;4;ecb:GBP/USD
+USDJPY;Dolar/Yen;FX;Majör;JPY=;JPY;3;ecb:USD/JPY
+USDCHF;Dolar/İsviçre frangı;FX;Majör;CHF=;CHF;4;ecb:USD/CHF
+AUDUSD;Avustralya doları/Dolar;FX;Majör;AUD=;USD;4;ecb:AUD/USD
+USDCAD;Dolar/Kanada doları;FX;Majör;CAD=;CAD;4;ecb:USD/CAD
+NZDUSD;Yeni Zelanda doları/Dolar;FX;Majör;NZD=;USD;4;ecb:NZD/USD
+EURGBP;Avro/Sterlin;FX;Çapraz;EURGBP=;GBP;4;ecb:EUR/GBP
+EURJPY;Avro/Yen;FX;Çapraz;EURJPY=;JPY;3;ecb:EUR/JPY
+EURCHF;Avro/İsviçre frangı;FX;Çapraz;EURCHF=;CHF;4;ecb:EUR/CHF
+GBPJPY;Sterlin/Yen;FX;Çapraz;GBPJPY=;JPY;3;ecb:GBP/JPY
+USDCNY;Dolar/Çin yuanı;FX;Gelişen;CNY=;CNY;4;ecb:USD/CNY
+USDCNH;Dolar/Çin yuanı (offshore);FX;Gelişen;CNH=;CNH;4;
+USDINR;Dolar/Hindistan rupisi;FX;Gelişen;INR=;INR;4;ecb:USD/INR
+USDBRL;Dolar/Brezilya reali;FX;Gelişen;BRL=;BRL;4;ecb:USD/BRL
+USDMXN;Dolar/Meksika pezosu;FX;Gelişen;MXN=;MXN;4;ecb:USD/MXN
+USDZAR;Dolar/Güney Afrika randı;FX;Gelişen;ZAR=;ZAR;4;ecb:USD/ZAR
+USDRUB;Dolar/Rus rublesi;FX;Gelişen;RUB=;RUB;4;
+USDPLN;Dolar/Polonya zlotisi;FX;Gelişen;PLN=;PLN;4;ecb:USD/PLN
+USDHUF;Dolar/Macar forinti;FX;Gelişen;HUF=;HUF;2;ecb:USD/HUF
+USDRON;Dolar/Romen leyi;FX;Gelişen;RON=;RON;4;ecb:USD/RON
+USDCZK;Dolar/Çek korunası;FX;Gelişen;CZK=;CZK;3;ecb:USD/CZK
+USDKRW;Dolar/Kore wonu;FX;Gelişen;KRW=;KRW;2;ecb:USD/KRW
+USDIDR;Dolar/Endonezya rupisi;FX;Gelişen;IDR=;IDR;0;ecb:USD/IDR
+USDTHB;Dolar/Tayland bahtı;FX;Gelişen;THB=;THB;3;ecb:USD/THB
+USDSGD;Dolar/Singapur doları;FX;Gelişen;SGD=;SGD;4;ecb:USD/SGD
+USDHKD;Dolar/Hong Kong doları;FX;Gelişen;HKD=;HKD;4;ecb:USD/HKD
+USDILS;Dolar/İsrail şekeli;FX;Gelişen;ILS=;ILS;4;ecb:USD/ILS
+USDEGP;Dolar/Mısır lirası;FX;Gelişen;EGP=;EGP;2;
+USDUAH;Dolar/Ukrayna grivnası;FX;Gelişen;UAH=;UAH;2;
+USDKZT;Dolar/Kazakistan tengesi;FX;Gelişen;KZT=;KZT;2;
+USDAZN;Dolar/Azerbaycan manatı;FX;Gelişen;AZN=;AZN;4;
+USDGEL;Dolar/Gürcistan larisi;FX;Gelişen;GEL=;GEL;4;
+USDSAR;Dolar/Suudi riyali;FX;Gelişen;SAR=;SAR;4;
+USDAED;Dolar/BAE dirhemi;FX;Gelişen;AED=;AED;4;
+USDQAR;Dolar/Katar riyali;FX;Gelişen;QAR=;QAR;4;
+USDKWD;Dolar/Kuveyt dinarı;FX;Gelişen;KWD=;KWD;5;
+USDSEK;Dolar/İsveç kronu;FX;Gelişen;SEK=;SEK;4;ecb:USD/SEK
+USDNOK;Dolar/Norveç kronu;FX;Gelişen;NOK=;NOK;4;ecb:USD/NOK
+USDDKK;Dolar/Danimarka kronu;FX;Gelişen;DKK=;DKK;4;ecb:USD/DKK
+USDISK;Dolar/İzlanda kronu;FX;Gelişen;ISK=;ISK;2;ecb:USD/ISK
+USDMYR;Dolar/Malezya ringgiti;FX;Gelişen;MYR=;MYR;4;ecb:USD/MYR
+USDPHP;Dolar/Filipinler pezosu;FX;Gelişen;PHP=;PHP;3;ecb:USD/PHP
+USDTWD;Dolar/Tayvan doları;FX;Gelişen;TWD=;TWD;3;
+USDVND;Dolar/Vietnam dongu;FX;Gelişen;VND=;VND;0;
+USDCOP;Dolar/Kolombiya pezosu;FX;Gelişen;COP=;COP;0;
+USDCLP;Dolar/Şili pezosu;FX;Gelişen;CLP=;CLP;2;
+USDARS;Dolar/Arjantin pezosu;FX;Gelişen;ARS=;ARS;2;
+XAUUSD;Altın ons;CMD;Değerli metal;XAU=;USD;2;ons:
+XAGUSD;Gümüş ons;CMD;Değerli metal;XAG=;USD;3;
+XPTUSD;Platin ons;CMD;Değerli metal;XPT=;USD;2;
+XPDUSD;Paladyum ons;CMD;Değerli metal;XPD=;USD;2;
+GRAMALTIN;Gram altın (TL);CMD;Değerli metal;=XAUUSD*USDTRY/31.1034768;TRY;2;
+GRAMGUMUS;Gram gümüş (TL);CMD;Değerli metal;=XAGUSD*USDTRY/31.1034768;TRY;3;
+GC1;Altın vadeli;CMD;Değerli metal;@GC.1;USD;1;
+SI1;Gümüş vadeli;CMD;Değerli metal;@SI.1;USD;3;
+PL1;Platin vadeli;CMD;Değerli metal;@PL.1;USD;2;
+BRENT;Brent petrol;CMD;Enerji;@LCO.1;USD;2;fred:DCOILBRENTEU
+WTI;WTI petrol;CMD;Enerji;@CL.1;USD;2;fred:DCOILWTICO
+NG1;Doğal gaz;CMD;Enerji;@NG.1;USD;3;fred:DHHNGSP
+RB1;Benzin (RBOB);CMD;Enerji;@RB.1;USD;4;
+HO1;Mazot (ULSD);CMD;Enerji;@HO.1;USD;4;
+HG1;Bakır;CMD;Sanayi metali;@HG.1;USD;4;
+TIO1;Demir cevheri;CMD;Sanayi metali;@TIO.1;USD;2;
+W1;Buğday;CMD;Tarım;@W.1;USc;2;
+C1;Mısır;CMD;Tarım;@C.1;USc;2;
+S1;Soya fasulyesi;CMD;Tarım;@S.1;USc;2;
+KC1;Kahve;CMD;Tarım;@KC.1;USc;2;
+SB1;Şeker;CMD;Tarım;@SB.1;USc;2;
+CT1;Pamuk;CMD;Tarım;@CT.1;USc;2;
+CC1;Kakao;CMD;Tarım;@CC.1;USD;0;
+OJ1;Portakal suyu;CMD;Tarım;@OJ.1;USc;2;
+TR2Y;Türkiye 2 yıl;RT;Türkiye;TR2Y;%;2;
+TR10Y;Türkiye 10 yıl;RT;Türkiye;TR10Y;%;2;
+US1M;ABD 1 ay;RT;ABD;US1M;%;3;fred:DGS1MO
+US3M;ABD 3 ay;RT;ABD;US3M;%;3;fred:DGS3MO
+US6M;ABD 6 ay;RT;ABD;US6M;%;3;fred:DGS6MO
+US1Y;ABD 1 yıl;RT;ABD;US1Y;%;3;fred:DGS1
+US2Y;ABD 2 yıl;RT;ABD;US2Y;%;3;fred:DGS2
+US3Y;ABD 3 yıl;RT;ABD;US3Y;%;3;fred:DGS3
+US5Y;ABD 5 yıl;RT;ABD;US5Y;%;3;fred:DGS5
+US7Y;ABD 7 yıl;RT;ABD;US7Y;%;3;fred:DGS7
+US10Y;ABD 10 yıl;RT;ABD;US10Y;%;3;fred:DGS10
+US20Y;ABD 20 yıl;RT;ABD;US20Y;%;3;fred:DGS20
+US30Y;ABD 30 yıl;RT;ABD;US30Y;%;3;fred:DGS30
+US10YTIP;ABD 10 yıl reel;RT;ABD;US10YTIP;%;3;fred:DFII10
+DE2Y;Almanya 2 yıl;RT;Avrupa;DE2Y;%;3;
+DE5Y;Almanya 5 yıl;RT;Avrupa;DE5Y;%;3;
+DE10Y;Almanya 10 yıl;RT;Avrupa;DE10Y;%;3;
+DE30Y;Almanya 30 yıl;RT;Avrupa;DE30Y;%;3;
+UK2Y;İngiltere 2 yıl;RT;Avrupa;UK2Y;%;3;
+UK10Y;İngiltere 10 yıl;RT;Avrupa;UK10Y;%;3;
+UK30Y;İngiltere 30 yıl;RT;Avrupa;UK30Y;%;3;
+FR10Y;Fransa 10 yıl;RT;Avrupa;FR10Y;%;3;
+IT2Y;İtalya 2 yıl;RT;Avrupa;IT2Y;%;3;
+IT10Y;İtalya 10 yıl;RT;Avrupa;IT10Y;%;3;
+ES10Y;İspanya 10 yıl;RT;Avrupa;ES10Y;%;3;
+GR10Y;Yunanistan 10 yıl;RT;Avrupa;GR10Y;%;3;
+PT10Y;Portekiz 10 yıl;RT;Avrupa;PT10Y;%;3;
+NL10Y;Hollanda 10 yıl;RT;Avrupa;NL10Y;%;3;
+CH10Y;İsviçre 10 yıl;RT;Avrupa;CH10Y;%;3;
+SE10Y;İsveç 10 yıl;RT;Avrupa;SE10Y;%;3;
+HU10Y;Macaristan 10 yıl;RT;Avrupa;HU10Y;%;3;
+DE1Y;Almanya 1 yıl;RT;Avrupa;DE1Y;%;3;
+DE3Y;Almanya 3 yıl;RT;Avrupa;DE3Y;%;3;
+DE7Y;Almanya 7 yıl;RT;Avrupa;DE7Y;%;3;
+DE15Y;Almanya 15 yıl;RT;Avrupa;DE15Y;%;3;
+DE20Y;Almanya 20 yıl;RT;Avrupa;DE20Y;%;3;
+UK5Y;İngiltere 5 yıl;RT;Avrupa;UK5Y;%;3;
+FR2Y;Fransa 2 yıl;RT;Avrupa;FR2Y;%;3;
+FR5Y;Fransa 5 yıl;RT;Avrupa;FR5Y;%;3;
+FR30Y;Fransa 30 yıl;RT;Avrupa;FR30Y;%;3;
+IT5Y;İtalya 5 yıl;RT;Avrupa;IT5Y;%;3;
+IT30Y;İtalya 30 yıl;RT;Avrupa;IT30Y;%;3;
+ES2Y;İspanya 2 yıl;RT;Avrupa;ES2Y;%;3;
+CH2Y;İsviçre 2 yıl;RT;Avrupa;CH2Y;%;3;
+GR2Y;Yunanistan 2 yıl;RT;Avrupa;GR2Y;%;3;
+JP2Y;Japonya 2 yıl;RT;Asya;JP2Y;%;3;
+JP10Y;Japonya 10 yıl;RT;Asya;JP10Y;%;3;
+JP30Y;Japonya 30 yıl;RT;Asya;JP30Y;%;3;
+CN10Y;Çin 10 yıl;RT;Asya;CN10Y;%;3;
+KR10Y;Güney Kore 10 yıl;RT;Asya;KR10Y;%;3;
+IN10Y;Hindistan 10 yıl;RT;Asya;IN10Y;%;3;
+ID10Y;Endonezya 10 yıl;RT;Asya;ID10Y;%;3;
+AU10Y;Avustralya 10 yıl;RT;Asya;AU10Y;%;3;
+NZ10Y;Yeni Zelanda 10 yıl;RT;Asya;NZ10Y;%;3;
+JP3Y;Japonya 3 yıl;RT;Asya;JP3Y;%;3;
+JP5Y;Japonya 5 yıl;RT;Asya;JP5Y;%;3;
+JP20Y;Japonya 20 yıl;RT;Asya;JP20Y;%;3;
+JP40Y;Japonya 40 yıl;RT;Asya;JP40Y;%;3;
+CN2Y;Çin 2 yıl;RT;Asya;CN2Y;%;3;
+AU2Y;Avustralya 2 yıl;RT;Asya;AU2Y;%;3;
+AU3Y;Avustralya 3 yıl;RT;Asya;AU3Y;%;3;
+AU5Y;Avustralya 5 yıl;RT;Asya;AU5Y;%;3;
+CA10Y;Kanada 10 yıl;RT;Amerika;CA10Y;%;3;
+MX10Y;Meksika 10 yıl;RT;Amerika;MX10Y;%;3;
+BR10Y;Brezilya 10 yıl;RT;Amerika;BR10Y;%;3;
+CA2Y;Kanada 2 yıl;RT;Amerika;CA2Y;%;3;
+CA5Y;Kanada 5 yıl;RT;Amerika;CA5Y;%;3;
+CA30Y;Kanada 30 yıl;RT;Amerika;CA30Y;%;3;
+BR2Y;Brezilya 2 yıl;RT;Amerika;BR2Y;%;3;
+ZA10Y;Güney Afrika 10 yıl;RT;Afrika;ZA10Y;%;3;
+BTCUSD;Bitcoin;CRY;Kripto;bin:BTCUSDT;USD;2;
+ETHUSD;Ethereum;CRY;Kripto;bin:ETHUSDT;USD;2;
+BNBUSD;BNB;CRY;Kripto;bin:BNBUSDT;USD;2;
+XRPUSD;XRP;CRY;Kripto;bin:XRPUSDT;USD;4;
+SOLUSD;Solana;CRY;Kripto;bin:SOLUSDT;USD;2;
+ADAUSD;Cardano;CRY;Kripto;bin:ADAUSDT;USD;4;
+DOGEUSD;Dogecoin;CRY;Kripto;bin:DOGEUSDT;USD;5;
+TRXUSD;Tron;CRY;Kripto;bin:TRXUSDT;USD;5;
+AVAXUSD;Avalanche;CRY;Kripto;bin:AVAXUSDT;USD;3;
+LINKUSD;Chainlink;CRY;Kripto;bin:LINKUSDT;USD;3;
+DOTUSD;Polkadot;CRY;Kripto;bin:DOTUSDT;USD;3;
+LTCUSD;Litecoin;CRY;Kripto;bin:LTCUSDT;USD;2;
+USDTTRY;Tether/TL;CRY;Kripto;bin:USDTTRY;TRY;3;
+BTCTRY;Bitcoin/TL;CRY;Kripto;bin:BTCTRY;TRY;0;
+ETHTRY;Ethereum/TL;CRY;Kripto;bin:ETHTRY;TRY;0;
+XU100USD;BIST 100 (dolar);W;Türkiye;=XU100/USDTRY;USD;2;
+XU030USD;BIST 30 (dolar);W;Türkiye;=XU030/USDTRY;USD;2;
+XU100ALTIN;BIST 100 (gram altın);W;Türkiye;=XU100/GRAMALTIN;gr;4;
+TUR;iShares MSCI Turkey;US;ETF;TUR;USD;2;
+SPY;SPDR S&P 500;US;ETF;SPY;USD;2;
+QQQ;Invesco QQQ;US;ETF;QQQ;USD;2;
+IWM;iShares Russell 2000;US;ETF;IWM;USD;2;
+EEM;iShares gelişen piyasalar;US;ETF;EEM;USD;2;
+EFA;iShares gelişmiş (ABD dışı);US;ETF;EFA;USD;2;
+EWZ;iShares Brezilya;US;ETF;EWZ;USD;2;
+EZA;iShares Güney Afrika;US;ETF;EZA;USD;2;
+EWW;iShares Meksika;US;ETF;EWW;USD;2;
+INDA;iShares Hindistan;US;ETF;INDA;USD;2;
+EPOL;iShares Polonya;US;ETF;EPOL;USD;2;
+EWY;iShares Güney Kore;US;ETF;EWY;USD;2;
+FXI;iShares Çin;US;ETF;FXI;USD;2;
+TLT;iShares 20+ yıl ABD tahvili;US;ETF;TLT;USD;2;
+HYG;iShares yüksek getirili tahvil;US;ETF;HYG;USD;2;
+LQD;iShares yatırım yapılabilir tahvil;US;ETF;LQD;USD;2;
+EMB;iShares gelişen piyasa dolar tahvili;US;ETF;EMB;USD;2;
+GLD;SPDR altın;US;ETF;GLD;USD;2;
+SLV;iShares gümüş;US;ETF;SLV;USD;2;
+GDX;VanEck altın madencileri;US;ETF;GDX;USD;2;
+XLK;ABD teknoloji;US;ABD sektörleri;XLK;USD;2;
+XLF;ABD finans;US;ABD sektörleri;XLF;USD;2;
+XLV;ABD sağlık;US;ABD sektörleri;XLV;USD;2;
+XLY;ABD döngüsel tüketim;US;ABD sektörleri;XLY;USD;2;
+XLP;ABD temel tüketim;US;ABD sektörleri;XLP;USD;2;
+XLE;ABD enerji;US;ABD sektörleri;XLE;USD;2;
+XLI;ABD sanayi;US;ABD sektörleri;XLI;USD;2;
+XLB;ABD malzeme;US;ABD sektörleri;XLB;USD;2;
+XLU;ABD kamu hizmetleri;US;ABD sektörleri;XLU;USD;2;
+XLRE;ABD gayrimenkul;US;ABD sektörleri;XLRE;USD;2;
+XLC;ABD iletişim;US;ABD sektörleri;XLC;USD;2;

@@ -1,0 +1,4 @@
+/* Üst çubuktaki saatin yeri */
+#stat .clk .yer{color:var(--ink3);margin-left:5px}#stat .clk:hover,#stat .clk:hover .yer{color:var(--accent)}
+#cmd-i:placeholder-shown{text-overflow:ellipsis}
+@media (max-width:1180px){#stat .clk .yer{display:none}}

@@ -1,0 +1,20 @@
+/* Ana ekranın tepesi (web/js/panels/bugun.js): en büyük yazı endeksin günü, sonra üç cümle. Dar panelde her şey alt alta. */
+.bgn{container-type:inline-size;margin-bottom:4px}
+.bga.iki{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 26px}
+.bgn h2{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin:0;font-size:1em;font-weight:600;color:var(--accent)}.bgn h2 small{font-size:.92em;font-weight:400;color:var(--ink3)}.bgn h2 .good{color:var(--good,var(--up))}
+.bgn .sp0{flex:1}
+.bgn a.bgi,.bgn a.bgs,.bgn a.bgc,.bgn a.bgq{color:inherit;text-decoration:none}
+.bgi{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .55em;font-size:1.85em;line-height:1.35;font-weight:600}.bgi>span{color:var(--ink2);font-weight:500}.bgi:hover>span{color:var(--accent)}.bgi b{font-weight:600}
+.bgs{display:block;color:var(--ink2)!important;margin:0 0 7px}.bgs b{font-weight:600;color:var(--ink)}.bgs:hover{color:var(--accent)!important}
+.bgb ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.bgb li{border-bottom:1px solid var(--line)}
+.bgc{display:flex;gap:12px;align-items:baseline;padding:5px 2px 6px;font-size:1.12em;line-height:1.42}.bgc span{flex:1;min-width:0;text-wrap:pretty}.bgc b{font-weight:600}.bgc i{color:var(--ink3);font-style:normal}.bgc:hover{background:var(--raise)}.bgc:hover i{color:var(--accent)}
+.bgb p{margin:5px 0 0;font-size:.9em}
+.bgh h3,.bgk h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0 0 3px;font-size:1em;font-weight:600;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:2px}.bgh h3 small{font-weight:400;font-size:.92em;color:var(--ink3)}.bgh h3 a{font-weight:400;font-size:.88em;color:var(--ink3)}.bgh h3 a:hover{color:var(--accent)}
+.bgh p{margin:6px 0}
+.bgh table{width:100%;border-collapse:collapse;table-layout:auto}.bgh td{text-align:right;padding:2px 9px 2px 0;border-bottom:1px solid var(--grid);white-space:nowrap}.bgh td.l{text-align:left}.bgh tr:hover{background:var(--raise);cursor:pointer}.bgh td:first-child{font-weight:600}
+.bgh td.bgz{min-width:138px;padding-right:16px}.bgz i{display:inline-block;width:62px;margin-right:7px}.bgz u{display:block;height:.62em;min-width:2px;background:var(--up);opacity:.75;text-decoration:none}.bgz u.eksi{background:var(--down)}.bgz span{color:var(--ink2);font-size:.92em}
+.bgh td.bgn1{width:99%;max-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--ink2);padding-right:0}.bgh td.bgn1.mute{color:var(--ink3)}
+.bgk{margin-top:12px}.bgk>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bgq{display:flex;flex-direction:column;gap:2px;background:var(--raise);border-left:2px solid var(--accent);padding:7px 11px 9px}.bgq>span{color:var(--ink2)}.bgq>b{font-size:1.32em;font-weight:600;line-height:1.35}.bgq small{color:var(--ink2);font-size:.94em;line-height:1.45}.bgq small b{color:var(--ink);font-weight:600}.bgq:hover{background:var(--raise2)}.bgq:hover>span{color:var(--accent)}
+@container (max-width:860px){.bga.iki{grid-template-columns:minmax(0,1fr);gap:12px 0}}
+@container (max-width:640px){.bgk>div{grid-template-columns:minmax(0,1fr)}.bgi{font-size:1.55em}}

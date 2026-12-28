@@ -1,0 +1,40 @@
+# Kaynağın kötü kısalttığı şirket adları (kod;ekranda görünecek ad). Burada olmayanların sonundaki "A.Ş." atılır, eksik Türkçe harfleri KAP'taki unvandan tamamlanır.
+AVTUR;Avrasya Petrol ve Turistik Tesisler
+AYES;Ayes Çelik Hasır ve Çit
+BIMAS;BİM Mağazalar
+BRSAN;Borusan Boru
+DAPGM;DAP Gayrimenkul
+DOCO;DO & CO
+DOFRB;DOF Robotik
+EDIP;Edip Gayrimenkul Yatırım
+EFOR;Efor Yatırım
+ENTRA;IC Enterra Yenilenebilir
+FENER;Fenerbahçe
+FLAP;Flap Kongre
+GLCVY;Gelecek Varlık Yönetimi
+GSDDE;GSD Denizcilik
+GSRAY;Galatasaray
+HUBVC;Hub Girişim Sermayesi
+ICUGS;ICU Girişim Sermayesi
+ISATR;İş Bankası (A)
+ISYAT;İş YO
+KERVN;Kervansaray Yatırım Holding
+MAVI;Mavi Giyim
+METRO;Metro Yatırımlar
+MIATK;MİA Teknoloji
+MMCAS;MMC Yatırımlar
+MTRYO;Metro YO
+OSMEN;Osmanlı Menkul Değerler
+OSTIM;Ostim Endüstriyel Yatırımlar
+PAMEL;Pamel Yenilenebilir Elektrik
+PRKME;Park Elektrik Madencilik
+QNBFK;QNB Finansal Kiralama
+RTALB;RTA Laboratuvarları
+SKYLP;Skyalp Finansal Teknolojiler
+TKNSA;Teknosa
+TRHOL;Tera Finansal Yatırımlar Holding
+TUREX;Tureks Turizm
+TURGG;Türker Proje Gayrimenkul
+UFUK;Ufuk Yatırım
+VAKFN;Vakıf Finansal Kiralama
+YYAPI;Yeşil Yapı

@@ -1,0 +1,64 @@
+# Endeks listelerinde kendiliğinden eşlenmeyen yazımlar: borsa;listede yazan ad ya da kod;dizindeki kod
+# Listede yalnız ad varsa ve şirketin birden çok pay grubu işlem görüyorsa endekse giren grup burada yazar (PETR4, SRT3).
+NL;WDP;WDP.BR
+BE;APAM;APAM.AS
+DE;Porsche AG;P911.DE
+DE;Sartorius AG;SRT3.DE
+FR;BioMérieux;BIM.PA
+FR;GTT;GTT.PA
+FR;Sartorius;DIM.PA
+PL;PKO BP;PKO.WA
+PL;PKN Orlen;PKN.WA
+PL;Pekao;PEO.WA
+PL;KGHM;KGH.WA
+PL;Erste Bank Polska;EBP.WA
+PL;Allegro;ALE.WA
+PL;Kęty;KTY.WA
+PL;Grupa Kęty;KTY.WA
+PL;Alior Bank;ALR.WA
+PL;Budimex;BDX.WA
+PL;Pepco;PCO.WA
+PL;Zabka;ZAB.WA
+PL;Żabka;ZAB.WA
+PT;Energias de Portugal;EDP.LS
+PT;Redes Energéticas Nacionais;RENE.LS
+PT;NOS;NOS.LS
+PT;Grupo Ibersol;IBS.LS
+PT;The Navigator Company;NVG.LS
+BR;Assaí Atacadista;ASAI3.SA
+BR;B3 Stock Exchange;B3SA3.SA
+BR;Banco Bradesco;BBDC4.SA
+BR;Bradespar;BRAP4.SA
+BR;Braskem;BRKM5.SA
+BR;BTG Pactual;BPAC11.SA
+BR;CEMIG;CMIG4.SA
+BR;Cogna Educação;COGN3.SA
+BR;Congonhas Minérios;CMIN3.SA
+BR;Cyrela Brazil Realty;CYRE3.SA
+BR;Energisa;ENGI11.SA
+BR;Gerdau S.A.;GGBR4.SA
+BR;Metalúrgica Gerdau;GOAU4.SA
+BR;IRB(Re);IRBR3.SA
+BR;ISA Energia Brasil;ISAE4.SA
+BR;Itaúsa;ITSA4.SA
+BR;Itaú Unibanco;ITUB4.SA
+BR;Klabin;KLBN11.SA
+BR;Lojas Americanas;LREN3.SA
+BR;Marcopolo;POMO4.SA
+BR;Marfrig;MBRF3.SA
+BR;Petrobras;PETR4.SA
+BR;PetroRio;PRIO3.SA
+BR;RaiaDrogasil;RADL3.SA
+BR;Rede D'Or São Luiz;RDOR3.SA
+BR;Companhia Siderúrgica Nacional;CSNA3.SA
+BR;SLC Agrícola;SLCE3.SA
+BR;Smartfit;SMFT3.SA
+BR;Taesa;TAEE11.SA
+BR;Telefónica Brasil;VIVT3.SA
+BR;TIM Brasil;TIMS3.SA
+BR;Usiminas;USIM5.SA
+BR;WEG Equipamentos Elétricos;WEGE3.SA
+PT;Banco Comercial Português;BCP.LS
+PT;EDP Renováveis;EDPR.LS
+PT;Jerónimo Martins;JMT.LS
+PL;PZU;PZU.WA

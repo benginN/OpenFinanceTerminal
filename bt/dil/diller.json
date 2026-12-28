@@ -1,0 +1,1100 @@
+{
+ "en": {
+  "ad": "English",
+  "en": "English",
+  "binlik": ",",
+  "ondalik": ".",
+  "yuzde": "{}%",
+  "tarih": "{d} {ay} {y}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "T"
+   ],
+   [
+    1000000000.0,
+    "B"
+   ],
+   [
+    1000000.0,
+    "M"
+   ],
+   [
+    1000.0,
+    "K"
+   ]
+  ],
+  "aylar": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October",
+   "November",
+   "December"
+  ],
+  "ay": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ],
+  "gunler": [
+   "Monday",
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Friday",
+   "Saturday",
+   "Sunday"
+  ],
+  "para": "TRY",
+  "puan": "pp",
+  "ceyrek": "Q{q} {y}"
+ },
+ "tr": {
+  "ad": "Türkçe",
+  "en": "Turkish",
+  "binlik": ".",
+  "ondalik": ",",
+  "yuzde": "%{}",
+  "tarih": "{dd}.{mm}.{y}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "tn"
+   ],
+   [
+    1000000000.0,
+    "mr"
+   ],
+   [
+    1000000.0,
+    "mn"
+   ],
+   [
+    1000.0,
+    "bin"
+   ]
+  ],
+  "aylar": [
+   "Ocak",
+   "Şubat",
+   "Mart",
+   "Nisan",
+   "Mayıs",
+   "Haziran",
+   "Temmuz",
+   "Ağustos",
+   "Eylül",
+   "Ekim",
+   "Kasım",
+   "Aralık"
+  ],
+  "ay": [
+   "Oca",
+   "Şub",
+   "Mar",
+   "Nis",
+   "May",
+   "Haz",
+   "Tem",
+   "Ağu",
+   "Eyl",
+   "Eki",
+   "Kas",
+   "Ara"
+  ],
+  "gunler": [
+   "Pazartesi",
+   "Salı",
+   "Çarşamba",
+   "Perşembe",
+   "Cuma",
+   "Cumartesi",
+   "Pazar"
+  ],
+  "para": "TL",
+  "puan": "puan",
+  "ceyrek": "Q{q} {y}",
+  "hafta": "{n}. hafta {y}"
+ },
+ "de": {
+  "ad": "Deutsch",
+  "en": "German",
+  "binlik": ".",
+  "ondalik": ",",
+  "yuzde": "{} %",
+  "tarih": "{dd}.{mm}.{y}",
+  "gun": "{d}. {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "Bio."
+   ],
+   [
+    1000000000.0,
+    "Mrd."
+   ],
+   [
+    1000000.0,
+    "Mio."
+   ],
+   [
+    1000.0,
+    "Tsd."
+   ]
+  ],
+  "aylar": [
+   "Januar",
+   "Februar",
+   "März",
+   "April",
+   "Mai",
+   "Juni",
+   "Juli",
+   "August",
+   "September",
+   "Oktober",
+   "November",
+   "Dezember"
+  ],
+  "ay": [
+   "Jan.",
+   "Feb.",
+   "März",
+   "Apr.",
+   "Mai",
+   "Juni",
+   "Juli",
+   "Aug.",
+   "Sep.",
+   "Okt.",
+   "Nov.",
+   "Dez."
+  ],
+  "gunler": [
+   "Montag",
+   "Dienstag",
+   "Mittwoch",
+   "Donnerstag",
+   "Freitag",
+   "Samstag",
+   "Sonntag"
+  ],
+  "para": "TRY",
+  "puan": "PP",
+  "ceyrek": "{y} Q{q}",
+  "hafta": "KW {n}/{y}"
+ },
+ "fr": {
+  "ad": "Français",
+  "en": "French",
+  "binlik": " ",
+  "ondalik": ",",
+  "yuzde": "{} %",
+  "tarih": "{dd}/{mm}/{y}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "T"
+   ],
+   [
+    1000000000.0,
+    "Md"
+   ],
+   [
+    1000000.0,
+    "M"
+   ],
+   [
+    1000.0,
+    "k"
+   ]
+  ],
+  "aylar": [
+   "janvier",
+   "février",
+   "mars",
+   "avril",
+   "mai",
+   "juin",
+   "juillet",
+   "août",
+   "septembre",
+   "octobre",
+   "novembre",
+   "décembre"
+  ],
+  "ay": [
+   "janv.",
+   "févr.",
+   "mars",
+   "avr.",
+   "mai",
+   "juin",
+   "juil.",
+   "août",
+   "sept.",
+   "oct.",
+   "nov.",
+   "déc."
+  ],
+  "gunler": [
+   "lundi",
+   "mardi",
+   "mercredi",
+   "jeudi",
+   "vendredi",
+   "samedi",
+   "dimanche"
+  ],
+  "cogul": "fr",
+  "para": "TRY",
+  "puan": "pt",
+  "ceyrek": "T{q} {y}",
+  "hafta": "semaine {n}, {y}"
+ },
+ "es": {
+  "ad": "Español",
+  "en": "Spanish",
+  "binlik": ".",
+  "ondalik": ",",
+  "yuzde": "{} %",
+  "tarih": "{dd}/{mm}/{y}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "B"
+   ],
+   [
+    1000000000.0,
+    "mM"
+   ],
+   [
+    1000000.0,
+    "M"
+   ],
+   [
+    1000.0,
+    "mil"
+   ]
+  ],
+  "aylar": [
+   "enero",
+   "febrero",
+   "marzo",
+   "abril",
+   "mayo",
+   "junio",
+   "julio",
+   "agosto",
+   "septiembre",
+   "octubre",
+   "noviembre",
+   "diciembre"
+  ],
+  "ay": [
+   "ene",
+   "feb",
+   "mar",
+   "abr",
+   "may",
+   "jun",
+   "jul",
+   "ago",
+   "sept",
+   "oct",
+   "nov",
+   "dic"
+  ],
+  "gunler": [
+   "lunes",
+   "martes",
+   "miércoles",
+   "jueves",
+   "viernes",
+   "sábado",
+   "domingo"
+  ],
+  "para": "TRY",
+  "puan": "pp",
+  "ceyrek": "T{q} {y}",
+  "hafta": "semana {n}, {y}"
+ },
+ "it": {
+  "ad": "Italiano",
+  "en": "Italian",
+  "binlik": ".",
+  "ondalik": ",",
+  "yuzde": "{}%",
+  "tarih": "{dd}/{mm}/{y}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "Bln"
+   ],
+   [
+    1000000000.0,
+    "Mrd"
+   ],
+   [
+    1000000.0,
+    "Mln"
+   ],
+   [
+    1000.0,
+    "mila"
+   ]
+  ],
+  "aylar": [
+   "gennaio",
+   "febbraio",
+   "marzo",
+   "aprile",
+   "maggio",
+   "giugno",
+   "luglio",
+   "agosto",
+   "settembre",
+   "ottobre",
+   "novembre",
+   "dicembre"
+  ],
+  "ay": [
+   "gen",
+   "feb",
+   "mar",
+   "apr",
+   "mag",
+   "giu",
+   "lug",
+   "ago",
+   "set",
+   "ott",
+   "nov",
+   "dic"
+  ],
+  "gunler": [
+   "lunedì",
+   "martedì",
+   "mercoledì",
+   "giovedì",
+   "venerdì",
+   "sabato",
+   "domenica"
+  ],
+  "para": "TRY",
+  "puan": "pp",
+  "ceyrek": "T{q} {y}",
+  "hafta": "settimana {n}, {y}"
+ },
+ "pt": {
+  "ad": "Português",
+  "en": "Portuguese",
+  "binlik": ".",
+  "ondalik": ",",
+  "yuzde": "{}%",
+  "tarih": "{dd}/{mm}/{y}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "tri"
+   ],
+   [
+    1000000000.0,
+    "bi"
+   ],
+   [
+    1000000.0,
+    "mi"
+   ],
+   [
+    1000.0,
+    "mil"
+   ]
+  ],
+  "aylar": [
+   "janeiro",
+   "fevereiro",
+   "março",
+   "abril",
+   "maio",
+   "junho",
+   "julho",
+   "agosto",
+   "setembro",
+   "outubro",
+   "novembro",
+   "dezembro"
+  ],
+  "ay": [
+   "jan.",
+   "fev.",
+   "mar.",
+   "abr.",
+   "mai.",
+   "jun.",
+   "jul.",
+   "ago.",
+   "set.",
+   "out.",
+   "nov.",
+   "dez."
+  ],
+  "gunler": [
+   "segunda-feira",
+   "terça-feira",
+   "quarta-feira",
+   "quinta-feira",
+   "sexta-feira",
+   "sábado",
+   "domingo"
+  ],
+  "cogul": "fr",
+  "para": "TRY",
+  "puan": "p.p.",
+  "ceyrek": "{q}T {y}",
+  "hafta": "semana {n}, {y}"
+ },
+ "nl": {
+  "ad": "Nederlands",
+  "en": "Dutch",
+  "binlik": ".",
+  "ondalik": ",",
+  "yuzde": "{}%",
+  "tarih": "{dd}-{mm}-{y}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "bln."
+   ],
+   [
+    1000000000.0,
+    "mld."
+   ],
+   [
+    1000000.0,
+    "mln."
+   ],
+   [
+    1000.0,
+    "dzd."
+   ]
+  ],
+  "aylar": [
+   "januari",
+   "februari",
+   "maart",
+   "april",
+   "mei",
+   "juni",
+   "juli",
+   "augustus",
+   "september",
+   "oktober",
+   "november",
+   "december"
+  ],
+  "ay": [
+   "jan.",
+   "feb.",
+   "mrt.",
+   "apr.",
+   "mei",
+   "jun.",
+   "jul.",
+   "aug.",
+   "sep.",
+   "okt.",
+   "nov.",
+   "dec."
+  ],
+  "gunler": [
+   "maandag",
+   "dinsdag",
+   "woensdag",
+   "donderdag",
+   "vrijdag",
+   "zaterdag",
+   "zondag"
+  ],
+  "para": "TRY",
+  "puan": "pp",
+  "ceyrek": "K{q} {y}",
+  "hafta": "week {n}, {y}"
+ },
+ "pl": {
+  "ad": "Polski",
+  "en": "Polish",
+  "binlik": " ",
+  "ondalik": ",",
+  "yuzde": "{}%",
+  "tarih": "{dd}.{mm}.{y}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "bln"
+   ],
+   [
+    1000000000.0,
+    "mld"
+   ],
+   [
+    1000000.0,
+    "mln"
+   ],
+   [
+    1000.0,
+    "tys."
+   ]
+  ],
+  "aylar": [
+   "styczeń",
+   "luty",
+   "marzec",
+   "kwiecień",
+   "maj",
+   "czerwiec",
+   "lipiec",
+   "sierpień",
+   "wrzesień",
+   "październik",
+   "listopad",
+   "grudzień"
+  ],
+  "ay": [
+   "sty",
+   "lut",
+   "mar",
+   "kwi",
+   "maj",
+   "cze",
+   "lip",
+   "sie",
+   "wrz",
+   "paź",
+   "lis",
+   "gru"
+  ],
+  "gunler": [
+   "poniedziałek",
+   "wtorek",
+   "środa",
+   "czwartek",
+   "piątek",
+   "sobota",
+   "niedziela"
+  ],
+  "cogul": "pl",
+  "para": "TRY",
+  "puan": "p.p.",
+  "ceyrek": "{q} kw. {y}",
+  "hafta": "tydz. {n}, {y}"
+ },
+ "ru": {
+  "ad": "Русский",
+  "en": "Russian",
+  "binlik": " ",
+  "ondalik": ",",
+  "yuzde": "{} %",
+  "tarih": "{dd}.{mm}.{y}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "трлн"
+   ],
+   [
+    1000000000.0,
+    "млрд"
+   ],
+   [
+    1000000.0,
+    "млн"
+   ],
+   [
+    1000.0,
+    "тыс."
+   ]
+  ],
+  "aylar": [
+   "январь",
+   "февраль",
+   "март",
+   "апрель",
+   "май",
+   "июнь",
+   "июль",
+   "август",
+   "сентябрь",
+   "октябрь",
+   "ноябрь",
+   "декабрь"
+  ],
+  "ay": [
+   "янв.",
+   "февр.",
+   "март",
+   "апр.",
+   "май",
+   "июнь",
+   "июль",
+   "авг.",
+   "сент.",
+   "окт.",
+   "нояб.",
+   "дек."
+  ],
+  "gunler": [
+   "понедельник",
+   "вторник",
+   "среда",
+   "четверг",
+   "пятница",
+   "суббота",
+   "воскресенье"
+  ],
+  "cogul": "ru",
+  "para": "TRY",
+  "puan": "п.п.",
+  "ceyrek": "{q} кв. {y}",
+  "hafta": "{n}-я неделя {y}"
+ },
+ "uk": {
+  "ad": "Українська",
+  "en": "Ukrainian",
+  "binlik": " ",
+  "ondalik": ",",
+  "yuzde": "{}%",
+  "tarih": "{dd}.{mm}.{y}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "трлн"
+   ],
+   [
+    1000000000.0,
+    "млрд"
+   ],
+   [
+    1000000.0,
+    "млн"
+   ],
+   [
+    1000.0,
+    "тис."
+   ]
+  ],
+  "aylar": [
+   "січень",
+   "лютий",
+   "березень",
+   "квітень",
+   "травень",
+   "червень",
+   "липень",
+   "серпень",
+   "вересень",
+   "жовтень",
+   "листопад",
+   "грудень"
+  ],
+  "ay": [
+   "січ.",
+   "лют.",
+   "бер.",
+   "квіт.",
+   "трав.",
+   "черв.",
+   "лип.",
+   "серп.",
+   "вер.",
+   "жовт.",
+   "лист.",
+   "груд."
+  ],
+  "gunler": [
+   "понеділок",
+   "вівторок",
+   "середа",
+   "четвер",
+   "пʼятниця",
+   "субота",
+   "неділя"
+  ],
+  "cogul": "ru",
+  "para": "TRY",
+  "puan": "в.п.",
+  "ceyrek": "{q} кв. {y}",
+  "hafta": "{n}-й тиждень {y}"
+ },
+ "ar": {
+  "ad": "العربية",
+  "en": "Arabic",
+  "binlik": ",",
+  "ondalik": ".",
+  "yuzde": "{}%",
+  "tarih": "{y}/{mm}/{dd}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "تريليون"
+   ],
+   [
+    1000000000.0,
+    "مليار"
+   ],
+   [
+    1000000.0,
+    "مليون"
+   ],
+   [
+    1000.0,
+    "ألف"
+   ]
+  ],
+  "aylar": [
+   "يناير",
+   "فبراير",
+   "مارس",
+   "أبريل",
+   "مايو",
+   "يونيو",
+   "يوليو",
+   "أغسطس",
+   "سبتمبر",
+   "أكتوبر",
+   "نوفمبر",
+   "ديسمبر"
+  ],
+  "ay": [
+   "يناير",
+   "فبراير",
+   "مارس",
+   "أبريل",
+   "مايو",
+   "يونيو",
+   "يوليو",
+   "أغسطس",
+   "سبتمبر",
+   "أكتوبر",
+   "نوفمبر",
+   "ديسمبر"
+  ],
+  "gunler": [
+   "الاثنين",
+   "الثلاثاء",
+   "الأربعاء",
+   "الخميس",
+   "الجمعة",
+   "السبت",
+   "الأحد"
+  ],
+  "yon": "rtl",
+  "cogul": "ar",
+  "para": "TRY",
+  "puan": "نقطة",
+  "ceyrek": "الربع {q} {y}",
+  "hafta": "الأسبوع {n}، {y}"
+ },
+ "az": {
+  "ad": "Azərbaycanca",
+  "en": "Azerbaijani",
+  "binlik": ".",
+  "ondalik": ",",
+  "yuzde": "{}%",
+  "tarih": "{dd}.{mm}.{y}",
+  "gun": "{d} {ay} {y}",
+  "birim": [
+   [
+    1000000000000.0,
+    "trln"
+   ],
+   [
+    1000000000.0,
+    "mlrd"
+   ],
+   [
+    1000000.0,
+    "mln"
+   ],
+   [
+    1000.0,
+    "min"
+   ]
+  ],
+  "aylar": [
+   "yanvar",
+   "fevral",
+   "mart",
+   "aprel",
+   "may",
+   "iyun",
+   "iyul",
+   "avqust",
+   "sentyabr",
+   "oktyabr",
+   "noyabr",
+   "dekabr"
+  ],
+  "ay": [
+   "yan",
+   "fev",
+   "mar",
+   "apr",
+   "may",
+   "iyn",
+   "iyl",
+   "avq",
+   "sen",
+   "okt",
+   "noy",
+   "dek"
+  ],
+  "gunler": [
+   "bazar ertəsi",
+   "çərşənbə axşamı",
+   "çərşənbə",
+   "cümə axşamı",
+   "cümə",
+   "şənbə",
+   "bazar"
+  ],
+  "cogul": "tek",
+  "para": "TRY",
+  "puan": "f.b.",
+  "ceyrek": "{q}-ci rüb {y}",
+  "hafta": "{n}-ci həftə {y}"
+ },
+ "zh": {
+  "ad": "简体中文",
+  "en": "Chinese (Simplified)",
+  "binlik": ",",
+  "ondalik": ".",
+  "yuzde": "{}%",
+  "tarih": "{y}-{mm}-{dd}",
+  "gun": "{y}年{m}月{d}日",
+  "birim": [
+   [
+    1000000000000.0,
+    "万亿"
+   ],
+   [
+    100000000.0,
+    "亿"
+   ],
+   [
+    10000.0,
+    "万"
+   ]
+  ],
+  "aylar": [
+   "1月",
+   "2月",
+   "3月",
+   "4月",
+   "5月",
+   "6月",
+   "7月",
+   "8月",
+   "9月",
+   "10月",
+   "11月",
+   "12月"
+  ],
+  "ay": [
+   "1月",
+   "2月",
+   "3月",
+   "4月",
+   "5月",
+   "6月",
+   "7月",
+   "8月",
+   "9月",
+   "10月",
+   "11月",
+   "12月"
+  ],
+  "gunler": [
+   "星期一",
+   "星期二",
+   "星期三",
+   "星期四",
+   "星期五",
+   "星期六",
+   "星期日"
+  ],
+  "cogul": "tek",
+  "para": "TRY",
+  "aykisa": "{m}月{d}日",
+  "ayyil": "{y}年{m}月",
+  "bitisik": true,
+  "puan": "个百分点",
+  "ayyy": "{yy}年{m}月",
+  "ceyrek": "{y}年{q}季度",
+  "hafta": "{y}年第{n}周"
+ },
+ "ja": {
+  "ad": "日本語",
+  "en": "Japanese",
+  "binlik": ",",
+  "ondalik": ".",
+  "yuzde": "{}%",
+  "tarih": "{y}/{mm}/{dd}",
+  "gun": "{y}年{m}月{d}日",
+  "birim": [
+   [
+    1000000000000.0,
+    "兆"
+   ],
+   [
+    100000000.0,
+    "億"
+   ],
+   [
+    10000.0,
+    "万"
+   ]
+  ],
+  "aylar": [
+   "1月",
+   "2月",
+   "3月",
+   "4月",
+   "5月",
+   "6月",
+   "7月",
+   "8月",
+   "9月",
+   "10月",
+   "11月",
+   "12月"
+  ],
+  "ay": [
+   "1月",
+   "2月",
+   "3月",
+   "4月",
+   "5月",
+   "6月",
+   "7月",
+   "8月",
+   "9月",
+   "10月",
+   "11月",
+   "12月"
+  ],
+  "gunler": [
+   "月曜日",
+   "火曜日",
+   "水曜日",
+   "木曜日",
+   "金曜日",
+   "土曜日",
+   "日曜日"
+  ],
+  "cogul": "tek",
+  "para": "TRY",
+  "aykisa": "{m}月{d}日",
+  "ayyil": "{y}年{m}月",
+  "bitisik": true,
+  "puan": "pt",
+  "ayyy": "{yy}年{m}月",
+  "ceyrek": "{y}年第{q}四半期",
+  "hafta": "{y}年第{n}週"
+ },
+ "ko": {
+  "ad": "한국어",
+  "en": "Korean",
+  "binlik": ",",
+  "ondalik": ".",
+  "yuzde": "{}%",
+  "tarih": "{y}-{mm}-{dd}",
+  "gun": "{y}년 {m}월 {d}일",
+  "birim": [
+   [
+    1000000000000.0,
+    "조"
+   ],
+   [
+    100000000.0,
+    "억"
+   ],
+   [
+    10000.0,
+    "만"
+   ]
+  ],
+  "aylar": [
+   "1월",
+   "2월",
+   "3월",
+   "4월",
+   "5월",
+   "6월",
+   "7월",
+   "8월",
+   "9월",
+   "10월",
+   "11월",
+   "12월"
+  ],
+  "ay": [
+   "1월",
+   "2월",
+   "3월",
+   "4월",
+   "5월",
+   "6월",
+   "7월",
+   "8월",
+   "9월",
+   "10월",
+   "11월",
+   "12월"
+  ],
+  "gunler": [
+   "월요일",
+   "화요일",
+   "수요일",
+   "목요일",
+   "금요일",
+   "토요일",
+   "일요일"
+  ],
+  "cogul": "tek",
+  "para": "TRY",
+  "aykisa": "{m}월 {d}일",
+  "ayyil": "{y}년 {m}월",
+  "bitisik": true,
+  "puan": "%p",
+  "ayyy": "{yy}년 {m}월",
+  "ceyrek": "{y}년 {q}분기",
+  "hafta": "{y}년 {n}주차"
+ }
+}

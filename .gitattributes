@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.woff2 binary
+*.png binary
+# Dışarı verilen kopyaya girmeyen çalışma notları: git archive bunları atlar, --kisisel-yok kopyası da (bt/core/pack.py)
+/docs/research export-ignore
+/PLAN.md export-ignore
+/ROADMAP.md export-ignore
+/yayimla.sh export-ignore
+/baslat.sh export-ignore
+/baslat.command export-ignore
+/baslat.bat export-ignore

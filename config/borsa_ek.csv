@@ -1,0 +1,224 @@
+# Şirket dizininde kodu bulunmayan hisseler (borsa;hisse kodu;ad;sektör;sanayi kolu;büyüklük: 1 nano … 6 mega, bilinmiyorsa boş). Kahire'nin dizindeki kodları ISIN'dir; işlem kodları buradan gelir.
+EG;AALR;General Company for Land Reclamation Development and Reconstruction;Consumer Staples;Food Products
+EG;ABUK;Abuqir Fertilizers and Chemical Industries;Materials;Chemicals
+EG;ACAMD;Arab Co for Asset Management and Development;Real Estate;Real Estate Development & Services
+EG;ACGC;Arab Cotton Ginning;Consumer Discretionary;Apparel & Luxury Goods
+EG;ACTF;Act Financial;Financials;Capital Markets
+EG;ADCI;Arab Drug Company for Pharmaceuticals and Chemical Industries;Health Care;Pharmaceuticals
+EG;ADIB;Abu Dhabi Islamic Bank - Egypt;Financials;Banks
+EG;ADPC;Arab Dairy Products;Consumer Staples;Food Products
+EG;AFDI;Al Ahly for Development and Investment;Financials;Capital Markets
+EG;AIFI;Atlas for Investment & Food Industries;Consumer Staples;Food Products
+EG;AJWA;Ajwa for Food Industries Co Egypt;Consumer Staples;Food Products
+EG;ALCN;Alexandria Container and Cargo Handling;Industrials;Transport Infrastructure
+EG;ALEX;Alexandria Portland Cement;Materials;Building Materials
+EG;ALUM;Arab Aluminum;Materials;Mining & Metals
+EG;AMER;Amer Group Holding;Real Estate;Real Estate Development & Services
+EG;AMES;Alexandria Medical Services;Health Care;Health Care Providers
+EG;AMIA;Arab Moltaka Investments;Financials;Capital Markets
+EG;AMOC;Alexandria Mineral Oils;Energy;Oil, Gas & Fuels
+EG;AMPI;Novida for Investment and Technology;Information Technology;IT Services
+EG;APPC;Advanced Pharmaceutical Packaging;Materials;Packaging
+EG;ARAB;Arab Developers Holding;Real Estate;Real Estate Development & Services
+EG;ARCC;Arabian Cement;Materials;Building Materials
+EG;ASCM;ASEC Co for Mining;Materials;Mining & Metals
+EG;ASPI;Aspire Capital Holding for Financial Investments;Financials;Capital Markets
+EG;ATQA;Misr National Steel;Materials;Mining & Metals
+EG;AXPH;Alexandria Company for Pharmaceuticals and Chemical Industries;Health Care;Pharmaceuticals
+EG;BIDI;El Badr Investment and Development-bid;Real Estate;Real Estate Development & Services
+EG;BINV;B Investments Holding;Financials;Capital Markets
+EG;BIOC;GlaxoSmithKline;Health Care;Pharmaceuticals
+EG;BONY;Bonyan Development and Trade;Real Estate;Real Estate Development & Services
+EG;BTFH;Beltone Holding;Financials;Capital Markets
+EG;CAED;Cairo for Educational Affairs;Consumer Discretionary;Consumer Services
+EG;CANA;Suez Canal Bank;Financials;Banks
+EG;CCAP;Qalaa for Financial Investments;Industrials;Conglomerates
+EG;CCRS;Gulf Canadian Company for Arab Real Estate Investment;Real Estate;Real Estate Development & Services
+EG;CEFM;Middle Egypt Flour Mills;Consumer Staples;Food Products
+EG;CERA;Arab Ceramic;Industrials;Building Products
+EG;CICH;CI Capital Holding for Financial Investments;Financials;Capital Markets
+EG;CIEB;Credit Agricole Egypt;Financials;Banks
+EG;CIRA;Cairo for Investment and Real Estate Developments - CIRA Education;Consumer Discretionary;Consumer Services
+EG;CLHO;Cleopatra Hospital;Health Care;Health Care Providers
+EG;CNFN;Contact Financial Holding;Financials;Consumer Lending
+EG;COMI;Commercial International Bank Egypt CIB;Financials;Banks
+EG;COPR;Copper for Commercial Investment & Real Estate Development;Real Estate;Real Estate Development & Services
+EG;COSG;Cairo Oils & Soap;Consumer Staples;Food Products
+EG;CPCI;Kahira Pharmaceuticals and Chemical Industries;Health Care;Pharmaceuticals
+EG;CRST;Creast Mark for Contracting and Real Estate Development;Real Estate;Real Estate Development & Services
+EG;CSAG;Canal Shipping Agencies;Industrials;Shipping
+EG;DAPH;Development and Engineering Consultants;Industrials;Professional Services
+EG;DCRC;Delta Co for Construction and Rebuilding;Industrials;Construction & Engineering
+EG;DEIN;Delta Insurance;Financials;Insurance
+EG;DSCW;Dice Sports and Casual Wear;Consumer Discretionary;Apparel & Luxury Goods
+EG;DTPP;Delta Co for Printing and Packaging;Industrials;Commercial Services
+EG;EALR;Arab Co for Land Reclamation;Consumer Staples;Food Products
+EG;EASB;Egyptian Arabian Company Themar for Securities Brokerage;Financials;Capital Markets
+EG;EAST;Eastern;Consumer Staples;Tobacco
+EG;EBSC;Osool ESB Securities Brokerage;Financials;Capital Markets
+EG;ECAP;Al Ezz Ceramic and Porcelain;Industrials;Building Products
+EG;EDFM;East Delta Flour Mills;Consumer Staples;Food Products
+EG;EEII;Arab Engineering Industries;Industrials;Machinery
+EG;EFIC;Egyptian Financial and Industrial;Materials;Chemicals
+EG;EFID;Edita Food Industries;Consumer Staples;Food Products
+EG;EFIH;E-finance for Digital and Financial Investments;Financials;Payments & Specialty Finance
+EG;EGAL;Egypt Aluminum;Materials;Mining & Metals
+EG;EGAS;Egypt Gas;Utilities;Gas Utilities
+EG;EGCH;Egyptian Chemical Industries KIMA;Materials;Chemicals
+EG;EGREF;Egyptians Real Estate Fund;Real Estate;Diversified REITs
+EG;EGTS;Egyptian Resorts;Real Estate;Real Estate Development & Services
+EG;EHDR;Egyptians for Housing & Development Reconstruction;Real Estate;Real Estate Development & Services
+EG;ELEC;Electro Cable Egypt;Industrials;Electrical Equipment
+EG;ELKA;Cairo for Housing and Development;Real Estate;Real Estate Development & Services
+EG;ELNA;El Nasr for Manufacturing Agricultural Crops;Consumer Staples;Food Products
+EG;ELSH;El Shams Housing and Urbanization;Real Estate;Real Estate Development & Services
+EG;ELWA;El Wadi for International and Investment Development;Real Estate;Real Estate Development & Services
+EG;EMFD;Emaar Misr for Development;Real Estate;Real Estate Development & Services
+EG;ENGC;Industrial Engineering Co for Construction and Development;Industrials;Construction & Engineering
+EG;EPCO;Egypt Poultry;Consumer Staples;Food Products
+EG;EPPK;El Ahram Company for Printing and Packaging;Industrials;Commercial Services
+EG;ESRS;Ezz Steel;Materials;Mining & Metals
+EG;ETEL;Telecom Egypt;Communication Services;Fixed & Integrated Telecom
+EG;ETRS;Egyptian Transport and Commercial Services Co. -EGYTRANS NOSCO;Industrials;Freight & Logistics
+EG;EXPA;Export Development Bank of Egypt;Financials;Banks
+EG;FAIT;Faisal Islamic Bank of Egypt;Financials;Banks
+EG;FERC;Ferchem Egypt Fertilizers and Chemicals;Materials;Chemicals
+EG;FIRE;First Investment and Real Estate Development;Real Estate;Real Estate Development & Services
+EG;FNAR;Al Fanar Contracting Construction Trade Import and Export;Industrials;Construction & Engineering
+EG;FTNS;Fitness Prime;Consumer Discretionary;Hospitality & Leisure
+EG;FWRY;Fawry for Banking Technology and Electronic Payments;Financials;Payments & Specialty Finance
+EG;GBCO;GB Corp;Consumer Discretionary;Automobiles
+EG;GDWA;Gadwa for Industrial Development;Industrials;Conglomerates
+EG;GGCC;Giza General Contracting and Real Estate Investment;Industrials;Construction & Engineering
+EG;GGRN;Go Green for Agricultural Investment and Development;Consumer Staples;Food Products
+EG;GIHD;Gharbia Islamic Housing Development;Real Estate;Real Estate Development & Services
+EG;GOUR;Gourmet Egypt.com Foods;Consumer Staples;Food Products
+EG;GPIM;GPI for Urban Growth;Real Estate;Real Estate Development & Services
+EG;GRCA;Grand Capital for Financial Investments;Financials;Capital Markets
+EG;GSSC;General Co for Silos and Storage;Industrials;Freight & Logistics
+EG;GTHE;Global Telecom Holding;Communication Services;Wireless Telecom
+EG;HBCO;Heibco for Commercial Investments and Real Estate Development;Real Estate;Real Estate Development & Services
+EG;HCFI;Holding Company for Financial Investments;Financials;Capital Markets
+EG;HDBK;Housing and Development Bank;Financials;Banks
+EG;HELI;Misr El Gadida for Housing and Development;Real Estate;Real Estate Development & Services
+EG;HRHO;EFG Holding;Financials;Capital Markets
+EG;IBCT;International Business Corporation for Trading Commercial Agencies;Consumer Discretionary;Wholesale Distributors
+EG;ICFC;International Co for Fertilizers & Chemicals;Materials;Chemicals
+EG;ICID;International Company for Investment and Development;Financials;Capital Markets
+EG;IDRE;New Ismailia for Urban Development;Real Estate;Real Estate Development & Services
+EG;IEEC;Industrial and Engineering Enterprises;Industrials;Construction & Engineering
+EG;IFAP;International Co for Agricultural Corps;Consumer Staples;Food Products
+EG;INEG;Integrated Engineering Group;Industrials;Construction & Engineering
+EG;INFI;Ismailia National Company for Food Industries;Consumer Staples;Food Products
+EG;IRAX;Al Ezz Dekheila Steel Company - Alexandria;Materials;Mining & Metals
+EG;IRON;Egyptian Iron & Steel;Materials;Mining & Metals
+EG;ISMA;Ismailia Misr Poultry;Consumer Staples;Food Products
+EG;ISMQ;Iron and Steel for Mines and Quarries;Materials;Mining & Metals
+EG;ISPH;Ibnsina Pharma;Health Care;Health Care Providers
+EG;JUFO;Juhayna Food Industries;Consumer Staples;Food Products
+EG;KABO;El Nasr Clothing and Textiles;Consumer Discretionary;Apparel & Luxury Goods
+EG;KNGC;El Nasr Glass & Crystal;Industrials;Building Products
+EG;KRDI;AL Khair River for Development Agricultural Investment and Environmental Service;Consumer Staples;Food Products
+EG;KWIN;Cairo National Co for Investment and Securities;Financials;Capital Markets
+EG;KZPC;Kafr El Zayat Pesticides and Chemicals;Materials;Chemicals
+EG;LCSW;Lecico Egypt;Industrials;Building Products
+EG;LUTS;Lotus for Agricultural Investments and Development;Consumer Staples;Food Products
+EG;MAAL;Marseilia Egyptian Gulf Real Estate Investment;Real Estate;Real Estate Development & Services
+EG;MASR;Madinet Masr for Housing and Development;Real Estate;Real Estate Development & Services
+EG;MBEG;MB for Engineering and Contracting;Industrials;Construction & Engineering
+EG;MBSC;Misr Beni-Suef Cement;Materials;Building Materials
+EG;MCQE;Misr Cement;Materials;Building Materials
+EG;MCRO;Macro Group Pharmaceutical;Health Care;Pharmaceuticals
+EG;MENA;Mena for Touristic and Real Estate Investment;Real Estate;Real Estate Development & Services
+EG;MEPA;Medical Packaging;Materials;Packaging
+EG;MFPC;Misr Fertilizers Production;Materials;Chemicals
+EG;MFSC;Egypt Free Shops;Consumer Discretionary;Specialty Retail
+EG;MHOT;Misr Hotels;Consumer Discretionary;Hospitality & Leisure
+EG;MICH;Misr Chemical Industries;Materials;Chemicals
+EG;MILS;North Cairo Flour Mills;Consumer Staples;Food Products
+EG;MIPH;Minapharm Pharmaceuticals;Health Care;Pharmaceuticals
+EG;MKIT;Misr Kuwait Investment and Trading;Financials;Capital Markets
+EG;MMAT;Marsa Marsa Alam for Tourism Development;Real Estate;Real Estate Development & Services
+EG;MOED;Egyptian Modern Education Systems;Consumer Discretionary;Consumer Services
+EG;MOIN;Mohandes Insurance;Financials;Insurance
+EG;MOSC;Misr Oils and Soap;Consumer Staples;Food Products
+EG;MPCI;Memphis Pharmaceuticals and Chemical Industries;Health Care;Pharmaceuticals
+EG;MPCO;Mansoura Poultry;Consumer Staples;Food Products
+EG;MPRC;Egyptian Media Production City;Communication Services;Media
+EG;MTIE;MM Group for Industry and International Trade;Consumer Discretionary;Wholesale Distributors
+EG;NAPR;National Printing;Industrials;Commercial Services
+EG;NARE;Naeem Real Estate Holding Group;Real Estate;Real Estate Development & Services
+EG;NBKE;National Bank of Kuwait Egypt;Financials;Banks
+EG;NCCW;Nasr Company for Civil Works;Industrials;Construction & Engineering
+EG;NCGC;Nile Cotton Ginning;Consumer Discretionary;Apparel & Luxury Goods
+EG;NEDA;North Upper Egypt Development and Agricultural Production;Consumer Staples;Food Products
+EG;NHPS;National Company for Housing for Professional Syndicates;Real Estate;Real Estate Development & Services
+EG;NINH;Nozha International Hospital;Health Care;Health Care Providers
+EG;NIPH;El Nile Company for Pharmaceuticals and Chemical Industries;Health Care;Pharmaceuticals
+EG;OBRI;El Ebour Company for Real Estate Investment;Real Estate;Real Estate Development & Services
+EG;OCDI;Sixth of October Development and Investment;Real Estate;Real Estate Development & Services
+EG;OCPH;October Pharma For Pharmaceutical Industries;Health Care;Pharmaceuticals
+EG;ODIN;ODIN Investments;Financials;Capital Markets
+EG;OFH;O B Financial Holding;Financials;Capital Markets
+EG;OIH;Orascom Investment Holding;Industrials;Conglomerates
+EG;OLFI;Obour Land for Food Industries;Consumer Staples;Food Products
+EG;ORAS;Orascom Construction PLC;Industrials;Construction & Engineering
+EG;ORWE;Oriental Weavers Carpets;Consumer Discretionary;Household Durables
+EG;PACH;Paints and Chemical Industries;Materials;Chemicals
+EG;PHAR;Egyptian International Pharmaceutical Industries;Health Care;Pharmaceuticals
+EG;PHDC;Palm Hills Development;Real Estate;Real Estate Development & Services
+EG;PHGC;Premium Healthcare Group;Health Care;Health Care Providers
+EG;PHTV;Pyramisa Hotels and Resorts;Consumer Discretionary;Hospitality & Leisure
+EG;POCO;Port Said Containers and Cargo Handling;Industrials;Transport Infrastructure
+EG;POUL;Cairo Poultry;Consumer Staples;Food Products
+EG;PRCL;General Company for Ceramic and Porcelain Products;Industrials;Building Products
+EG;PRDC;Pioneers Properties for Urban Development PRE Group;Real Estate;Real Estate Development & Services
+EG;PRMH;Prime Holding for Financial Investments;Financials;Capital Markets
+EG;QNBE;Qatar National Bank ALAHLI;Financials;Banks
+EG;RACC;RAYA Customer Experience;Industrials;Professional Services
+EG;RAKT;General Company for Paper Industry;Materials;Paper & Wood Products
+EG;RAYA;Raya Holding for Financial Investment;Information Technology;IT Services
+EG;RKAZ;REKAZ Financial Holding;Financials;Capital Markets
+EG;RMDA;Tenth of Ramadan for Pharmaceutical Industries and Diagnostic Reagents (Rameda);Health Care;Pharmaceuticals
+EG;ROTO;Rowad Tourism;Consumer Discretionary;Hospitality & Leisure
+EG;RREI;Arab Real Estate Investment;Real Estate;Real Estate Development & Services
+EG;RTVC;Remco Tourism Villages Construction;Consumer Discretionary;Hospitality & Leisure
+EG;RUBX;Rubex International for Plastic and Acrylic Manufacturing;Materials;Chemicals
+EG;SAUD;Al Baraka Bank Egypt;Financials;Banks
+EG;SCEM;Sinai Cement;Materials;Building Materials
+EG;SCFM;South Cairo and Giza Mills and Bakeries;Consumer Staples;Food Products
+EG;SCTS;Suez Canal Company for Technology Settling;Consumer Discretionary;Consumer Services
+EG;SDTI;Sharm Dreams Company For Touristic Investment;Consumer Discretionary;Hospitality & Leisure
+EG;SEIG;Saudi Egyptian Investment and Finance;Financials;Capital Markets
+EG;SINA;Sinai Manganese;Materials;Mining & Metals
+EG;SIPC;Sabaa International Company for Pharmaceutical & Chemical Industries;Health Care;Pharmaceuticals
+EG;SKPC;Sidi Kerir Petrochemicals;Materials;Chemicals
+EG;SMFR;Samad Misr EGYFERT;Materials;Chemicals
+EG;SNFC;Sharkia National Company for Food Security;Consumer Staples;Food Products
+EG;SPIN;Alexandria Spinning and Weaving;Consumer Discretionary;Apparel & Luxury Goods
+EG;SPMD;Speed Medical;Health Care;Health Care Providers
+EG;SUGR;Delta Sugar;Consumer Staples;Food Products
+EG;SVCE;South Valley Cement;Materials;Building Materials
+EG;SWDY;Elsewedy Electric;Industrials;Electrical Equipment
+EG;TALM;Taaleem Management Services;Consumer Discretionary;Consumer Services
+EG;TANM;Tanmiya for Real Estate Investment;Real Estate;Real Estate Development & Services
+EG;TAQA;TAQA Arabia;Utilities;Gas Utilities
+EG;TMGH;Talaat Moustafa Group Holding Company TMG Holding;Real Estate;Real Estate Development & Services
+EG;TORA;Egyptian Tourah Portland Cement;Materials;Building Materials
+EG;TWSA;Tawasoa Factoring;Financials;Payments & Specialty Finance
+EG;UASG;United Arab Stevedoring;Industrials;Transport Infrastructure
+EG;UBEE;United Bank;Financials;Banks
+EG;UEFM;Upper Egypt Flour Mills;Consumer Staples;Food Products
+EG;UEGC;El-Saeed Contracting & Real Estate Investment;Industrials;Construction & Engineering
+EG;UNIP;Universal Co for Packaging Materials and Paper;Materials;Packaging
+EG;UNIT;United for Housing & Development;Real Estate;Real Estate Development & Services
+EG;UTOP;Utopia Real Estate Investment and Tourism;Real Estate;Real Estate Development & Services
+EG;VALU;U Consumer Finance;Financials;Consumer Lending
+EG;VERT;Vertika for Industry & Trade;Industrials;Commercial Services
+EG;VLMRA;Valmore Holding;Financials;Capital Markets
+EG;WCDF;Middle and West Delta Flour Mills;Consumer Staples;Food Products
+EG;WKOL;Wadi Kom Ombo for Land Reclamation;Consumer Staples;Food Products
+EG;ZEOT;Extracted Oil and Derivatives;Consumer Staples;Food Products
+EG;ZMID;Zahraa Maadi Investment & Development;Real Estate;Real Estate Development & Services
+HK;0941;China Mobile Limited;Communication Services;Wireless Telecom;6
+HK;0016;Sun Hung Kai Properties Limited;Real Estate;Real Estate Development & Services;5

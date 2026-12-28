@@ -1,0 +1,6 @@
+Symbol,Name,Type,Date,Shares,Price,Cash value,Commission,Notes
+NASDAQ:AAPL,Apple Inc.,Buy,"Mar 2, 2026",4.00,250.50,,1.00,first
+NASDAQ:AAPL,Apple Inc.,Sell,"Oct 1, 2026",6.00,110.00,,1.00,
+ETR:SAP,SAP SE,Buy,"Jun 1, 2026",5.00,180.00,,4.90,
+,,Deposit Cash,"Feb 27, 2026",,,"5,000.00",,
+NYSE:KO,Coca-Cola Co,,,,,,,

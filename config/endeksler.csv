@@ -1,0 +1,87 @@
+kod;ad;grup
+XU100;BIST 100;Ana
+XU030;BIST 30;Ana
+XU050;BIST 50;Ana
+XU500;BIST 500;Ana
+XUTUM;BIST Tüm;Ana
+XTUMY;BIST Tüm-100;Ana
+XYUZO;BIST 100-30;Ana
+XELOT;BIST 50-30;Ana
+XYLDZ;BIST Yıldız;Pazar
+XBANA;BIST Ana;Pazar
+XHARZ;BIST Halka Arz;Pazar
+XKOBI;BIST KOBİ Sanayi;Pazar
+XUSIN;BIST Sınai;Sektör
+XUHIZ;BIST Hizmetler;Sektör
+XUMAL;BIST Mali;Sektör
+XUTEK;BIST Teknoloji;Sektör
+XBANK;BIST Banka;Sektör
+XLBNK;BIST Likit Banka;Sektör
+X10XB;BIST Banka Dışı Likit 10;Sektör
+XAKUR;BIST Aracı Kurumlar;Sektör
+XBLSM;BIST Bilişim;Sektör
+XELKT;BIST Elektrik;Sektör
+XFINK;BIST Finansal Kiralama Faktoring;Sektör
+XGIDA;BIST Gıda İçecek;Sektör
+XGMYO;BIST Gayrimenkul Y.O.;Sektör
+XGSYO;BIST Girişim Sermayesi Y.O.;Sektör
+XHOLD;BIST Holding ve Yatırım;Sektör
+XILTM;BIST İletişim;Sektör
+XINSA;BIST İnşaat;Sektör
+XKAGT;BIST Orman Kağıt Basım;Sektör
+XKMYA;BIST Kimya Petrol Plastik;Sektör
+XMADN;BIST Madencilik;Sektör
+XMANA;BIST Metal Ana;Sektör
+XMESY;BIST Metal Eşya Makine;Sektör
+XSGRT;BIST Sigorta;Sektör
+XSPOR;BIST Spor;Sektör
+XTAST;BIST Taş Toprak;Sektör
+XTCRT;BIST Ticaret;Sektör
+XPTIC;BIST Perakende Ticaret;Sektör
+XTTIC;BIST Toptan Ticaret;Sektör
+XTEKS;BIST Tekstil Deri;Sektör
+XTRZM;BIST Turizm;Sektör
+XKNKL;BIST Konaklama;Sektör
+XYIHZ;BIST Yiyecek ve İçecek Hizmetleri;Sektör
+XULAS;BIST Ulaştırma;Sektör
+XYORT;BIST Menkul Kıymet Y.O.;Sektör
+XTMTU;BIST Temettü;Strateji
+XTM25;BIST Temettü 25;Strateji
+XTM25S;BIST Temettü 25 Sınırlı 10;Strateji
+XT05Y;BIST Temettü 5 Yıl;Strateji
+XT10Y;BIST Temettü 10 Yıl;Strateji
+XUGRA;BIST Geri Alım;Strateji
+XKURY;BIST Kurumsal Yönetim;Strateji
+XUSRD;BIST Sürdürülebilirlik;Strateji
+XSD25;BIST Sürdürülebilirlik 25;Strateji
+XKTUM;BIST Katılım Tüm;Katılım
+XK100;BIST Katılım 100;Katılım
+XK050;BIST Katılım 50;Katılım
+XK030;BIST Katılım 30;Katılım
+XK030EA;BIST Katılım 30 Eşit Ağırlıklı Getiri;Katılım
+XKTMT;BIST Katılım Temettü;Katılım
+XSRDK;BIST Katılım Sürdürülebilirlik;Katılım
+X030C;BIST 30 Sınırlı 25;Sınırlı
+X030S;BIST 30 Sınırlı 10;Sınırlı
+X030EA;BIST 30 Eşit Ağırlıklı Getiri;Sınırlı
+X100C;BIST 100 Sınırlı 25;Sınırlı
+X100S;BIST 100 Sınırlı 10;Sınırlı
+XELOC;BIST 50-30 Sınırlı 25;Sınırlı
+XELOS;BIST 50-30 Sınırlı 10;Sınırlı
+XGYOS;BIST Gayrimenkul Y.O. Sınırlı;Sınırlı
+XSINS;BIST Sınai Sınırlı;Sınırlı
+XTKJS;BIST Teknoloji Sınırlı;Sınırlı
+XSADA;BIST Adana;Şehir
+XSANK;BIST Ankara;Şehir
+XSANT;BIST Antalya;Şehir
+XSAYD;BIST Aydın;Şehir
+XSBAL;BIST Balıkesir;Şehir
+XSBUR;BIST Bursa;Şehir
+XSDNZ;BIST Denizli;Şehir
+XSIST;BIST İstanbul;Şehir
+XSIZM;BIST İzmir;Şehir
+XSKAY;BIST Kayseri;Şehir
+XSKOC;BIST Kocaeli;Şehir
+XSKON;BIST Konya;Şehir
+XSMNS;BIST Manisa;Şehir
+XSTKR;BIST Tekirdağ;Şehir

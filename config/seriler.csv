@@ -1,0 +1,168 @@
+# Makro seriler. Satır ekleyebilirsin.
+# kod;ad;grup;birim;frekans;kaynak;not
+# frekans: G gün, I iş günü, H hafta, A ay, C çeyrek, Y yıl
+# kaynak: evds:SERİ | fred:SERİ | wb:ÜLKE/GÖSTERGE | imf:ÜLKE/GÖSTERGE | bist:tlref | =yoy(KOD) =mom(KOD) =sum12(KOD) =ifade
+TUFE;TÜFE (2003=100);Enflasyon;endeks;A;evds:TP.GENENDEKS.T1;TÜİK
+TUFE.Y;TÜFE, yıllık;Enflasyon;%;A;=yoy(TUFE);Tüketici fiyatlarının geçen yılın aynı ayına göre artışı. Manşet enflasyon budur
+TUFE.M;TÜFE, aylık;Enflasyon;%;A;=mom(TUFE);Bir önceki aya göre. Mevsim etkisi arındırılmamış
+TUFEB.Y;Çekirdek B, yıllık;Enflasyon;%;A;=yoy(TUFEB);İşlenmemiş gıda, enerji, alkollü içki, tütün ve altın dışındaki fiyatlar
+TUFEB;Çekirdek B (2025=100);Enflasyon;endeks;A;evds:TP.FE25.OKTG03;
+TUFEC;Çekirdek C (2025=100);Enflasyon;endeks;A;evds:TP.FE25.OKTG04;
+TUFEC.Y;Çekirdek C, yıllık;Enflasyon;%;A;=yoy(TUFEC);Gıda, enerji, alkollü içki, tütün ve altın dışındaki fiyatlar. Oynak kalemler çıkınca kalıcı eğilim daha iyi görünür
+TUFEC.M;Çekirdek C, aylık;Enflasyon;%;A;=mom(TUFEC);Gıda, enerji, alkollü içki, tütün ve altın dışındaki fiyatlar. Bir önceki aya göre. Mevsim etkisi arındırılmamış
+GIDA;TÜFE gıda (2025=100);Enflasyon;endeks;A;evds:TP.FE25.OKTG10;
+GIDA.Y;Gıda enflasyonu, yıllık;Enflasyon;%;A;=yoy(GIDA);
+HIZMET;TÜFE hizmet (2025=100);Enflasyon;endeks;A;evds:TP.FE25.OKTG23;
+HIZMET.Y;Hizmet enflasyonu, yıllık;Enflasyon;%;A;=yoy(HIZMET);Kira, lokanta, ulaştırma, haberleşme ve öteki hizmetlerin fiyatı
+KIRA;TÜFE kira (2025=100);Enflasyon;endeks;A;evds:TP.FE25.OKTG24;
+KIRA.Y;Kira enflasyonu, yıllık;Enflasyon;%;A;=yoy(KIRA);Bütün kiracıların ödediği kira, eski sözleşmeler dahil. Yalnız yeni sözleşmeler: Yeni kiracı kirası
+UFE;Yurt içi ÜFE;Enflasyon;endeks;A;evds:TP.YURTICIUFE.BE36;
+UFE.Y;Yurt içi ÜFE, yıllık;Enflasyon;%;A;=yoy(UFE);Yurt içinde üretilip yurt içine satılan malların üretici satış fiyatı, vergiler hariç
+UFE.M;Yurt içi ÜFE, aylık;Enflasyon;%;A;=mom(UFE);Yurt içinde üretilip yurt içine satılan malların üretici satış fiyatı, vergiler hariç. Bir önceki aya göre
+TUFEMA;TÜFE, mevsimsellikten arındırılmış;Enflasyon;endeks;A;evds:TP.TUKFIYARND.OKTG01;
+TUFEMA.M;TÜFE, mevsimsellikten arındırılmış, aylık;Enflasyon;%;A;=mom(TUFEMA);
+TUFECMA;Çekirdek C, mevsimsellikten arındırılmış;Enflasyon;endeks;A;evds:TP.TUKFIYARND.OKTG04;
+TUFECMA.M;Çekirdek C, mevsimsellikten arındırılmış, aylık;Enflasyon;%;A;=mom(TUFECMA);
+HIZMETMA;Hizmet, mevsimsellikten arındırılmış;Enflasyon;endeks;A;evds:TP.TUKFIYARND.OKTG23;
+HIZMETMA.M;Hizmet, mevsimsellikten arındırılmış, aylık;Enflasyon;%;A;=mom(HIZMETMA);
+MALMA;Temel mal, mevsimsellikten arındırılmış;Enflasyon;endeks;A;evds:TP.TUKFIYARND.OKTG18;
+MALMA.M;Temel mal, mevsimsellikten arındırılmış, aylık;Enflasyon;%;A;=mom(MALMA);
+BEK12;12 ay sonrası enflasyon beklentisi (piyasa);Beklenti;%;A;evds:TP.ENFBEK.PKA12ENF;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEK12R;12 ay sonrası enflasyon beklentisi (reel sektör);Beklenti;%;A;evds:TP.ENFBEK.IYA12ENF;TCMB'nin imalat sanayisi şirketlerine sorduğu İktisadi Yönelim Anketi
+BEK12H;12 ay sonrası enflasyon beklentisi (hanehalkı);Beklenti;%;A;evds:TP.ENFBEK.HBA12ENF;Hanelere sorulan beklenti anketi
+BEKYS;Cari yıl sonu TÜFE beklentisi;Beklenti;%;A;evds:TP.PKAUO.S01.D.U;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEKGY;Gelecek yıl sonu TÜFE beklentisi;Beklenti;%;A;evds:TP.PKAUO.S01.I.U;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEK24;24 ay sonrası TÜFE beklentisi;Beklenti;%;A;evds:TP.PKAUO.S01.F.U;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEKFAIZ1;İlk toplantı politika faizi beklentisi;Beklenti;%;A;evds:TP.PKAUO.S04.C.U;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEKFAIZYS;Yıl sonu politika faizi beklentisi;Beklenti;%;A;evds:TP.PKAUO.S04.H.U;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEKFAIZ12;12 ay sonrası politika faizi beklentisi;Beklenti;%;A;evds:TP.PKAUO.S04.D.U;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEKKURYS;Yıl sonu dolar kuru beklentisi;Beklenti;TL;A;evds:TP.PKAUO.S05.B.U;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEKKUR12;12 ay sonrası dolar kuru beklentisi;Beklenti;TL;A;evds:TP.PKAUO.S05.C.U;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEKBUY;Cari yıl büyüme beklentisi;Beklenti;%;A;evds:TP.PKAUO.S07.A.U;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEKBUYGY;Gelecek yıl büyüme beklentisi;Beklenti;%;A;evds:TP.PKAUO.S07.B.U;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEKAY;İçinde bulunulan ayın TÜFE beklentisi;Beklenti;%;A;evds:TP.PKAUO.S01.A.U;Bir önceki aya göre. TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+BEK5Y;5 yıl sonrası TÜFE beklentisi;Beklenti;%;A;evds:TP.PKAUO.S01.G.U;TCMB'nin finans ve reel kesim uzmanlarına sorduğu Piyasa Katılımcıları Anketi
+POLITIKA;TCMB politika faizi (1 hafta repo);Faiz;%;A;evds:TP.BISPOLFAIZ.TUR;Aylık ortalama değil, ay sonu
+AOFM;BIST gecelik repo ağırlıklı ortalama;Faiz;%;I;evds:TP.AOFOBAP;Borsa İstanbul'da tahvil karşılığı bir gecelik TL borçlanmanın ortalama faizi
+TLREF;TLREF gecelik referans faiz;Faiz;%;I;bist:tlref;Borsa İstanbul'da bir gecelik TL borçlanmanın ortalama faizi. Değişken faizli tahvil ve kredilerin ölçüsüdür
+MEVDUAT;TL mevduat faizi (toplam, akım);Faiz;%;H;evds:TP.TRY.MT06;Yıllık bileşik. O hafta açılan hesapların ağırlıklı ortalaması
+MEVDUAT1A;TL mevduat faizi, 1 aya kadar;Faiz;%;H;evds:TP.TRY.MT01;Yıllık bileşik. O hafta açılan hesapların ağırlıklı ortalaması
+MEVDUAT3A;TL mevduat faizi, 3 aya kadar;Faiz;%;H;evds:TP.TRY.MT02;Yıllık bileşik. O hafta açılan hesapların ağırlıklı ortalaması
+MEVDUAT6A;TL mevduat faizi, 6 aya kadar;Faiz;%;H;evds:TP.TRY.MT03;Yıllık bileşik. O hafta açılan hesapların ağırlıklı ortalaması
+MEVDUAT12A;TL mevduat faizi, 1 yıla kadar;Faiz;%;H;evds:TP.TRY.MT04;Yıllık bileşik. O hafta açılan hesapların ağırlıklı ortalaması
+MEVDUATUSD;Dolar mevduat faizi;Faiz;%;H;evds:TP.USD.MT06;Yıllık bileşik. O hafta açılan hesapların ağırlıklı ortalaması
+KRTICARI;Ticari kredi faizi (TL);Faiz;%;H;evds:TP.KTF17;Yıllık bileşik (efektif). O hafta kullandırılan kredilerin ağırlıklı ortalaması
+KRIHTIYAC;İhtiyaç kredisi faizi;Faiz;%;H;evds:TP.KTF10;Yıllık bileşik (efektif). O hafta kullandırılan kredilerin ağırlıklı ortalaması
+KRTASIT;Taşıt kredisi faizi;Faiz;%;H;evds:TP.KTF11;Yıllık bileşik (efektif). O hafta kullandırılan kredilerin ağırlıklı ortalaması
+KRKONUT;Konut kredisi faizi;Faiz;%;H;evds:TP.KTF12;Yıllık bileşik (efektif). O hafta kullandırılan kredilerin ağırlıklı ortalaması
+REEL.POL;Reel politika faizi (politika − TÜFE);Faiz;%;A;=POLITIKA-TUFE.Y;Politika faizi eksi yıllık TÜFE. Artı: faiz gerçekleşen enflasyonun üstünde
+REEL.EX;Reel politika faizi, beklentiye göre;Faiz;%;A;=POLITIKA-BEK12;Politika faizi eksi piyasanın 12 ay sonrası enflasyon beklentisi. Artı: faiz beklenen enflasyonun üstünde
+FONMAL;TCMB ortalama fonlama maliyeti;Faiz;%;I;evds:TP.APIFON4;TCMB'nin bankalara verdiği TL'nin ortalama faizi
+REZALTIN;TCMB altın rezervi;Rezerv;mn USD;H;evds:TP.AB.C1;TCMB'nin altınının dolar değeri. Altın fiyatı oynayınca miktar aynı kalsa da değişir
+REZDOVIZ;TCMB döviz rezervi;Rezerv;mn USD;H;evds:TP.AB.C2;TCMB rezervinin altın dışındaki bölümü
+REZBRUT;TCMB brüt rezerv;Rezerv;mn USD;H;evds:TP.AB.TOPLAM;Altın ve döviz rezervinin toplamı. TCMB'nin bankalara ve başka ülkelere döviz borcu düşülmemiştir
+AB.DV;TCMB dış varlıkları;Rezerv;bin TL;I;evds:TP.AB.A02;
+AB.DY;TCMB toplam döviz yükümlülükleri;Rezerv;bin TL;I;evds:TP.AB.A10;
+REZNET;TCMB net rezerv (analitik bilançodan);Rezerv;mn USD;I;=(AB.DV-AB.DY)/USDTRY/1000;Swap dahil. Dış varlıktan toplam döviz yükümlülüğü çıkarılıp dolara çevrildi.
+APIFON;TCMB açık piyasa işlemleri, bilanço yükümlülüğü;Rezerv;bin TL;I;evds:TP.AB.A24;Bilanço işaretiyle: artı, TCMB'nin piyasadan çektiği TL. Net fonlamanın ters işaretlisidir
+FONNET;TCMB net fonlama;Rezerv;mn TL;I;evds:TP.APIFON3;Açık piyasa işlemlerinin net tutarı. Artı: TCMB piyasaya TL veriyor. Eksi: piyasadan TL çekiyor
+SWAPAL;TCMB swap stoku, döviz alım yönlü;Rezerv;mn USD;I;evds:TP.SWAPTEKTAR.TOTALSTOKALIMYONLU;TCMB'nin bankalardan döviz alıp TL verdiği, vadesinde dövizi geri vereceği takaslar
+SWAPSAT;TCMB swap stoku, döviz satım yönlü;Rezerv;mn USD;I;evds:TP.SWAPTEKTAR.TOTALSTOKSATIMYONLU;TCMB'nin bankalara döviz verip TL aldığı, vadesinde dövizi geri alacağı takaslar
+YAB.HISSE;Yabancıların hisse stoku;Yabancı;mn USD;H;evds:TP.MKNETHAR.M1;Yurt dışında yerleşiklerin elindeki hisselerin dolar değeri. Fiyat ve kur oynayınca da değişir
+YAB.DIBS;Yabancıların DİBS stoku;Yabancı;mn USD;H;evds:TP.MKNETHAR.M2;DİBS: devletin yurt içinde çıkardığı tahvil ve bonolar. Yurt dışında yerleşiklerin elindeki tutarın dolar değeri
+YAB.HISSE.N;Yabancı net hisse alımı, haftalık;Yabancı;mn USD;H;evds:TP.MKNETHAR.M7;Yurt dışında yerleşiklerin o haftaki alımı eksi satımı
+YAB.DIBS.N;Yabancı net DİBS alımı, haftalık;Yabancı;mn USD;H;evds:TP.MKNETHAR.M8;Yurt dışında yerleşiklerin o haftaki devlet tahvili ve bonosu alımı eksi satımı
+CARI;Cari işlemler dengesi;Dış denge;mn USD;A;evds:TP.ODANA6.Q01;Dış dünyayla mal, hizmet, faiz ve kâr payı geliri eksi gideri. Eksi: açık
+CARI12;Cari işlemler dengesi, 12 aylık;Dış denge;mn USD;A;=sum12(CARI);Son 12 ayın toplamı. Eksi: açık
+MALDENGE;Mal dengesi;Dış denge;mn USD;A;evds:TP.ODANA6.Q04;Ödemeler dengesi tanımıyla mal ihracatı eksi ithalatı
+NHN;Net hata ve noksan;Dış denge;mn USD;A;evds:TP.ODANA6.Q31;Ödemeler dengesinde kaynağı bulunamayan döviz girişi (artı) ya da çıkışı (eksi)
+IHRACAT;İhracat;Dış denge;bin USD;A;evds:TP.IHRISICREV4.TT;Aylık tutar. Mevsim etkisi arındırılmamış
+ITHALAT;İthalat;Dış denge;bin USD;A;evds:TP.ITHISICREV4.TT;Aylık tutar. Mevsim etkisi arındırılmamış
+DISTIC;Dış ticaret dengesi;Dış denge;bin USD;A;=IHRACAT-ITHALAT;
+DISTIC12;Dış ticaret dengesi, 12 aylık;Dış denge;bin USD;A;=sum12(DISTIC);Son 12 ayın toplamı. Eksi: açık
+TURIZM;Turizm geliri;Dış denge;bin USD;A;evds:TP.TURIZMGELGIT.GK178635;Aylık tutar. Mevsim etkisi arındırılmamış
+KVBORC;Kısa vadeli dış borç;Dış denge;mn USD;A;evds:TP.KISAVADEBORC.1;Alındığında vadesi bir yıl ya da daha kısa olan dış borç
+RDK;Reel efektif döviz kuru (TÜFE, 2025=100);Dış denge;endeks;A;evds:TP.RK.T1.Y;Artış TL'nin reel değer kazandığını gösterir
+CARICEK;Altın ve enerji hariç cari denge;Dış denge;mn USD;A;evds:TP.HARICCARIACIK.K10;Altın ve enerji ticareti çıkarılınca kalan cari denge
+ALTINNET;Net altın ticareti;Dış denge;mn USD;A;evds:TP.HARICCARIACIK.K4;Altın ihracatı eksi ithalatı
+ENERJINET;Net enerji ticareti;Dış denge;mn USD;A;evds:TP.HARICCARIACIK.K7;Enerji ihracatı eksi ithalatı
+SANAYI;Sanayi üretim endeksi (mevsim ve takvim arındırılmış);Büyüme;endeks;A;evds:TP.TSANAYMT2021.BCD;
+SANAYITA;Sanayi üretim endeksi (takvim arındırılmış);Büyüme;endeks;A;evds:TP.TSANAYTKVM2021.BCD;
+SANAYI.Y;Sanayi üretimi, yıllık;Büyüme;%;A;=yoy(SANAYITA);Takvim etkisinden arındırılmış endeksten. TÜİK'in açıkladığı yıllık oran budur
+SANAYI.M;Sanayi üretimi, aylık;Büyüme;%;A;=mom(SANAYI);Mevsim ve takvim etkisinden arındırılmış endeksten. TÜİK'in açıkladığı aylık oran budur
+ISSIZLIK;İşsizlik oranı (arındırılmış);Büyüme;%;A;evds:TP.MEA.TOPLAM.TIG08;İş arayıp bulamayanların işgücüne oranı. Mevsim etkisinden arındırılmış
+ISTIHDAM;İstihdam oranı (arındırılmış);Büyüme;%;A;evds:TP.MEA.TOPLAM.TIG07;Çalışanların 15 yaş ve üstü nüfusa oranı. Mevsim etkisinden arındırılmış
+KKO;Kapasite kullanım oranı (arındırılmış);Büyüme;%;A;evds:TP.KKO.MA;İmalat sanayisinin üretim kapasitesinin ne kadarını kullandığı. Mevsim etkisinden arındırılmış
+RKGE;Reel kesim güven endeksi (arındırılmış);Güven;endeks;A;evds:TP.GY1.N2.MA;TCMB'nin imalat sanayisi şirketlerine sorduğu anket. 100'ün üstü iyimserlik. Mevsim etkisinden arındırılmış
+TGE;Tüketici güven endeksi;Güven;endeks;A;evds:TP.TG2.Y01;TÜİK'in hanelere sorduğu anket. 0-200 arası. 100'ün üstü iyimserlik
+EGE;Ekonomik güven endeksi;Güven;endeks;A;evds:TP.EKONGUV.EKGE;Tüketici, reel kesim, hizmet, perakende ve inşaat güveninin bileşimi. 100'ün üstü iyimserlik
+GSYH;GSYH, zincirlenmiş hacim endeksi;Büyüme;endeks;C;evds:TP.GSYIH50.HY.B1GQ;
+GSYH.Y;Büyüme, yıllık;Büyüme;%;C;=yoy(GSYH);Önceki yılın aynı çeyreğine göre, arındırılmamış zincirlenmiş hacim endeksinden. TÜİK'in manşet büyümesi budur
+ONCU;Bileşik öncü göstergeler endeksi;Büyüme;endeks;A;evds:TP.CLI2.A02;Sanayi üretiminin yönünü önceden göstermesi için seçilmiş serilerin bileşimi. 100: uzun dönem eğilimi
+PERAKENDE;Perakende satış hacmi (mevsim ve takvim arındırılmış);Büyüme;endeks;A;evds:TP.TICSATENDMTEA.G47;
+PERAKENDETA;Perakende satış hacmi (takvim arındırılmış);Büyüme;endeks;A;evds:TP.TICSATENDTEA.G47;
+PERAKENDE.Y;Perakende satış hacmi, yıllık;Büyüme;%;A;=yoy(PERAKENDETA);Takvim etkisinden arındırılmış endeksten. TÜİK'in açıkladığı yıllık oran budur
+PERAKENDE.M;Perakende satış hacmi, aylık;Büyüme;%;A;=mom(PERAKENDE);Mevsim ve takvim etkisinden arındırılmış endeksten. TÜİK'in açıkladığı aylık oran budur
+GSYHMA;GSYH, mevsim ve takvim arındırılmış;Büyüme;endeks;C;evds:TP.GSYIH30.HY.B1GQ;
+GSYHMA.C;GSYH, önceki çeyreğe göre;Büyüme;%;C;=mom(GSYHMA);
+GSYHTL;GSYH, cari fiyatlarla;Büyüme;bin TL;C;evds:TP.GSYIH20.BY.B1GQ;
+KONUT;Konut fiyat endeksi;Konut;endeks;A;evds:TP.KFE.TR;
+KONUT.Y;Konut fiyatı, yıllık;Konut;%;A;=yoy(KONUT);TCMB konut fiyat endeksi. Evlerin nitelik farkı arındırılmış
+KONUTIST.Y;İstanbul konut fiyatı, yıllık;Konut;%;A;=yoy(KONUTIST);TCMB konut fiyat endeksi. Evlerin nitelik farkı arındırılmış
+KONUTIST;İstanbul konut fiyat endeksi;Konut;endeks;A;evds:TP.KFE.TR10;
+KIRAYENI;Yeni kiracı kira endeksi;Konut;endeks;A;evds:TP.YKKE.TR;
+KIRAYENI.Y;Yeni kiracı kirası, yıllık;Konut;%;A;=yoy(KIRAYENI);Yalnız yeni imzalanan kira sözleşmeleri. TÜFE'deki kira eski sözleşmeleri de kapsar
+KONUTSATIS;Konut satışları;Konut;adet;A;evds:TP.AKONUTSAT1.KTRTOPLAM;O ay satılan konut sayısı. Mevsim etkisi arındırılmamış
+KONUTKRSAT;İpotekli konut satışları;Konut;adet;A;evds:TP.AKONUTSAT2.KTRTOPLAM;Konut kredisiyle satılan konut sayısı. Mevsim etkisi arındırılmamış
+KREDI;Yurt içi krediler;Bankacılık;bin TL;H;evds:TP.HPBITABLO6.1;
+KREDI.T;Tüketici kredileri;Bankacılık;bin TL;H;evds:TP.HPBITABLO6.2;
+KREDI.Y;Kredi büyümesi, yıllık;Bankacılık;%;H;=yoy(KREDI);Kur artışı döviz kredilerini TL olarak büyütür. Bu etki ayıklanmamıştır
+TAKIP;Takipteki tüketici kredileri;Bankacılık;bin TL;H;evds:TP.HPBITABLO6.50;
+TAKIP.TIC;Takipteki ticari krediler;Bankacılık;bin TL;H;evds:TP.HPBITABLO6.55;
+TAKIP.O;Takipteki kredi oranı;Bankacılık;%;H;=(TAKIP+TAKIP.TIC)/(KREDI+TAKIP+TAKIP.TIC)*100;Takipteki kredi ÷ (kredi + takipteki kredi)
+TAKIP.OT;Takipteki kredi oranı, tüketici ve kart;Bankacılık;%;H;=TAKIP/(KREDI.T+TAKIP)*100;Takipteki kredi ÷ (kredi + takipteki kredi)
+TAKIP.OI;Takipteki kredi oranı, ticari;Bankacılık;%;H;=TAKIP.TIC/(KREDI-KREDI.T+TAKIP.TIC)*100;Takipteki kredi ÷ (kredi + takipteki kredi)
+MEVTL;TL mevduat;Bankacılık;bin TL;H;evds:TP.HPBITABLO3.1;
+MEVYP;Yabancı para mevduat;Bankacılık;mn USD;H;evds:TP.HPBITABLO4.1;
+MEVYPG;Yerleşik gerçek kişi döviz mevduatı;Bankacılık;mn USD;H;evds:TP.HPBITABLO4.3;Türkiye'de yaşayan kişilerin döviz hesapları. Şirketler hariç
+M2;M2 para arzı;Bankacılık;bin TL;H;evds:TP.HPBITABLO1.11;Dolaşımdaki nakit ile vadesiz ve vadeli mevduatın toplamı, döviz hesapları dahil
+M2.Y;M2 büyümesi, yıllık;Bankacılık;%;H;=yoy(M2);Dolaşımdaki nakit ile vadesiz ve vadeli mevduatın toplamı, döviz hesapları dahil. Kur artışı bu toplamı da büyütür
+KART;Kartlı harcama, haftalık;Bankacılık;bin TL;H;evds:TP.KKHARTUT.KT1;Banka ve kredi kartlarıyla o hafta yapılan harcama. Mevsim etkisi arındırılmamış
+KART.MARKET;Kartlı harcama, market ve AVM;Bankacılık;bin TL;H;evds:TP.KKHARTUT.KT16;Banka ve kredi kartlarıyla o hafta yapılan harcama. Mevsim etkisi arındırılmamış
+KART.GIYIM;Kartlı harcama, giyim;Bankacılık;bin TL;H;evds:TP.KKHARTUT.KT9;Banka ve kredi kartlarıyla o hafta yapılan harcama. Mevsim etkisi arındırılmamış
+KART.HAVA;Kartlı harcama, havayolu;Bankacılık;bin TL;H;evds:TP.KKHARTUT.KT10;Banka ve kredi kartlarıyla o hafta yapılan harcama. Mevsim etkisi arındırılmamış
+KART.ELEKTRONIK;Kartlı harcama, elektronik;Bankacılık;bin TL;H;evds:TP.KKHARTUT.KT8;Banka ve kredi kartlarıyla o hafta yapılan harcama. Mevsim etkisi arındırılmamış
+KART.MOBILYA;Kartlı harcama, mobilya;Bankacılık;bin TL;H;evds:TP.KKHARTUT.KT17;Banka ve kredi kartlarıyla o hafta yapılan harcama. Mevsim etkisi arındırılmamış
+KART.YEMEK;Kartlı harcama, yemek;Bankacılık;bin TL;H;evds:TP.KKHARTUT.KT24;Banka ve kredi kartlarıyla o hafta yapılan harcama. Mevsim etkisi arındırılmamış
+PARITESIZ;Yurt içi yerleşiklerin döviz mevduatı değişimi, parite etkisi hariç;Bankacılık;mn USD;H;evds:TP.HPBITABLO5.1;Haftalık değişim. Avro ve öteki paraların dolar karşısındaki oynaması çıkarılmıştır. Kalan, giren ya da çıkan dövizdir
+BUTCE;Genel bütçe dengesi;Bütçe;bin TL;A;evds:TP.KB.GEN35;Genel bütçe geliri eksi gideri. Eksi: açık
+BUTCEFD;Genel bütçe faiz dışı denge;Bütçe;bin TL;A;evds:TP.KB.GEN34;Faiz giderleri sayılmadan bütçe geliri eksi gideri
+BUTCE12;Bütçe dengesi, 12 aylık;Bütçe;bin TL;A;=sum12(BUTCE);Son 12 ayın toplamı. Eksi: açık
+ICBORC;Merkezi yönetim iç borç stoku;Bütçe;bin TL;A;evds:TP.KB.A09;Hazine'nin yurt içinden aldığı borcun toplamı
+ALTINTL;BIST altın kapanış (TL/kg);Emtia;TL;I;evds:TP.ALTINPIYASA.KAP02;
+FEDFUNDS;Fed efektif faiz;ABD;%;G;fred:DFF;ABD bankalarının birbirine bir gecelik borç verirken uyguladığı ortalama faiz. Fed'in hedef aralığında tutulur
+SOFR;SOFR;ABD;%;I;fred:SOFR;ABD'de hazine tahvili karşılığı bir gecelik borçlanmanın faizi. Değişken faizli dolar borçlarının ölçüsü
+USCPI;ABD TÜFE;ABD;endeks;A;fred:CPIAUCNS;Mevsim etkisi arındırılmamış endeks. ABD'nin manşet aylık oranı arındırılmış endekstendir. Buradaki aylık ve üç aylık değişim ondan ayrılır
+USCPI.Y;ABD TÜFE, yıllık;ABD;%;A;=yoy(USCPI);Tüketici fiyatlarının geçen yılın aynı ayına göre artışı. Manşet oran gibi arındırılmamış endeksten
+USCORE;ABD çekirdek TÜFE;ABD;endeks;A;fred:CPILFENS;Gıda ve enerji hariç. Mevsim etkisi arındırılmamış endeks. ABD'nin manşet aylık oranı arındırılmış endekstendir. Buradaki aylık ve üç aylık değişim ondan ayrılır
+USCORE.Y;ABD çekirdek TÜFE, yıllık;ABD;%;A;=yoy(USCORE);Gıda ve enerji hariç. Manşet oran gibi arındırılmamış endeksten
+USPCE;ABD çekirdek PCE;ABD;endeks;A;fred:PCEPILFE;Kişisel tüketim harcamalarının fiyatı, gıda ve enerji hariç. Mevsim etkisinden arındırılmış
+USPCE.Y;ABD çekirdek PCE, yıllık;ABD;%;A;=yoy(USPCE);Kişisel tüketim harcamalarının fiyatı, gıda ve enerji hariç. Fed'in yakından izlediği enflasyon ölçüsü
+USUNEMP;ABD işsizlik;ABD;%;A;fred:UNRATE;İş arayıp bulamayanların işgücüne oranı. Mevsim etkisinden arındırılmış
+USNFP;ABD tarım dışı istihdam;ABD;bin;A;fred:PAYEMS;Tarım dışında çalışan sayısı. Mevsim etkisinden arındırılmış. Haberlerdeki rakam aylık değişimidir
+USCLAIMS;ABD haftalık işsizlik başvurusu;ABD;kişi;H;fred:ICSA;O hafta işsizlik ödeneğine ilk kez başvuranlar. Mevsim etkisinden arındırılmış
+USGDP;ABD reel GSYH;ABD;mr USD;C;fred:GDPC1;Sabit fiyatlarla, mevsim etkisinden arındırılmış, yıllığa çevrilmiş tutar
+USGDP.Y;ABD büyüme, yıllık;ABD;%;C;=yoy(USGDP);Geçen yılın aynı çeyreğine göre. ABD'nin manşet oranı ise önceki çeyreğe göredir ve yıllığa çevrilir
+USM2;ABD M2;ABD;mr USD;A;fred:M2SL;Dolaşımdaki dolar, vadesiz ve küçük vadeli mevduat ile bireysel para piyasası fonları
+USBS;Fed bilançosu;ABD;mn USD;H;fred:WALCL;Fed'in varlıklarının toplamı. Büyümesi piyasaya dolar verildiğini, küçülmesi çekildiğini gösterir
+US10Y2Y;ABD 10-2 yıl farkı;ABD;puan;I;fred:T10Y2Y;10 yıllık ABD tahvilinin faizi eksi 2 yıllığın faizi. Eksi olması (ters eğri) geçmişte çoğu durgunluktan önce görüldü
+US10Y3M;ABD 10 yıl-3 ay farkı;ABD;puan;I;fred:T10Y3M;10 yıllık ABD tahvilinin faizi eksi 3 aylık bononun faizi. Eksi olması (ters eğri) geçmişte çoğu durgunluktan önce görüldü
+USBE10;ABD 10 yıl enflasyon beklentisi (başabaş);ABD;%;I;fred:T10YIE;Olağan tahvil ile enflasyona endeksli tahvilin faiz farkı. Piyasanın 10 yıllık ortalama enflasyon tahmini sayılır
+HYSPREAD;ABD yüksek getirili tahvil farkı;ABD;puan;I;fred:BAMLH0A0HYM2;Kredi notu düşük şirketlerin ABD devlet tahviline göre fazladan ödediği faiz. Yükselmesi risk kaygısının arttığını gösterir
+IGSPREAD;ABD yatırım yapılabilir tahvil farkı;ABD;puan;I;fred:BAMLC0A0CM;Kredi notu yüksek şirketlerin ABD devlet tahviline göre fazladan ödediği faiz
+EMSPREAD;Gelişen piyasa şirket tahvili farkı;ABD;puan;I;fred:BAMLEMCBPIOAS;Gelişen ülke şirketlerinin dolar tahvillerinde ABD devlet tahviline göre fazladan ödenen faiz
+NFCI;Chicago Fed finansal koşullar;ABD;endeks;H;fred:NFCI;0: ortalama koşullar. Artı: borçlanma ortalamadan zor, eksi: ortalamadan kolay
+USSENT;Michigan tüketici güveni;ABD;endeks;A;fred:UMCSENT;Michigan Üniversitesi'nin hanelere sorduğu anket. 1966 = 100
+ECBRATE;ECB mevduat faizi;Avrupa;%;G;fred:ECBDFR;Bankaların Avrupa Merkez Bankası'na yatırdığı paraya aldığı faiz. Bankanın temel politika faizi
+EZCPI;Avro Bölgesi TÜFE;Avrupa;endeks;A;fred:CP0000EZ19M086NEST;Uyumlaştırılmış tüketici fiyat endeksi (HICP). Mevsim etkisi arındırılmamış
+EZCPI.Y;Avro Bölgesi TÜFE, yıllık;Avrupa;%;A;=yoy(EZCPI);Uyumlaştırılmış tüketici fiyatlarının (HICP) geçen yılın aynı ayına göre artışı

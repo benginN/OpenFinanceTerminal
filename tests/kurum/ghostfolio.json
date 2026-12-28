@@ -1,0 +1,3 @@
+{"meta": {"date": "2026-12-24T00:00:00.000Z", "version": "dev"}, "accounts": [], "assetProfiles": [],
+ "activities": [{"accountId": null, "comment": "First order", "fee": 1, "quantity": 4, "type": "BUY", "unitPrice": 250.5, "currency": "USD", "dataSource": "YAHOO", "date": "2026-03-02T00:00:00.000Z", "symbol": "AAPL"},
+                {"accountId": null, "comment": null, "fee": 0, "quantity": 16, "type": "DIVIDEND", "unitPrice": 0.26, "currency": "USD", "dataSource": "YAHOO", "date": "2026-11-12T00:00:00.000Z", "symbol": "AAPL"}]}

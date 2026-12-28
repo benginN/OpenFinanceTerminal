@@ -1,0 +1,18 @@
+/* Portföyün başı: örnek bandı, hüküm cümleleri, kaç ayrı varlık şeridi */
+.cz-b{border:1px solid var(--accent);border-left-width:3px;background:var(--raise);padding:7px 12px 9px;margin:0 0 10px;display:grid;gap:7px}
+.cz-t{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}.cz-t b{color:var(--accent);font-size:1.12em}.cz-t span{color:var(--ink2);max-width:120ch}
+.cz-o,.cz-k{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cz-o [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.cz-k>span{color:var(--ink2);margin-right:4px}
+.cz-u{display:grid;gap:10px 22px;align-items:start}.cz-u.iki{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}
+.cz-h{list-style:none;margin:0;padding:0;counter-reset:c}
+.cz-h li{counter-increment:c;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:5px 2px 5px 0;border-bottom:1px solid var(--grid)}
+.cz-h li::before{content:counter(c);color:var(--ink3);width:1.4ch;text-align:right}
+.cz-h p{margin:0;font-size:1.08em;line-height:1.42;color:var(--ink);overflow-wrap:break-word}.cz-h b{font-weight:600;color:var(--accent);white-space:nowrap}
+.cz-g{color:var(--link);white-space:nowrap;font-weight:500}
+.cz-a{background:var(--raise);padding:6px 11px 8px;border-left:2px solid var(--line2)}.cz-a h4{margin:0 0 4px;font-size:1em;font-weight:600;color:var(--ink)}
+.cz-s{display:grid;grid-template-columns:minmax(0,23ch) minmax(40px,1fr) 4.5ch;gap:0 9px;align-items:center;padding:1px 0;color:var(--ink2)}.cz-s span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cz-s i{height:11px;background:var(--grid);display:block}.cz-s u{display:block;height:100%;text-decoration:none;background:var(--s1)}.cz-s u.k0{background:var(--ink3)}.cz-s u.k2{background:var(--s2)}.cz-s b{text-align:right;font-weight:600;color:var(--ink)}
+.cz-a p{margin:5px 0 0;color:var(--ink3);font-size:.92em}
+.cz-y{border:1px dashed var(--line2);background:var(--raise);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center}.cz-y p{margin:0;color:var(--ink2);max-width:130ch}
+.cz-ust{outline:2px dashed var(--accent);outline-offset:-4px}
+@container (max-width:760px){.cz-u.iki{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:430px){.cz-y{grid-template-columns:minmax(0,1fr)}.cz-h li{grid-template-columns:auto minmax(0,1fr)}.cz-g{grid-column:2}.cz-s{grid-template-columns:minmax(0,23ch) minmax(30px,1fr) 4ch}}

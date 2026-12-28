@@ -1,0 +1,418 @@
+# Ekonomik takvim sözlüğü. Satır ekleyebilirsin; değişiklik ekran yenilenince geçerli olur.
+#
+# olay;İngilizce ad;Türkçe ad
+#   Dönem eki (m/m, y/y), ülke ön eki (German, French) ve aşama (Prelim, Flash, Final) yazılmaz; ekranda kendiliğinden eklenir.
+# abd;takvimdeki tam başlık;FRED serisi;dönüşüm;gecikme;çarpan
+#   Takvim kaynağı gerçekleşen değeri vermez, ABD verilerininki buradaki seriden okunur.
+#   dönüşüm: a aylık %, y yıllık %, f fark, d düzey. gecikme: kaç ay önceki ayın verisi; -1 önceki çeyrek, -2 haftalık, -3 ertesi günün değeri.
+# yayin;resmî takvimdeki bülten adı ya da EVDS veri grubu;kısa ad;önem (3 yüksek, 2 orta, 1 düşük);seri kodu;beklenti serisi
+# gun;tarih;ad;önem;seri kodu
+#   Kaynak: TCMB, Para Politikası Kurulu toplantıları ve rapor takvimi (25.12.2026'da okundu). Sayfaya ulaşılınca oradaki tarihler kullanılır.
+
+gun;20270121;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20270318;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20270422;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20270610;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20270722;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20270916;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20271021;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20271216;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20280120;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20280316;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20280427;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20280615;Para Politikası Kurulu faiz kararı;3;POLITIKA
+gun;20270128;Para Politikası Kurulu toplantı özeti;1
+gun;20270325;Para Politikası Kurulu toplantı özeti;1
+gun;20270429;Para Politikası Kurulu toplantı özeti;1
+gun;20270617;Para Politikası Kurulu toplantı özeti;1
+gun;20270729;Para Politikası Kurulu toplantı özeti;1
+gun;20270923;Para Politikası Kurulu toplantı özeti;1
+gun;20271027;Para Politikası Kurulu toplantı özeti;1
+gun;20271223;Para Politikası Kurulu toplantı özeti;1
+gun;20270211;TCMB Enflasyon Raporu;3
+gun;20270513;TCMB Enflasyon Raporu;3
+gun;20270812;TCMB Enflasyon Raporu;3
+gun;20271118;TCMB Enflasyon Raporu;3
+gun;20280210;TCMB Enflasyon Raporu;3
+gun;20280518;TCMB Enflasyon Raporu;3
+gun;20270604;TCMB Finansal İstikrar Raporu;1
+gun;20271210;TCMB Finansal İstikrar Raporu;1
+gun;20280602;TCMB Finansal İstikrar Raporu;1
+
+yayin;Tüketici Fiyat Endeksi (TÜFE);TÜFE, aylık;3;TUFE.M;BEKAY
+yayin;Tüketici Fiyat Endeksi (TÜFE);TÜFE, yıllık;3;TUFE.Y
+yayin;Yurt İçi Üretici Fiyat Endeksi;Yurt içi ÜFE, aylık;2;UFE.M
+yayin;Yurt İçi Üretici Fiyat Endeksi;Yurt içi ÜFE, yıllık;2;UFE.Y
+yayin;Dönemsel Gayrisafi Yurt İçi Hasıla;Büyüme, yıllık;3;GSYH.Y
+yayin;İşgücü İstatistikleri;İşsizlik oranı;3;ISSIZLIK
+yayin;Sanayi Üretim Endeksi;Sanayi üretimi, aylık;2;SANAYI.M
+yayin;Sanayi Üretim Endeksi;Sanayi üretimi, yıllık;2;SANAYI.Y
+yayin;Ticaret Satış Hacim Endeksi;Perakende satış hacmi, aylık;2;PERAKENDE.M
+yayin;Ticaret Satış Hacim Endeksi;Perakende satış hacmi, yıllık;2;PERAKENDE.Y
+yayin;Tüketici Güven Endeksi;Tüketici güveni;2;TGE
+yayin;Ekonomik Güven Endeksi;Ekonomik güven;1;EGE
+yayin;Hizmet, Perakende Ticaret ve İnşaat Güven Endeksleri;Hizmet, perakende ve inşaat güveni;1
+yayin;Dış Ticaret İstatistikleri;Dış ticaret dengesi;2;DISTIC
+yayin;Konut ve İş Yeri Satış İstatistikleri;Konut satışları;2;KONUTSATIS
+yayin;Turizm İstatistikleri;Turizm geliri;1;TURIZM
+yayin;Motorlu Kara Taşıtları;Trafiğe kaydı yapılan taşıtlar;1
+yayin;Ciro Endeksleri;Ciro endeksleri;1
+yayin;Hizmet Üretici Fiyat Endeksi;Hizmet ÜFE;1
+yayin;Yurt Dışı Üretici Fiyat Endeksi;Yurt dışı ÜFE;1
+yayin;Tarım Ürünleri Üretici Fiyat Endeksi;Tarım ÜFE;1
+yayin;İnşaat Maliyet Endeksi;İnşaat maliyeti;1
+yayin;Ücretli Çalışan İstatistikleri;Ücretli çalışan sayısı;1
+yayin;Finansal Yatırım Araçlarının Reel Getiri Oranları;Yatırım araçlarının reel getirisi;1
+yayin;Ödemeler Dengesi İstatistikleri;Cari işlemler dengesi;3;CARI
+yayin;Haftalık Para ve Banka İstatistikleri;TCMB brüt rezervi;2;REZBRUT
+yayin;Haftalık Para ve Banka İstatistikleri;Yurt içi krediler;2;KREDI
+yayin;Menkul Kıymet İstatistikleri;Yabancının net hisse alımı;2;YAB.HISSE.N
+yayin;Menkul Kıymet İstatistikleri;Yabancının net DİBS alımı;2;YAB.DIBS.N
+yayin;Mevduat Faiz Oranları(Haftalık Akım, Ağırlıklı Ortalama);TL mevduat faizi;1;MEVDUAT
+yayin;Kredi Faiz Oranları (Haftalık Akım, Ağırlıklı Ortalama);Ticari kredi faizi;1;KRTICARI
+yayin;Reel Efektif Döviz Kuru;Reel efektif döviz kuru;1;RDK
+yayin;Konut Fiyat Endeksi;Konut fiyatı, yıllık;2;KONUT.Y
+yayin;Kısa Vadeli Dış Borç İstatistikleri;Kısa vadeli dış borç;1;KVBORC
+yayin;İmalat Sanayi Kapasite Kullanım Oranı;Kapasite kullanımı;2;KKO
+yayin;İktisadi Yönelim İstatistikleri ve Reel Kesim Güven Endeksi;Reel kesim güveni;2;RKGE
+yayin;Uluslararası Yatırım Pozisyonu;Uluslararası yatırım pozisyonu;1
+yayin;Türkiye Dış Borç İstatistikleri;Toplam dış borç;1
+yayin;Merkezi Yönetim Bütçe Denge Tablosu;Bütçe dengesi;2;BUTCE
+yayin;Hazine Nakit Gerçekleşmeleri;Hazine nakit dengesi;2
+yayin;Giriş-Çıkış Yapan Yabancı ve Vatandaşlar;Yabancı ziyaretçi sayısı;1
+yayin;bie_pkauo;Piyasa Katılımcıları Anketi: 12 ay sonrası enflasyon;3;BEK12
+yayin;bie_enfbek;Hanehalkının 12 ay sonrası enflasyon beklentisi;1;BEK12H
+# Aşağıdakiler aynı bültenlerin eski yıllardaki adlarıdır; geçmiş haftalar için gerekir.
+yayin;Konut Satış İstatistikleri;Konut satışları;2;KONUTSATIS
+yayin;Perakende Satış Endeksleri;Perakende satış hacmi, aylık;2;PERAKENDE.M
+yayin;Perakende Satış Endeksleri;Perakende satış hacmi, yıllık;2;PERAKENDE.Y
+yayin;Haftalık Menkul Kıymet İstatistikleri;Yabancının net hisse alımı;2;YAB.HISSE.N
+yayin;Haftalık Menkul Kıymet İstatistikleri;Yabancının net DİBS alımı;2;YAB.DIBS.N
+yayin;Mevduat Faiz Oranları (Haftalık Akım, Ağırlıklı Ortalama);TL mevduat faizi;1;MEVDUAT
+yayin;Sektörel Güven Endeksleri;Hizmet, perakende ve inşaat güveni;1
+
+abd;CPI m/m;CPIAUCSL;a;1;1
+abd;CPI y/y;CPIAUCNS;y;1;1
+abd;Core CPI m/m;CPILFESL;a;1;1
+abd;Core CPI y/y;CPILFENS;y;1;1
+abd;PPI m/m;PPIFIS;a;1;1
+abd;Core PPI m/m;PPIFES;a;1;1
+abd;PCE Price Index m/m;PCEPI;a;1;1
+abd;PCE Price Index y/y;PCEPI;y;1;1
+abd;Core PCE Price Index m/m;PCEPILFE;a;1;1
+abd;Core PCE Price Index y/y;PCEPILFE;y;1;1
+abd;Import Prices m/m;IR;a;1;1
+abd;Non-Farm Employment Change;PAYEMS;f;1;1000
+abd;Unemployment Rate;UNRATE;d;1;1
+abd;Average Hourly Earnings m/m;CES0500000003;a;1;1
+abd;Unemployment Claims;ICSA;d;-2;1
+abd;JOLTS Job Openings;JTSJOL;d;2;1000
+abd;Employment Cost Index q/q;ECIALLCIV;a;-1;1
+abd;Retail Sales m/m;RSAFS;a;1;1
+abd;Core Retail Sales m/m;RSFSXMV;a;1;1
+abd;Industrial Production m/m;INDPRO;a;1;1
+abd;Capacity Utilization Rate;TCU;d;1;1
+abd;Durable Goods Orders m/m;DGORDER;a;1;1
+abd;Core Durable Goods Orders m/m;ADXTNO;a;1;1
+abd;Factory Orders m/m;AMTMNO;a;2;1
+abd;Business Inventories m/m;BUSINV;a;2;1
+abd;Construction Spending m/m;TTLCONS;a;2;1
+abd;Personal Income m/m;PI;a;1;1
+abd;Personal Spending m/m;PCE;a;1;1
+abd;Consumer Credit m/m;TOTALSL;f;2;1000000
+abd;Advance GDP q/q;A191RL1Q225SBEA;d;-1;1
+abd;Prelim GDP q/q;A191RL1Q225SBEA;d;-1;1
+abd;Final GDP q/q;A191RL1Q225SBEA;d;-1;1
+abd;Advance GDP Price Index q/q;A191RI1Q225SBEA;d;-1;1
+abd;Prelim GDP Price Index q/q;A191RI1Q225SBEA;d;-1;1
+abd;Final GDP Price Index q/q;A191RI1Q225SBEA;d;-1;1
+abd;New Home Sales;HSN1F;d;1;1000
+abd;Existing Home Sales;EXHOSLUSM495S;d;1;1
+abd;Housing Starts;HOUST;d;1;1000
+abd;Building Permits;PERMIT;d;1;1000
+abd;S&P/CS Composite-20 HPI y/y;SPCS20RNSA;y;2;1
+abd;HPI m/m;HPIPONM226S;a;2;1
+abd;Trade Balance;BOPGSTB;d;2;1000000
+abd;Philly Fed Manufacturing Index;GACDFSA066MSFRBPHI;d;0;1
+abd;Empire State Manufacturing Index;GACDISA066MSFRBNY;d;0;1
+abd;Federal Funds Rate;DFEDTARU;d;-3;1
+
+olay;CPI;TÜFE
+olay;Core CPI;Çekirdek TÜFE
+olay;CPI Flash Estimate;TÜFE (öncü)
+olay;Core CPI Flash Estimate;Çekirdek TÜFE (öncü)
+olay;Flash CPI;TÜFE (öncü)
+olay;Median CPI;Medyan TÜFE
+olay;Trimmed CPI;Kırpılmış TÜFE
+olay;Trimmed Mean CPI;Kırpılmış ortalama TÜFE
+olay;Common CPI;Ortak bileşen TÜFE
+olay;National CPI;Ulusal TÜFE
+olay;National Core CPI;Ulusal çekirdek TÜFE
+olay;Tokyo CPI;Tokyo TÜFE
+olay;Tokyo Core CPI;Tokyo çekirdek TÜFE
+olay;BOJ Core CPI;Japonya Merkez Bankası çekirdek TÜFE
+olay;RPI;Perakende fiyat endeksi
+olay;PPI;ÜFE
+olay;Core PPI;Çekirdek ÜFE
+olay;PPI Input;Üretici girdi fiyatları
+olay;PPI Output;Üretici çıktı fiyatları
+olay;SPPI;Hizmet ÜFE
+olay;WPI;Toptan eşya fiyatları
+olay;IPPI;Sanayi ürünleri fiyat endeksi
+olay;RMPI;Ham madde fiyat endeksi
+olay;FPI;Gıda fiyat endeksi
+olay;Selected Price Indexes;Seçilmiş fiyat endeksleri
+olay;PCE Price Index;PCE fiyat endeksi
+olay;Core PCE Price Index;Çekirdek PCE fiyat endeksi
+olay;Import Prices;İthalat fiyatları
+olay;Export Prices;İhracat fiyatları
+olay;Commodity Prices;Emtia fiyatları
+olay;ANZ Commodity Prices;ANZ emtia fiyatları
+olay;MI Inflation Gauge;Melbourne enflasyon göstergesi
+olay;MI Inflation Expectations;Melbourne enflasyon beklentisi
+olay;Inflation Expectations;Enflasyon beklentisi
+olay;UoM Inflation Expectations;Michigan enflasyon beklentisi
+olay;Consumer Inflation Expectations;Tüketici enflasyon beklentisi
+olay;BRC Shop Price Index;BRC mağaza fiyatları
+olay;Average Hourly Earnings;Ortalama saatlik kazanç
+olay;Average Earnings Index;Ortalama kazanç
+olay;Average Cash Earnings;Ortalama nakit kazanç
+olay;Employment Cost Index;İstihdam maliyeti endeksi
+olay;Labor Cost Index;İşgücü maliyeti endeksi
+olay;Labor Costs;İşgücü maliyeti
+olay;Unit Labor Costs;Birim işgücü maliyeti
+olay;Wage Price Index;Ücret endeksi
+olay;Negotiated Wage Rates;Toplu sözleşme ücretleri
+olay;Non-Farm Employment Change;Tarım dışı istihdam değişimi
+olay;ADP Non-Farm Employment Change;ADP özel sektör istihdamı
+olay;ADP Weekly Employment Change;ADP haftalık istihdam değişimi
+olay;Employment Change;İstihdam değişimi
+olay;Employment Level;İstihdam düzeyi
+olay;Unemployment Rate;İşsizlik oranı
+olay;Unemployment Change;İşsiz sayısı değişimi
+olay;Unemployment Claims;Haftalık işsizlik başvuruları
+olay;Claimant Count Change;İşsizlik ödeneği başvuru değişimi
+olay;JOLTS Job Openings;Açık iş sayısı (JOLTS)
+olay;Challenger Job Cuts;Challenger işten çıkarmalar
+olay;ANZ Job Advertisements;ANZ iş ilanları
+olay;Nonfarm Productivity;Tarım dışı verimlilik
+olay;Labor Productivity;İşgücü verimliliği
+olay;GDP;GSYH
+olay;GDP Price Index;GSYH deflatörü
+olay;NIESR GDP Estimate;NIESR GSYH tahmini
+olay;Index of Services;Hizmet endeksi
+olay;Tertiary Industry Activity;Hizmet sektörü faaliyeti
+olay;Retail Sales;Perakende satışlar
+olay;Core Retail Sales;Çekirdek perakende satışlar
+olay;BRC Retail Sales Monitor;BRC perakende satışlar
+olay;CBI Realized Sales;CBI gerçekleşen satışlar
+olay;Industrial Production;Sanayi üretimi
+olay;Manufacturing Production;İmalat üretimi
+olay;Industrial Profits;Sanayi kârları
+olay;Capacity Utilization Rate;Kapasite kullanım oranı
+olay;Factory Orders;Fabrika siparişleri
+olay;Durable Goods Orders;Dayanıklı mal siparişleri
+olay;Core Durable Goods Orders;Çekirdek dayanıklı mal siparişleri
+olay;Core Machinery Orders;Çekirdek makine siparişleri
+olay;Machine Tool Orders;Takım tezgâhı siparişleri
+olay;CBI Industrial Order Expectations;CBI sanayi sipariş beklentisi
+olay;Business Inventories;İşletme stokları
+olay;Wholesale Inventories;Toptan stoklar
+olay;Wholesale Sales;Toptan satışlar
+olay;Manufacturing Sales;İmalat satışları
+olay;Personal Income;Kişisel gelir
+olay;Personal Spending;Kişisel harcama
+olay;Consumer Spending;Tüketici harcamaları
+olay;Household Spending;Hanehalkı harcamaları
+olay;Credit Card Spending;Kredi kartı harcamaları
+olay;Consumer Credit;Tüketici kredisi
+olay;Private Sector Credit;Özel sektör kredisi
+olay;Private Loans;Özel kesim kredileri
+olay;New Loans;Yeni krediler
+olay;Bank Lending;Banka kredileri
+olay;Housing Credit;Konut kredisi
+olay;Net Lending to Individuals;Bireylere net kredi
+olay;Loan Officer Survey;Kredi yetkilileri anketi
+olay;Total Social Financing;Toplam sosyal finansman
+olay;M2 Money Supply;M2 para arzı
+olay;M2 Money Stock;M2 para arzı
+olay;M3 Money Supply;M3 para arzı
+olay;M4 Money Supply;M4 para arzı
+olay;Monetary Base;Parasal taban
+olay;Trade Balance;Dış ticaret dengesi
+olay;Goods Trade Balance;Mal ticareti dengesi
+olay;USD-Denominated Trade Balance;Dış ticaret dengesi (dolar)
+olay;Current Account;Cari denge
+olay;TIC Long-Term Purchases;Uzun vadeli menkul kıymet alımları (TIC)
+olay;Foreign Securities Purchases;Yabancıların menkul kıymet alımı
+olay;Foreign Direct Investment;Doğrudan yabancı yatırım
+olay;Foreign Currency Reserves;Döviz rezervleri
+olay;Overseas Trade Index;Dış ticaret haddi endeksi
+olay;Visitor Arrivals;Gelen ziyaretçi sayısı
+olay;Federal Budget Balance;Federal bütçe dengesi
+olay;Government Budget Balance;Hükümet bütçe dengesi
+olay;Gov Budget Balance;Hükümet bütçe dengesi
+olay;Public Sector Net Borrowing;Kamu kesimi net borçlanması
+olay;Annual Budget Release;Yıllık bütçe açıklaması
+olay;Autumn Forecast Statement;Sonbahar bütçe öngörüsü
+olay;Fixed Asset Investment;Sabit sermaye yatırımı
+olay;Private Capital Expenditure;Özel sektör sermaye harcaması
+olay;Capital Spending;Sermaye harcaması
+olay;Business Investment;Şirket yatırımları
+olay;Company Operating Profits;Şirket faaliyet kârları
+olay;Corporate Profits;Şirket kârları
+olay;Building Permits;Yapı izinleri
+olay;Building Approvals;Yapı onayları
+olay;Building Consents;Yapı izinleri
+olay;Housing Starts;Konut başlangıçları
+olay;Construction Spending;İnşaat harcamaları
+olay;Construction Output;İnşaat üretimi
+olay;Construction Work Done;Tamamlanan inşaat işi
+olay;New Home Sales;Yeni konut satışları
+olay;HIA New Home Sales;HIA yeni konut satışları
+olay;Existing Home Sales;İkinci el konut satışları
+olay;Pending Home Sales;Bekleyen konut satışları
+olay;Home Loans;Konut kredisi başvuruları
+olay;Mortgage Approvals;Konut kredisi onayları
+olay;Mortgage Delinquencies;Gecikmiş konut kredileri
+olay;Housing Equity Withdrawal;Konut teminatlı nakit çekme
+olay;HPI;Konut fiyat endeksi
+olay;NHPI;Yeni konut fiyatları
+olay;New Home Prices;Yeni konut fiyatları
+olay;House Price Index;Konut fiyat endeksi
+olay;Nationwide HPI;Nationwide konut fiyatları
+olay;Halifax HPI;Halifax konut fiyatları
+olay;Rightmove HPI;Rightmove konut fiyatları
+olay;REINZ HPI;REINZ konut fiyatları
+olay;S&P/CS Composite-20 HPI;S&P 20 kent konut fiyatları
+olay;RICS House Price Balance;RICS konut fiyat dengesi
+olay;NAHB Housing Market Index;NAHB konut piyasası endeksi
+olay;Total Vehicle Sales;Toplam araç satışı
+olay;Wards Total Vehicle Sales;Toplam araç satışı (Wards)
+olay;Crude Oil Inventories;Ham petrol stokları, varil
+olay;API Weekly Statistical Bulletin;API haftalık petrol stokları
+olay;Natural Gas Storage;Doğal gaz stokları, fit küp
+olay;GDT Price Index;Süt ürünleri ihale fiyatı (GDT)
+olay;Manufacturing PMI;İmalat PMI
+olay;Services PMI;Hizmet PMI
+olay;Non-Manufacturing PMI;İmalat dışı PMI
+olay;Composite PMI;Bileşik PMI
+olay;Construction PMI;İnşaat PMI
+olay;ISM Manufacturing PMI;ISM imalat endeksi
+olay;ISM Manufacturing Prices;ISM imalat fiyatları
+olay;ISM Services PMI;ISM hizmet endeksi
+olay;Chicago PMI;Chicago PMI
+olay;Ivey PMI;Ivey PMI
+olay;Caixin Manufacturing PMI;Caixin imalat PMI
+olay;Caixin Services PMI;Caixin hizmet PMI
+olay;RatingDog Manufacturing PMI;RatingDog imalat PMI
+olay;RatingDog Services PMI;RatingDog hizmet PMI
+olay;BusinessNZ Manufacturing Index;BusinessNZ imalat endeksi
+olay;BusinessNZ Services Index;BusinessNZ hizmet endeksi
+olay;Empire State Manufacturing Index;New York Fed imalat endeksi
+olay;Philly Fed Manufacturing Index;Philadelphia Fed imalat endeksi
+olay;Richmond Manufacturing Index;Richmond Fed imalat endeksi
+olay;Kansas City Fed Manufacturing Index;Kansas City Fed imalat endeksi
+olay;Dallas Fed Manufacturing Index;Dallas Fed imalat endeksi
+olay;Tankan Manufacturing Index;Tankan imalat endeksi
+olay;Tankan Non-Manufacturing Index;Tankan imalat dışı endeksi
+olay;BSI Manufacturing Index;BSI imalat endeksi
+olay;CB Consumer Confidence;Conference Board tüketici güveni
+olay;Consumer Confidence;Tüketici güveni
+olay;GfK Consumer Confidence;GfK tüketici güveni
+olay;GfK Consumer Climate;GfK tüketici güveni
+olay;UoM Consumer Sentiment;Michigan tüketici güveni
+olay;Westpac Consumer Sentiment;Westpac tüketici güveni
+olay;SECO Consumer Climate;SECO tüketici güveni
+olay;RCM/TIPP Economic Optimism;RCM/TIPP ekonomik iyimserlik
+olay;Economy Watchers Sentiment;Ekonomi gözlemcileri güveni
+olay;NAB Business Confidence;NAB iş dünyası güveni
+olay;NAB Quarterly Business Confidence;NAB üç aylık iş dünyası güveni
+olay;ANZ Business Confidence;ANZ iş dünyası güveni
+olay;NZIER Business Confidence;NZIER iş dünyası güveni
+olay;NFIB Small Business Index;NFIB küçük işletme endeksi
+olay;Ifo Business Climate;Ifo iş ortamı endeksi
+olay;ifo Business Climate;Ifo iş ortamı endeksi
+olay;ZEW Economic Sentiment;ZEW ekonomik güven endeksi
+olay;Sentix Investor Confidence;Sentix yatırımcı güveni
+olay;NBB Business Climate;Merkez bankası iş ortamı endeksi
+olay;KOF Economic Barometer;KOF ekonomi barometresi
+olay;UBS Economic Expectations;UBS ekonomik beklenti endeksi
+olay;Credit Suisse Economic Expectations;Credit Suisse ekonomik beklenti endeksi
+olay;CB Leading Index;Conference Board öncü göstergeler endeksi
+olay;MI Leading Index;Melbourne öncü göstergeler endeksi
+olay;Leading Indicators;Öncü göstergeler endeksi
+olay;Beige Book;Bej Kitap (Fed bölge raporu)
+olay;Federal Funds Rate;Fed faiz kararı
+olay;FOMC Statement;Fed faiz açıklaması
+olay;FOMC Press Conference;Fed Başkanı basın toplantısı
+olay;FOMC Meeting Minutes;Fed toplantı tutanakları
+olay;FOMC Economic Projections;Fed ekonomik öngörüleri
+olay;Fed Monetary Policy Report;Fed para politikası raporu
+olay;Treasury Currency Report;ABD Hazinesi kur raporu
+olay;Main Refinancing Rate;Avrupa Merkez Bankası faiz kararı
+olay;Monetary Policy Statement;Para politikası açıklaması
+olay;Monetary Policy Summary;Para politikası özeti
+olay;Monetary Policy Meeting Minutes;Para politikası toplantı tutanakları
+olay;ECB Press Conference;Avrupa Merkez Bankası basın toplantısı
+olay;ECB Monetary Policy Meeting Accounts;Avrupa Merkez Bankası toplantı tutanakları
+olay;ECB Economic Bulletin;Avrupa Merkez Bankası ekonomi bülteni
+olay;ECB Financial Stability Review;Avrupa Merkez Bankası finansal istikrar raporu
+olay;EU Economic Forecasts;AB ekonomik öngörüleri
+olay;EU Economic Summit;AB liderler zirvesi
+olay;Eurogroup Meetings;Avro Grubu toplantısı
+olay;ECOFIN Meetings;AB maliye bakanları toplantısı
+olay;Buba Monthly Report;Merkez bankası aylık raporu
+olay;Official Bank Rate;İngiltere Merkez Bankası faiz kararı
+olay;MPC Official Bank Rate Votes;Faiz oylaması (artır, indir, sabit)
+olay;BOE Monetary Policy Report;İngiltere Merkez Bankası para politikası raporu
+olay;BOE Financial Stability Report;İngiltere Merkez Bankası finansal istikrar raporu
+olay;BOE Credit Conditions Survey;İngiltere Merkez Bankası kredi koşulları anketi
+olay;BOE Inflation Letter;İngiltere Merkez Bankası enflasyon mektubu
+olay;BOE Quarterly Bulletin;İngiltere Merkez Bankası üç aylık bülteni
+olay;FPC Statement;Finansal Politika Komitesi açıklaması
+olay;FPC Meeting Minutes;Finansal Politika Komitesi tutanakları
+olay;Monetary Policy Report Hearings;Para politikası raporu oturumu
+olay;BOJ Policy Rate;Japonya Merkez Bankası faiz kararı
+olay;BOJ Outlook Report;Japonya Merkez Bankası görünüm raporu
+olay;BOJ Press Conference;Japonya Merkez Bankası basın toplantısı
+olay;BOJ Summary of Opinions;Japonya Merkez Bankası görüş özeti
+olay;Cash Rate;Avustralya Merkez Bankası faiz kararı
+olay;RBA Rate Statement;Avustralya Merkez Bankası faiz açıklaması
+olay;RBA Monetary Policy Statement;Avustralya Merkez Bankası para politikası raporu
+olay;RBA Press Conference;Avustralya Merkez Bankası basın toplantısı
+olay;RBA Financial Stability Review;Avustralya Merkez Bankası finansal istikrar raporu
+olay;RBA Annual Report;Avustralya Merkez Bankası yıllık raporu
+olay;RBA Bulletin;Avustralya Merkez Bankası bülteni
+olay;Overnight Rate;Kanada Merkez Bankası faiz kararı
+olay;BOC Rate Statement;Kanada Merkez Bankası faiz açıklaması
+olay;BOC Monetary Policy Report;Kanada Merkez Bankası para politikası raporu
+olay;BOC Press Conference;Kanada Merkez Bankası basın toplantısı
+olay;BOC Summary of Deliberations;Kanada Merkez Bankası toplantı özeti
+olay;BOC Business Outlook Survey;Kanada Merkez Bankası iş görünümü anketi
+olay;BOC Financial System Review;Kanada Merkez Bankası finansal sistem raporu
+olay;SNB Policy Rate;İsviçre Merkez Bankası faiz kararı
+olay;SNB Monetary Policy Assessment;İsviçre Merkez Bankası para politikası değerlendirmesi
+olay;SNB Press Conference;İsviçre Merkez Bankası basın toplantısı
+olay;SNB Quarterly Bulletin;İsviçre Merkez Bankası üç aylık bülteni
+olay;SNB Financial Stability Report;İsviçre Merkez Bankası finansal istikrar raporu
+olay;SECO Economic Forecasts;SECO ekonomik öngörüleri
+olay;Official Cash Rate;Yeni Zelanda Merkez Bankası faiz kararı
+olay;RBNZ Rate Statement;Yeni Zelanda Merkez Bankası faiz açıklaması
+olay;RBNZ Monetary Policy Statement;Yeni Zelanda Merkez Bankası para politikası raporu
+olay;RBNZ Press Conference;Yeni Zelanda Merkez Bankası basın toplantısı
+olay;RBNZ Financial Stability Report;Yeni Zelanda Merkez Bankası finansal istikrar raporu
+olay;1-y Loan Prime Rate;Çin gösterge kredi faizi, 1 yıl
+olay;5-y Loan Prime Rate;Çin gösterge kredi faizi, 5 yıl
+olay;NBS Press Conference;Çin İstatistik Bürosu basın toplantısı
+olay;OPEC Meetings;OPEC toplantısı
+olay;OPEC-JMMC Meetings;OPEC izleme komitesi toplantısı
+olay;G7 Meetings;G7 toplantısı
+olay;G20 Meetings;G20 toplantısı
+olay;IMF Meetings;IMF toplantıları
+olay;BRICS Summit;BRICS zirvesi
+olay;WEF Annual Meetings;Dünya Ekonomik Forumu
+olay;World Economic Forum Annual Meetings;Dünya Ekonomik Forumu
+olay;Jackson Hole Symposium;Jackson Hole toplantısı
+olay;Bank Holiday;Resmî tatil
+olay;Daylight Saving Time Shift;Yaz saati değişimi

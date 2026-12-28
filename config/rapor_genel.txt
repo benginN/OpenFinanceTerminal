@@ -1,0 +1,81 @@
+# Yıllık raporların karşılaştırmasında (bt/model/raporfark.py) kullanılan İngilizce sözcük kümeleri.
+
+# Bağlaçlar ve yardımcı fiiller: cümleleri eşlerken tek başına iz sayılmaz
+[dolgu]
+a an the and or of to in on for with by from as at is are was were be been being it its this that these those which who whom whose such any all other our we us their they them he she his her not no
+nor but if than then so can could may might will would shall should do does did have has had
+
+# Yeni bir söz bunlardan biriyle başlamaz ve bitmez: raporların kalıp sözcükleri, aylar, unvanlar
+[zayif]
+including include includes included result results resulting well certain various significant significantly material materially adverse adversely affect affects affected affecting impact impacts
+impacted negatively negative business businesses operations operating financial condition company companies future risk risks subject related additional new cause caused causes due such example
+addition furthermore moreover however therefore within without among between during since until while when where whether because although based upon under over into through against continue continues
+continued continuing more most less least greater substantial substantially able unable ability potential potentially likely unlikely possible particularly especially generally use used using make
+made making provide provides provided providing require required requires requiring seek take taken taking given following similar different same own part parts one two three first second third only
+both each every some there here set forth per respect regard regarding relating relate relates pursuant accordance expect expected expects believe anticipate intend currently recent recently prior
+previously ongoing further about also up out off down january february march april may june july august september october november december item note see page form section act rule mr mrs ms dr ceo
+cfo ii iii iv inc corp ltd district united states went took built bad worse often super just even much many few way yet whole etc
+
+# Şirketlerin yıllık raporlarında genel geçer sözcükler, kök olarak (raporfark.kok); tek başına yeni konu sayılmaz.
+# 28 büyük şirketin (AAPL MSFT NVDA AMZN GOOGL META TSLA BRK.B LLY JNJ UNH PG KO DIS NKE WMT GE BA INTC IBM T O COIN PLTR GME ile 20-F veren ASML, Toyota, SAP)
+# art arda iki raporunun riskler bölümünde ve yönetim değerlendirmesinde sayıldı; en az 12'sinde geçenler. Son sayım: 27.12.2026, kaynak: SEC belgeleri.
+[genel]
+abil able about abov abroad accelerat accept acceptabl acceptanc acces access accompany accord accordanc account accru accrual accumulat accurate achiev acquir acquisition acros act action activ
+active acts actual adapt add addition additional addres address adequac adequat adequate adjust administr administrativ adopt adoption advanc advance advantag advers adverse advertis affect affiliat
+aft against age agenc agent aggregat agre agree air algorithm align all alleg allianc alloc allocat allow allowanc along alread also alt alter alternativ although alway amend america among amort
+amount analysi analyst analyz and announc annual anoth anticipat antitrust any app appeal appl applic applicabl approach appropriat appropriate approv approval approximate april are area aris around
+arrange artificial asia aspect assert asses assess asset assist associ associat assum assumption assuranc attack attempt attention attract attractiv attribut attributabl audit august author authoriz
+autom availabil availabl averag avoid awar award back balanc bank bankruptc barri bas base basi be beautiful becam becaus becom been befor beginn behalf behavi believ below beneficial benefit best
+bett between beyond bias big bill billion board bod bond bord borrow borrowing both br brand breach bring broad brought budget build burden busi business but buy calcul calculat california campaign
+can cancel cancell cannot capabil capac capital capitaliz carbon card careful carr carry cas case cash catastrophic categor caus ceas cent certain chain challeng chang channel charg chief china choos
+circumstanc civil claim clas classif climat clos close cloud code collabor collateral collect collection collective com combin come commenc commerc commercial commission commit committ committe commod
+common communic comp compan compar comparabl comparison compens compet competit competition competitiv competitive complet completion complex complianc comply component compound comprehensiv compris
+compromis comput concentr concentrat concern conclud condition conduct confidenc confidential conflict conform conjunction connect connection consent consequenc consid consider considerabl consist
+consistent consolid consolidat constant constraint construction consum contain content context contingenc contingent continu continual continuous contract contractual contribut contribution control
+controll converse convert coordinat copyright core corpor corporat correspond corrupt corruption cost could count counterpart countr cours court cov covenant cover coverag creat credit criminal cris
+criteria critical cultur cumulativ currenc current custom customar cuts cyb cyberattack cybersecur cycl damag dat data date days debt decemb decid decision declar declin decreas deem default defect
+defend defens deferr defin definition degre dela delay deliv deliver demand demonstrat denial denominat depart depend dependent deplo deploy deposit depreci deriv derivativ describ description design
+designat desir despit destruction detail detect deterior determin develop devic devot did diff differ differenc different difficult digital dilut dilution diminish direct direction directiv
+disadvantag disast disclos disclosur discontinu discount discover discretionar discuss discussion disposal disposition disput disrupt disruption disruptiv distribut distribution divers diversion
+divert divest divestitur divid dividend do docu does dollar domestic down downgrad downturn driv driven due dur dynamic each ear earn earning earthquak east econom economic ecosystem effect effectiv
+effective efficienc efficient effort eith ele elect electric electronic eliminat elsewher emerg emergenc emission emplo employ employe enabl enact encount end energ enforc enforce enforceabl engag
+engage engineer enhanc enhance ensur ent enter enterpris entir entr environ environmental epidemic equ equal equip equivalent erosion err especial essential establish estat estim estimat ethical euro
+europ european evalu evaluat even event ever evidenc evolv exacerbat examin exampl exce exceed except exception exces exchang exclud exclusion exclusiv execut execution executiv exercis exist exit
+expand expansion expect expenditur expens expensiv experienc expertis expir exploit export expos exposur express extend extension extensiv extent external extrem fac face facil facilitat fact fail
+failur fair fall fast favorabl featur februar federal fees few fil file fin final financ financial find first fiscal five fix flat flexibil flood flow fluctu fluctuat focu focus follow for forc
+forecast forego foreign foreseeabl form forth forward found four fourth framework fraud free frequenc frequent from fuel ful fulfill full function functional fund furth furthermor futur gaap gain gas
+gener general generat generativ geograph geographic geopolitical give given global goal good goodwill govern governanc governmental grad grant great gros group grow growth guarante guidanc hack had
+half hand handl hardwar harm has hav have health healthcar heavi hedg heighten held help high hir hire histor historical hold how howev human identif identify immaterial immediate impact impair imped
+imple implement import importanc important impos imposition improp improv improve inabil inaccurat inadequat inc incentiv incident includ incom inconsistent incorpor incorporat incorrect increas
+incremental incur incurr indebted indemnific independent india indic indicat indirect individual industr industrial ineffectiv infl inflationar influenc inform infrastructur infring infringe inherent
+inhibit initial initiat initiativ injunction injur innov innovat innovativ input inquir insid insolvenc instabil install instanc institution instru insufficient insuranc intangibl integr integrat
+intellectual intelligenc intend intens intensif intentional intercompan interest internal international internet interpret interruption into introduc introduction inventor invest investig investigat
+involv issu issuanc item its januar japan jobs joint judg judicial july june jurisdiction keep key kingdom knowledg known korea lab lack landscap larg large largest last lat launch law laws lawsuit
+lead leadership learn leas least led legal legisl legislativ length less level leverag liabil liabl licens life light like likelihood limit lin line liquid list litig littl liv loan loc local locat
+logistic long lose loss lost low machin macroeconomic made magnitud main maintain maintenanc maj major mak make maliciou malwar manag manage mandat mandator mann manufactur many march margin market
+marketabl marketplac material matt matur may mean meaningful measur measure mechanism media meet memb merg merit method methodolog metric middl might million min minimiz minimum misappropri misus
+mitigat mix mobil model modif modific mone monetar monit monitor month more moreov most move multinational multipl must national natur natural near necessar need negativ negative negoti negotiat net
+network new next noncomplianc nor normal north not note notic novel novemb now numb numerou objectiv oblig obligat obtain occur occurr occurrenc octob oecd off offer offering offic official offset
+often one ongo onlin only open oper operat operational opinion opportun optimiz option ord order ordinar organ organiz organizational original oth otherwis our ours out outag outbreak outcom outlook
+output outsid outsourc outstand over overall oversight overview own ownership pace packag paid pandemic pap parent part partial particip participant participat particular partn partnership pass past
+patent pattern pay payabl payroll penalt pend peopl per perceiv percent percentag perception perform performanc period periodic periodical permanent permit permitt person personal personnel phish
+physical pillar plac place plan plann plant platform plus point polic political portfolio portion pose position positiv possibil possibl potential pow practic predict predominant preferenc preferr
+premium prepar present pressur prevail prevent previou previous pri pric primar primari principal principl prior privac privat probabl problem procedur proceed proceeding proces process procur procure
+produc product production productiv professional profit profitabil profitabl program progres prohibit prohibition project projection prolong promot promotion proper propert propos proposal proprietar
+prospect prospectiv protect protection prov provid provision public publish purchas purpos pursu pursuant put qual qualif qualitativ quant quantitativ quart quarter quick rais rang ransomwar rapid rat
+rate rath rating ratio raw reach read readi real realiz reason reasonab reasonabl recall receipt receiv receivabl recent recession recognition recogniz recommend reconcili record recov recover
+recoverabl recruit reduc reduction ref referenc referr refinanc reflect reform refund regard regardles regim region regional registr regul regular regulat regulator reimburse rel relat relationship
+relativ relative releas relevant reliabil reliabl relianc relief rely remain remeasure remed remedi remediat remov renew repair repatriat repay replac replace report reportabl represent representativ
+repurchas reput reputational request requir require research reserv resolution resolv resourc respect respectiv respective respond respons responsibil responsibl restrict restriction restrictiv
+restructur result retail retain retaliator retention return revenu review revis revision right ris rise risk robust round routine royalt rul ruling russia safe safet sal sale same sanction satisf scal
+schedul scop scrutin search seasonal sec second secret sect section secur see seek seg select selection sell seni sensitiv separat separate septemb ser serv servic set settl settle sever several shar
+sharehold sheet shift ship shipp short shortag should show shutdown significant similar sinc singl situ six size skill slow small social softwar sold sole solution some sometim sophistic sophisticat
+sourc south spac spe special specializ specif specific specifical spend spread stabil staff stag stakehold standard start stat state statu statut statutor step still stock stockhold stor storag
+strateg strategic strength strengthen strik stringent strong structur subject subscription subsequent subsidiar substantial substitut succe succes successful such suff sufficient summar summariz
+superi supp suppl supplemental suppli support suspend suspension sustain sustainabil system tabl tak take taken talent target tariff tax taxabl team technical techniqu technolog technological
+telecommunic temporar tend tension term termin terminat terrorism terrorist test than that the theft their them themselv then ther thereb therefor thes they thing third this thos though thousand thre
+threat threaten threshold through throughout tim time timelin togeth tool topic total toward track trad trademark traditional traffic train transact transaction transf transferr transition translat
+transparenc transport travel treasur treat trend trust turn two typ typical ukrain ultimat ultimate unabl unanticipat unauthoriz unavailabl uncertain uncertaint und underly understand undertak
+unexpect unfavorabl unforeseen unintend union uniqu unit unknown unles unpredictabl unrest unsecur unsuccessful until updat upgrad upon us usag use used useful user uses util utiliz valid valu var
+variabil variabl variet variou vary vend ventur very vest via view viol violat virtual virus volatil volum vot vulnerabil vulnerabl war warrant was wat way ways weak weaken weath websit weight well
+were what when wher wheth which whil who whol wholesal whom whos wide widespread wildfir will with within without work workforc world worldwid would writ written year yet yield

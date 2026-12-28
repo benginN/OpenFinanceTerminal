@@ -1,0 +1,50 @@
+# Dünya endekslerinin üye listeleri. Satır ekleyebilir, silebilir ya da düzeltebilirsin; program açılışta okur, listeler ayda bir yenilenir.
+# kimlik;ad;borsa;endeks;ağırlık;tavan;en az;en çok;dil;sayfa;takma ad
+# borsa: üyelerin işlem gördüğü borsa (borsalar.csv); birden çoksa listedeki kodların eki borsayı söylemelidir (SAP.DE).
+# endeks: dunya.csv'deki kod; boşsa endeksin kendi değeri izlenmiyordur, hareketi üyelerinden hesaplanır.
+# ağırlık: pd piyasa değeri, fiyat fiyat ağırlıklı. Sayfada ağırlık sütunu varsa pd yerine o kullanılır.
+# tavan: endeksin kuralında tek hisseye verilen en yüksek ağırlık, yüzde (sayfalarda yazdığı gibi; TecDAX'ınki DAX ailesinin ortak kuralı, ölçümle de tutuyor). Gözden geçirme günü uygulanır, sonra fiyatla değişir; biz son fiyatla uygularız.
+# en az, en çok: beklenen üye sayısı. Dışına çıkan ya da üyelerinin %85'i dizinde bulunamayan liste yazılmaz, eldeki kalır; %95'in altı ekranda eksik diye yazar.
+# dil;sayfa: Vikipedi'deki sayfa. Listenin üstünde yazan gün 30 aydan eskiyse liste kullanılmaz.
+SP500;S&P 500;US;SPX;pd;;495;510;en;List of S&P 500 companies;sp500 spx
+NASDAQ100;Nasdaq-100;US;NDX;pd;24;98;105;en;List of NASDAQ-100 companies;nasdaq100 nasdaq ndx
+DOW30;Dow Jones 30;US;DJI;fiyat;;30;30;en;List of Dow Jones Industrial Average companies;dow30 dow dowjones dji djia
+SP400;S&P MidCap 400;US;MID;pd;;396;405;en;List of S&P 400 companies;sp400 midcap midcap400
+SP600;S&P SmallCap 600;US;SML;pd;;590;612;en;List of S&P 600 companies;sp600 smallcap smallcap600
+TSX60;S&P/TSX 60;CA;TSX60;pd;;59;61;en;S&P/TSX 60;tsx60
+IBOVESPA;Ibovespa;BR;IBOV;pd;;70;95;de;Bovespa-Index;ibovespa bovespa ibov
+IPC;S&P/BMV IPC;MX;MEXBOL;pd;;33;37;en;Indice de Precios y Cotizaciones;ipc mexbol bmv
+DAX;DAX;DE;DAX;pd;15;40;40;de;DAX;dax dax40
+MDAX;MDAX;DE;MDAX;pd;15;50;50;de;MDAX;mdax
+SDAX;SDAX;DE;SDAX;pd;;69;70;de;SDAX;sdax
+TECDAX;TecDAX;DE;TECDAX;pd;15;30;30;de;TecDAX;tecdax
+CAC40;CAC 40;FR;CAC;pd;15;40;40;en;CAC 40;cac cac40
+CACNEXT20;CAC Next 20;FR;CN20;pd;15;20;20;fr;CAC Next 20;cacnext20 cacnext next20
+FTSE100;FTSE 100;GB;UKX;pd;;99;102;en;FTSE 100 Index;ftse ftse100 ukx footsie
+FTSE250;FTSE 250;GB;UKM;pd;;245;255;en;FTSE 250 Index;ftse250 ukm
+FTSEMIB;FTSE MIB;IT;FTSEMIB;pd;15;39;41;en;FTSE MIB;ftsemib mib
+IBEX35;IBEX 35;ES;IBEX;pd;;35;35;en;IBEX 35;ibex ibex35
+AEX;AEX;NL;AEX;pd;15;28;31;nl;AEX;aex
+BEL20;BEL 20;BE;BEL20;pd;15;19;21;en;BEL 20;bel20
+SMI;SMI;CH;SMI;pd;18;20;20;en;Swiss Market Index;smi
+OMXS30;OMX Stockholm 30;SE;OMX;pd;;30;30;sv;OMXS30;omxs30 omx30 omx
+OMXC25;OMX Kopenhag 25;DK;OMXC25;pd;;24;26;en;OMX Copenhagen 25;omxc25 c25
+OMXH25;OMX Helsinki 25;FI;HEX25;pd;10;25;25;fi;OMXH25;omxh25 hex25
+OBX;OBX;NO;OBX;pd;;25;26;no;OBX-indeksen;obx
+ATX;ATX;AT;ATX;pd;;20;20;de;Austrian Traded Index;atx
+PSI;PSI;PT;PSI20;pd;15;14;20;de;PSI 20;psi psi20
+WIG20;WIG20;PL;WIG20;pd;;20;20;en;WIG20;wig20 wig
+ATHEX25;FTSE/Athex 25;GR;;pd;;24;26;en;FTSE/Athex Large Cap;athex athex25 ftseathex
+EUROSTOXX50;Euro Stoxx 50;DE FR NL ES IT BE FI IE;SX5E;pd;;50;50;en;EURO STOXX 50;eurostoxx eurostoxx50 stoxx50 sx5e
+NIKKEI225;Nikkei 225;JP;NKY;fiyat;10;223;226;ja;日経平均株価;nikkei nikkei225 nky n225
+HANGSENG;Hang Seng;HK;HSI;pd;8;80;105;zh;恒生指數;hangseng hsi
+HSTECH;Hang Seng Tech;HK;HSTECH;pd;8;29;31;zh;恒生科技指數;hangsengtech hstech
+CSI300;CSI 300;CN;;pd;;298;302;en;CSI 300 Index;csi300 csi
+KOSPI200;KOSPI 200;KR;KS200;pd;;197;202;en;KOSPI 200;kospi200
+NIFTY50;Nifty 50;IN;NIFTY;pd;;49;51;en;NIFTY 50;nifty nifty50
+SENSEX;BSE Sensex;IN;;pd;;30;31;en;List of BSE SENSEX companies;sensex bsesensex
+ASX200;S&P/ASX 200;AU;AS51;pd;;195;203;en;S&P/ASX 200;asx200 as51
+STI;Straits Times;SG;STI;pd;;29;31;en;Straits Times Index;sti straitstimes
+TAIWAN50;Tayvan 50;TW;;pd;;49;51;zh;臺灣50指數;taiwan50 tayvan50 twse50 tw50
+NZX50;S&P/NZX 50;NZ;NZX;pd;;48;51;en;S&P/NZX 50 Index;nzx50
+TA35;TA-35;IL;TA35;pd;;34;36;en;TA-35 Index;ta35

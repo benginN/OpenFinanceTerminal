@@ -1,0 +1,11 @@
+/* ABD mali tabloları: hücrenin izi ve belge kartı */
+.tb.wide:not(.mid) thead th:first-child:not([colspan]){z-index:3}          /* yana kayan tabloda köşe başlığı ötekilerin altında kalmasın */
+.nt.one{border-left-color:var(--accent);font-size:1.08em;line-height:1.5}
+.izb{all:unset;cursor:pointer;font:inherit;color:inherit;position:relative}
+.izb:hover{text-decoration:underline dotted;text-underline-offset:3px}.izb:focus-visible{outline:1px solid var(--accent);outline-offset:1px}.izb[aria-expanded]{color:var(--accent)}
+.izb.dz::after{content:"";position:absolute;top:1px;right:-6px;border:3px solid transparent;border-top-color:var(--warn);border-right-color:var(--warn)}
+.izk{position:fixed;z-index:70;width:max-content;min-width:250px;max-width:min(430px,calc(100vw - 12px));max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--accent);box-shadow:0 14px 40px rgba(0,0,0,.6);outline:0;padding-bottom:7px;user-select:text;-webkit-user-select:text}
+.izk .mh{display:flex;gap:8px;align-items:baseline;padding:4px 6px 4px 10px;border-bottom:1px solid var(--line)}.izk .mh b{color:var(--accent)}.izk .mh span{color:var(--ink3);margin-right:auto}.izk .mh .ib{color:var(--ink2);padding:0 5px}
+.izv{padding:6px 10px 2px;font-size:1.25em;font-variant-numeric:tabular-nums}.izv small{color:var(--ink3);font-size:.75em}
+.izk p{margin:5px 10px 0;color:var(--ink2)}.izk table{margin:4px 4px 0;border-collapse:collapse}.izk td{padding:1px 6px;border:0;white-space:nowrap;text-align:left}.izk td.r{text-align:right;font-variant-numeric:tabular-nums}.izk a{color:var(--link)}
+@media (pointer:coarse){.izk td{padding:6px}.izk .mh .ib{padding:6px 12px}}

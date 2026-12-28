@@ -1,0 +1,37 @@
+/* Ekran sekmeleri, sıradaki adımlar, bütün ekranların menüsü (web/js/ui/yol.js) */
+.ph .fc i{font-style:normal;font-size:.8em;margin-left:4px;opacity:.75}
+.sek{display:flex;flex:none;height:25px;border-bottom:1px solid var(--line);background:var(--panel);font-size:.93em}
+.sks{position:relative;display:flex;flex:0 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.sks::-webkit-scrollbar{display:none}
+.sks.sag{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+.sks.sol{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px);mask-image:linear-gradient(90deg,transparent,#000 30px)}
+.sks.sol.sag{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent,#000 30px calc(100% - 30px),transparent)}
+.sek button{flex:none;padding:0 9px;line-height:24px;color:var(--ink2);white-space:nowrap}
+.sek button i{font-style:normal;font-size:.82em;color:var(--ink3);margin-left:5px}
+.sek button:hover{color:var(--accent)}.sek button:focus-visible{outline-offset:-2px}
+.sek [aria-selected=true]{color:var(--ink);font-weight:600;background:var(--raise);box-shadow:inset 0 -2px 0 var(--accent)}.sek [aria-selected=true] i{font-weight:400}
+.sek .skh{border-left:1px solid var(--line);color:var(--ink3)}
+.sek.kucuk{height:20px;font-size:.86em}.sek.kucuk button{line-height:19px;padding:0 7px}.sek.kucuk i{display:none}
+.sek.yok,.sekmesiz .sek{display:none}
+
+.adm{display:flex;flex:0 1 auto;flex-wrap:wrap;gap:0 14px;height:22px;line-height:22px;min-width:0;overflow:hidden;padding-left:14px;border-left:1px solid var(--line)}.adm:empty{display:none}
+#foot .adm button{color:var(--ink)}#foot .adm button:hover{color:var(--accent)}#foot .adm b{font-size:.9em}
+.snr{display:none;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:12px;padding-top:7px;border-top:1px solid var(--line);color:var(--ink3)}
+#ws:not(.one) .snr{display:flex}.snr button{color:var(--ink)}.snr b{color:var(--accent);font-weight:600;font-size:.9em}.snr button:hover{color:var(--accent)}
+
+.ek{width:min(800px,calc(100vw - 12px));padding:0;max-height:min(80vh,680px);display:flex;flex-direction:column;overflow:hidden}
+.ek .eq{padding:7px 10px;border-bottom:1px solid var(--line)}.ek .eq .in{width:100%}
+.ek .el{overflow:auto;flex:1;min-height:0;padding:4px 0 6px}
+.ek button{gap:8px;padding:3px 12px;align-items:baseline}.ek button.on{background:var(--sel)}.ek button b{min-width:44px;font-size:.93em}.ek button span{overflow:hidden;text-overflow:ellipsis}
+.ek .ilk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:6px}.ek .ilk .mh{grid-column:1/-1}.ek .ilk button span{color:var(--ink)}
+.ek .eo{columns:3;column-gap:0;border-top:1px solid var(--line);padding-top:4px}.ek .eo .eg{break-inside:avoid;padding-bottom:6px}.ek .eo button{color:var(--ink2)}
+.ek .ey{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);background:var(--raise)}.ek .ey button{width:auto;padding:5px 12px;color:var(--ink2)}.ek .ey i{margin-left:0}
+
+@media (max-width:760px){
+  .sek{height:28px;font-size:1em}.sek button{padding:0 11px;line-height:27px}.sek button i{display:none}
+  .adm{display:contents}#foot .adm .mute{flex:none}
+  .snr{display:flex;gap:0 10px}.snr button{padding:9px 6px 9px 0}
+  .ek{max-height:86dvh}.ek button{padding:7px 12px}.ek .ilk{grid-template-columns:repeat(2,minmax(0,1fr))}.ek .eo{columns:1}.ek .ey button{padding:9px 12px}
+}
+/* Kâğıda yalnız ekranın içeriği geçer */
+[data-print] :is(.sek,.snr,.ph .fc i){display:none!important}
+@media print{.sek,.snr,.ph .fc i{display:none!important}}

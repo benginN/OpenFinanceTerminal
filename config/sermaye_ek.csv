@@ -1,0 +1,9 @@
+# Kaynağın eksik ya da yanlış verdiği sermaye işlemleri. Aynı hissenin aynı günkü kaynak kayıtlarının yerine geçer; her satır KAP bildiriminden doğrulandı.
+# Oranlar: 1 = %100. fiyat: rüçhan kullanım fiyatı, TL. katsayı: yalnız formülle bulunamayan durumda (yeni baz fiyat ÷ eski kapanış).
+kod;gun;tur;bedelli;bedelsiz;fiyat;once;sonra;katsayi;aciklama;kap
+TERA;20240722;BEDELSIZ;;2;;52500000;157500000;;Bedelsiz Sermaye Artırımı;1313920
+TERA;20251030;BEDELSIZ;;3.4444444;;157500000;700000000;;Bedelsiz Sermaye Artırımı;1508409
+AKFGY;20210803;BEDELLI;1.6113726;;1;344646332;900000000;;Bedelli Sermaye Artırımı;953658
+MERIT;20210614;BEDELLI;10;;6;2550000;28050000;;Bedelli Sermaye Artırımı;939992
+LRSHO;20190917;BEDELSIZ;;0.5;;60000000;90000000;;Bedelsiz Sermaye Artırımı;787242
+POLHO;20250916;KISMI BOLUNME;;;;3774776170;758500000;3.8134831;Kısmi bölünme ve sermaye azaltımı;1490044

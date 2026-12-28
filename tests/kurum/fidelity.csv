@@ -1,0 +1,17 @@
+
+
+Run Date,Action,Symbol,Security Description,Security Type,Quantity,Price ($),Commission ($),Fees ($),Accrued Interest ($),Amount ($),Settlement Date
+ 11/12/2026, FOREIGN TAX PAID KO COCA-COLA CO (KO) (Cash), KO, COCA-COLA CO,Cash,,,,,,-1.05,
+ 11/12/2026, DIVIDEND RECEIVED KO COCA-COLA CO (KO) (Cash), KO, COCA-COLA CO,Cash,,,,,,7,
+ 11/12/2026, REINVESTMENT KO COCA-COLA CO (KO) (Cash), KO, COCA-COLA CO,Cash,0.085,70,,,,-5.95,
+ 10/30/2026, DIVIDEND RECEIVED FIDELITY GOVERNMENT MONEY MARKET (SPAXX) (Cash), SPAXX, FIDELITY GOVERNMENT MONEY MARKET,Cash,,,,,,3.11,
+ 10/30/2026, REINVESTMENT FIDELITY GOVERNMENT MONEY MARKET (SPAXX) (Cash), SPAXX, FIDELITY GOVERNMENT MONEY MARKET,Cash,3.11,1,,,,-3.11,
+ 10/01/2026, YOU SOLD APPLE INC (AAPL) (Cash), AAPL, APPLE INC,Cash,-10,110,,0.03,,1099.97,10/02/2026
+ 03/02/2026, YOU BOUGHT COCA-COLA CO (KO) (Cash), KO, COCA-COLA CO,Cash,20,65.1,,,,-1302,03/03/2026
+ 03/02/2026, YOU BOUGHT APPLE INC (AAPL) (Cash), AAPL, APPLE INC,Cash,25,"100.20",4.95,,,"-2,509.95",03/03/2026
+ 02/27/2026, Electronic Funds Transfer Received (Cash), , No Description,Cash,,,,,,5000,
+ 02/26/2026, MERGER MER FROM 000000000#REOR (XYZ) (Cash), XYZ, XYZ CORP,Cash,-7,,,,,,
+
+"The data and information in this spreadsheet is provided to you solely for your use and is not for distribution."
+
+"Date downloaded 12/24/2026 9:01 am"

@@ -1,0 +1,7 @@
+Date,Code,DataSource,Currency,Price,Quantity,Action,Fee,Note
+02-03-2026,AAPL,YAHOO,USD,250.5,4,buy,1,First order
+01/06/2026,SAP.DE,YAHOO,EUR,180,5,buy,4.9,
+12.11.2026,AAPL,YAHOO,USD,0.26,16,dividend,0,
+20261001,bitcoin,COINGECKO,USD,100000,0.02,buy,0,
+01-12-2026,Account fee,MANUAL,USD,0,0,fee,9.5,Account fee
+02-12-2026,Penthouse Apartment,MANUAL,USD,500000,1,item,0,

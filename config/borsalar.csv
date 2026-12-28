@@ -1,0 +1,57 @@
+# Borsalar. Satır ekleyebilir, silebilir ya da düzeltebilirsin; program açılışta okur.
+# kod;ülke;ad;bölge;para;kuruş;saat;seans;günler;endeks;cnbc;yahoo;dizin;yurt;bloomberg;takma ad
+# kuruş: kaynak fiyatı paranın yüzde biriyle veriyorsa 100 (Londra peni, Tel Aviv agora, Johannesburg sent), Kuveyt filsi 1000. Ekranda hep ana para görünür.
+# saat: standart saat farkı ve yaz saati kuralı. seans: yerel saat; virgül öğle arasını ayırır, "|" sonrası New York yaz saatindeyken geçerlidir.
+# yahoo: Yahoo kod eki, ilki ana pazar; başında "-" varsa ek yalnız kodu yazmak içindir, o borsanın verisi Yahoo'da yoktur.
+# günler: 1 pazartesi, 7 pazar. dizin: şirket dizinindeki borsa kodları, "+" ile başlayan ikincildir ve yalnız ana pazarda bulunmayan, yeterince büyük şirketleri alınır; td: Twelve Data listesi, ek: borsa_ek.csv.
+TR;Türkiye;Borsa İstanbul;Türkiye;TRY;1;+3;09:40-18:10;1-5;IDX:XU100;;IS;;Turkey;TI;istanbul turk bist
+US;ABD;New York ve Nasdaq;Amerika;USD;1;-5/US;09:30-16:00;1-5;W:SPX;=;;NMS NYQ ASE NCM NGM;United States;US UN UW UQ UA;amerika usa nyse newyork wallstreet
+CA;Kanada;Toronto;Amerika;CAD;1;-5/US;09:30-16:00;1-5;W:SPTSX;CA;TO V CN;TOR +VAN +CNQ;Canada;CN CT CV;toronto tsx
+BR;Brezilya;B3, São Paulo;Amerika;BRL;1;-3;10:00-18:00|10:00-17:00;1-5;W:IBOV;BR;SA;SAO;Brazil;BZ BS;saopaulo bovespa
+MX;Meksika;Meksika Borsası;Amerika;MXN;1;-6;08:30-15:00|07:30-14:00;1-5;W:MEXBOL;;MX;MEX;Mexico;MM MF;
+CL;Şili;Santiago;Amerika;CLP;1;-4/CL;09:30-16:00;1-5;;CL;SN;SGO;Chile;CI CC;santiago
+AR;Arjantin;Buenos Aires;Amerika;ARS;1;-3;11:00-17:00;1-5;;;BA;BUE;Argentina;AR AF;buenosaires
+GB;İngiltere;Londra;Avrupa;GBP;100;0/EU;08:00-16:30;1-5;W:UKX;GB;L;LSE;United Kingdom, Jersey, Guernsey, Isle of Man, Gibraltar;LN;londra birlesikkrallik uk
+DE;Almanya;Xetra, Frankfurt;Avrupa;EUR;1;+1/EU;09:00-17:30;1-5;W:DAX;DE;DE F;GER +FRA;Germany;GY GR GF;frankfurt xetra
+FR;Fransa;Euronext Paris;Avrupa;EUR;1;+1/EU;09:00-17:30;1-5;W:CAC;FR;PA;PAR;France, Monaco;FP;paris
+CH;İsviçre;SIX, Zürih;Avrupa;CHF;1;+1/EU;09:00-17:30;1-5;W:SMI;CH;SW;EBS;Switzerland, Liechtenstein;SW SE VX;zurih
+NL;Hollanda;Euronext Amsterdam;Avrupa;EUR;1;+1/EU;09:00-17:30;1-5;W:AEX;NL;AS;AMS;Netherlands, Luxembourg, Curaçao;NA;amsterdam
+ES;İspanya;BME, Madrid;Avrupa;EUR;1;+1/EU;09:00-17:30;1-5;W:IBEX;ES;MC;MCE;Spain;SM SQ;madrid
+IT;İtalya;Borsa Italiana, Milano;Avrupa;EUR;1;+1/EU;09:00-17:30;1-5;W:FTSEMIB;IT;MI;MIL;Italy, San Marino;IM;milano
+SE;İsveç;Nasdaq Stockholm;Avrupa;SEK;1;+1/EU;09:00-17:30;1-5;W:OMX;SE;ST;STO;Sweden;SS;stockholm
+NO;Norveç;Oslo;Avrupa;NOK;1;+1/EU;09:00-16:25;1-5;W:OBX;NO;OL;OSL;Norway, Bermuda, Faroe Islands;NO;oslo
+DK;Danimarka;Nasdaq Kopenhag;Avrupa;DKK;1;+1/EU;09:00-17:00;1-5;W:OMXC25;;CO;CPH;Denmark, Faroe Islands, Greenland;DC;kopenhag
+FI;Finlandiya;Nasdaq Helsinki;Avrupa;EUR;1;+2/EU;10:00-18:30;1-5;W:HEX25;FI;HE;HEL;Finland;FH;helsinki
+BE;Belçika;Euronext Brüksel;Avrupa;EUR;1;+1/EU;09:00-17:30;1-5;W:BEL20;BE;BR;BRU;Belgium;BB;bruksel
+AT;Avusturya;Viyana;Avrupa;EUR;1;+1/EU;09:00-17:30;1-5;W:ATX;;VI;VIE;Austria;AV;viyana
+IE;İrlanda;Euronext Dublin;Avrupa;EUR;1;0/EU;08:00-16:30;1-5;W:ISEQ;IE;IR;ISE;Ireland;ID;dublin
+PT;Portekiz;Euronext Lizbon;Avrupa;EUR;1;0/EU;08:00-16:30;1-5;W:PSI20;PT;LS;LIS;Portugal;PL;lizbon
+PL;Polonya;Varşova;Avrupa;PLN;1;+1/EU;09:00-17:00;1-5;W:WIG20;;WA;WSE;Poland;PW;varsova
+GR;Yunanistan;Atina;Avrupa;EUR;1;+2/EU;10:15-17:20;1-5;W:ASE;GR;AT;ATH;Greece, Cyprus;GA;atina
+CZ;Çekya;Prag;Avrupa;CZK;1;+1/EU;09:00-16:20;1-5;W:PX;;PR;PRA;Czech Republic;CP;prag cek
+HU;Macaristan;Budapeşte;Avrupa;HUF;1;+1/EU;09:00-17:00;1-5;W:BUX;;BD;BUD;Hungary;HB;budapeste
+RO;Romanya;Bükreş;Avrupa;RON;1;+2/EU;10:00-17:45;1-5;W:BET;;RO;td:XBSE;Romania;RO;bukres
+IS;İzlanda;Nasdaq İzlanda;Avrupa;ISK;1;0;09:30-15:30;1-5;W:OMXI;IS;IC;ICE;Iceland;IR;reykjavik
+EE;Estonya;Nasdaq Tallinn;Avrupa;EUR;1;+2/EU;10:00-16:00;1-5;W:OMXT;;TL;TAL;Estonia;ET;tallinn
+LV;Letonya;Nasdaq Riga;Avrupa;EUR;1;+2/EU;10:00-16:00;1-5;W:OMXR;;RG;RIS;Latvia;LR;riga
+LT;Litvanya;Nasdaq Vilnius;Avrupa;EUR;1;+2/EU;10:00-16:00;1-5;W:OMXV;;VS;LIT;Lithuania;LH;vilnius
+JP;Japonya;Tokyo;Asya ve Pasifik;JPY;1;+9;09:00-11:30,12:30-15:30;1-5;W:NKY;JP;T;JPX;Japan;JP JT;tokyo
+CN;Çin;Şanghay ve Shenzhen;Asya ve Pasifik;CNY;1;+8;09:30-11:30,13:00-15:00;1-5;W:SHCOMP;CN;SS SZ;SHH SHZ;China;CH CG CS;sanghay shenzhen
+HK;Hong Kong;Hong Kong;Asya ve Pasifik;HKD;1;+8;09:30-12:00,13:00-16:00;1-5;W:HSI;HK;HK;HKG;Hong Kong, China, Macau, Macao;HK;hongkong hkex
+IN;Hindistan;NSE, Mumbai;Asya ve Pasifik;INR;1;+5.5;09:15-15:30;1-5;W:NIFTY;IN;NS BO;NSE NSI +BSE;India;IN IS IB;mumbai bombay nse
+KR;Güney Kore;KRX, Seul;Asya ve Pasifik;KRW;1;+9;09:00-15:30;1-5;W:KOSPI;;KS KQ;KSC KOE;South Korea;KS KQ KP;kore seul kospi kosdaq
+TW;Tayvan;Taipei;Asya ve Pasifik;TWD;1;+8;09:00-13:30;1-5;W:TWSE;TW;TW TWO;TAI TWO;Taiwan;TT;taipei
+AU;Avustralya;ASX, Sidney;Asya ve Pasifik;AUD;1;+10/AU;10:00-16:00;1-5;W:AS51;AU;AX;ASX;Australia;AU AT;sidney asx
+SG;Singapur;SGX;Asya ve Pasifik;SGD;1;+8;09:00-12:00,13:00-17:00;1-5;W:STI;SG;SI;SES;Singapore;SP;sgx
+MY;Malezya;Bursa Malaysia;Asya ve Pasifik;MYR;1;+8;09:00-12:30,14:30-17:00;1-5;W:KLCI;;KL;KLS;Malaysia;MK;kualalumpur
+TH;Tayland;SET, Bangkok;Asya ve Pasifik;THB;1;+7;10:00-12:30,14:00-16:30;1-5;W:SET;TH;BK;SET;Thailand;TB;bangkok
+ID;Endonezya;IDX, Cakarta;Asya ve Pasifik;IDR;1;+7;09:00-12:00,13:30-16:00;1-5;W:JCI;;JK;JKT;Indonesia;IJ;cakarta
+PH;Filipinler;PSE, Manila;Asya ve Pasifik;PHP;1;+8;09:30-12:00,13:00-15:00;1-5;W:PCOMP;PH;-PS;td:XPHS;Philippines;PM;manila
+NZ;Yeni Zelanda;NZX, Wellington;Asya ve Pasifik;NZD;1;+12/NZ;10:00-16:45;1-5;W:NZX;NZ;NZ;NZE;New Zealand;NZ;wellington
+SA;Suudi Arabistan;Tadawul, Riyad;Orta Doğu ve Afrika;SAR;1;+3;10:00-15:00;7-4;W:TASI;;SR;SAU;Saudi Arabia;AB;riyad tadawul suudi
+AE;BAE;Dubai;Orta Doğu ve Afrika;AED;1;+4;10:00-15:00;1-5;W:DFM;;AE;DFM td:XDFM;United Arab Emirates;UH DB;dubai birlesikarapemirlikleri arapemirlikleri
+QA;Katar;Doha;Orta Doğu ve Afrika;QAR;1;+3;09:30-13:15;7-4;W:QE;;QA;DOH td:DSMD;Qatar;QD;doha
+KW;Kuveyt;Boursa Kuwait;Orta Doğu ve Afrika;KWD;1000;+3;09:00-12:40;7-4;;;KW;KUW td:XKUW;Kuwait;KK;
+EG;Mısır;Kahire;Orta Doğu ve Afrika;EGP;1;+2/EG;10:00-14:30;7-4;W:EGX30;EG;-CA;ek;Egypt;EY EC;kahire
+IL;İsrail;Tel Aviv;Orta Doğu ve Afrika;ILS;100;+2/IL;09:59-17:25;1-5;W:TA125;IL;TA;TLV;Israel;IT;telaviv
+ZA;Güney Afrika;JSE, Johannesburg;Orta Doğu ve Afrika;ZAR;100;+2;09:00-17:00;1-5;W:JALSH;;JO;JNB;South Africa;SJ;johannesburg

@@ -1,0 +1,26 @@
+# Portföyünü üç ayda bir ABD'ye bildiren ünlü yatırımcılar (SEC, 13F). cik: bildirimi veren kurumun numarası (hepsi 30 Eylül 2026 dosyasından denetlendi). kisi: kurumla anılan ad. Piyasa yapıcıları ve binlerce hisseyi bilgisayarla alıp satan kurumlar (Citadel, Two Sigma) bilerek yok: portföyleri görüş göstermez; tanınan tek örnek olarak Renaissance var. Scion (Michael Burry) artık bildirim vermiyor.
+cik;ad;kisi
+1067983;Berkshire Hathaway;Warren Buffett
+2026053;Pershing Square;Bill Ackman
+1350694;Bridgewater;Ray Dalio
+1037389;Renaissance;Jim Simons
+1656456;Appaloosa;David Tepper
+1536411;Duquesne;Stanley Druckenmiller
+1040273;Third Point;Dan Loeb
+1029160;Soros;George Soros
+1061768;Baupost;Seth Klarman
+921669;Icahn;Carl Icahn
+1489933;Greenlight;David Einhorn
+1167483;Tiger Global;Chase Coleman
+1135730;Coatue;Philippe Laffont
+1103804;Viking Global;Andreas Halvorsen
+1791786;Elliott;Paul Singer
+1345471;Trian;Nelson Peltz
+1647251;TCI;Chris Hohn
+1709323;Himalaya;Li Lu
+1697748;ARK Invest;Cathie Wood
+1549575;Dalal Street;Mohnish Pabrai
+1166559;Gates Foundation;Bill Gates
+1569205;Fundsmith;Terry Smith
+2045724;Situational Awareness;Leopold Aschenbrenner
+1045810;NVIDIA;Jensen Huang

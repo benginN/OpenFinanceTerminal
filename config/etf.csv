@@ -1,0 +1,432 @@
+# Dünya borsa fonları: elle seçilmiş liste. Satır ekleyebilir, silebilir ya da düzeltebilirsin; program açılışta okur.
+# kod;ad;sınıf;alt;kısa;endeks;para;borsa;ihraççı;dağıtım;isin;açıklama
+# kod: ABD'dekiler sade (SPY), Avrupa'dakiler (UCITS) Yahoo ekiyle: .DE Frankfurt, .L Londra, .PA Paris, .AS Amsterdam. Aynı fonun başka borsadaki kodları isin'den bulunur.
+# sınıf: ulke, faktor, sektor, tema, tahvil, emtia, doviz, kripto, opsiyon (tamponlu ve prim gelirli), karma, kaldirac (kaldıraçlı ve ters)
+# kısa: ısı haritasındaki etiket. Aynı endeksi izleyen fonlardan yalnız birine yazılır; boş olan listede görünür, haritada görünmez.
+# endeks: boşsa fon aktif yönetilir ya da endeksi doğrulanamadı. Endeksler değişebilir; en doğrusu ihraççının sayfasıdır.
+# dağıtım: D temettüyü ya da faizi dağıtır, B fonda biriktirir, boş ikisi de yok (emtia, kripto). açıklama: son sütun, içinde noktalı virgül olabilir.
+ACWI;iShares MSCI ACWI ETF;ulke;Dünya;Dünya;MSCI ACWI;USD;US;iShares (BlackRock);D;;Gelişmiş ve gelişen 47 ülkenin büyük ve orta boy şirketleri; yaklaşık üçte ikisi ABD
+VT;Vanguard Total World Stock Index ETF;ulke;Dünya;;FTSE Global All Cap;USD;US;Vanguard;D;;Dünyanın bütün borsaları tek fonda; küçük şirketler de içinde
+VXUS;Vanguard Total International Stock ETF;ulke;ABD dışı dünya;ABD dışı;FTSE Global All Cap ex US;USD;US;Vanguard;D;;ABD dışında kalan bütün ülkeler, küçük şirketler dahil
+EFA;iShares MSCI EAFE ETF;ulke;ABD dışı dünya;Gelişmiş, ABD dışı;MSCI EAFE;USD;US;iShares (BlackRock);D;;Avrupa, Avustralya ve Uzak Doğu'nun gelişmiş borsaları; ABD ve Kanada yok
+VEA;Vanguard FTSE Developed Markets ETF;ulke;ABD dışı dünya;;FTSE Developed All Cap ex US;USD;US;Vanguard;D;;ABD dışındaki gelişmiş ülkeler; Kanada ve Güney Kore de var
+IEFA;iShares Core MSCI EAFE ETF;ulke;ABD dışı dünya;;MSCI EAFE IMI;USD;US;iShares (BlackRock);D;;EFA'nın küçük şirketleri de kapsayan geniş hali
+EEM;iShares MSCI Emerging Markets ETF;ulke;Gelişen ülkeler;Gelişen ülkeler;MSCI Emerging Markets;USD;US;iShares (BlackRock);D;;Çin, Tayvan, Hindistan ve Güney Kore ağırlıklı; Türkiye'nin payı yüzde birin altında
+VWO;Vanguard FTSE Emerging Markets ETF;ulke;Gelişen ülkeler;;FTSE Emerging Markets All Cap China A Inclusion;USD;US;Vanguard;D;;Gelişen ülkeler; FTSE Güney Kore'yi gelişmiş saydığı için o ülke yok
+IEMG;iShares Core MSCI Emerging Markets ETF;ulke;Gelişen ülkeler;;MSCI Emerging Markets IMI;USD;US;iShares (BlackRock);D;;EEM'in küçük şirketleri de kapsayan geniş hali
+EMXC;iShares MSCI Emerging Markets ex China ETF;ulke;Çin dışı gelişen ülkeler;Gelişen, Çin hariç;MSCI Emerging Markets ex China;USD;US;iShares (BlackRock);D;;Çin'i dışarıda bırakan gelişen ülke sepeti
+VGK;Vanguard FTSE Europe ETF;ulke;Avrupa;Avrupa;FTSE Developed Europe All Cap;USD;US;Vanguard;D;;Avrupa'nın gelişmiş ülkeleri; İngiltere ve İsviçre de var
+EZU;iShares MSCI Eurozone ETF;ulke;Avro bölgesi;Avro bölgesi;MSCI EMU;USD;US;iShares (BlackRock);D;;Avro kullanan gelişmiş ülkelerin büyük ve orta boy şirketleri
+FEZ;State Street SPDR EURO STOXX 50 ETF;ulke;Avro bölgesi;;EURO STOXX 50;USD;US;SPDR (State Street);D;;Avro bölgesinin en büyük 50 şirketi
+AAXJ;iShares MSCI All Country Asia ex Japan ETF;ulke;Japonya hariç Asya;Asya, Japonya hariç;MSCI AC Asia ex Japan;USD;US;iShares (BlackRock);D;;Japonya dışındaki Asya borsaları; Çin, Tayvan ve Hindistan ağırlıklı
+EPP;iShares MSCI Pacific ex Japan ETF;ulke;Japonya hariç Asya;Pasifik;MSCI Pacific ex Japan;USD;US;iShares (BlackRock);D;;Avustralya, Hong Kong, Singapur ve Yeni Zelanda
+ILF;iShares Latin America 40 ETF;ulke;Latin Amerika;Latin Amerika;S&P Latin America 40;USD;US;iShares (BlackRock);D;;Brezilya ve Meksika ağırlıklı 40 büyük Latin Amerika şirketi
+AFK;VanEck Africa Index ETF;ulke;Afrika;Afrika;MarketVector GDP Africa;USD;US;VanEck;D;;Afrika'da işlem gören ya da gelirinin çoğunu Afrika'dan sağlayan şirketler
+TUR;iShares MSCI Turkey ETF;ulke;Türkiye;Türkiye;MSCI Turkey IMI 25/50;USD;US;iShares (BlackRock);D;;Borsa İstanbul'un büyük, orta ve küçük şirketleri; New York'ta dolarla işlem görür
+EWG;iShares MSCI Germany ETF;ulke;Almanya;Almanya;MSCI Germany;USD;US;iShares (BlackRock);D;;Frankfurt'un büyük ve orta boy şirketleri: yazılım, sanayi, sigorta, otomotiv
+EWU;iShares MSCI United Kingdom ETF;ulke;İngiltere;İngiltere;MSCI United Kingdom;USD;US;iShares (BlackRock);D;;Londra'nın büyük ve orta boy şirketleri: ilaç, banka, enerji, madencilik
+EWQ;iShares MSCI France ETF;ulke;Fransa;Fransa;MSCI France;USD;US;iShares (BlackRock);D;;Paris'in büyük ve orta boy şirketleri: lüks tüketim, havacılık, enerji, ilaç
+EWI;iShares MSCI Italy ETF;ulke;İtalya;İtalya;MSCI Italy 25/50;USD;US;iShares (BlackRock);D;;Milano'nun büyük şirketleri; banka ve elektrik ağırlıklı
+EWP;iShares MSCI Spain ETF;ulke;İspanya;İspanya;MSCI Spain 25/50;USD;US;iShares (BlackRock);D;;Madrid'in büyük şirketleri; banka ve elektrik ağırlıklı
+EWN;iShares MSCI Netherlands ETF;ulke;Hollanda;Hollanda;MSCI Netherlands IMI 25/50;USD;US;iShares (BlackRock);D;;Hollanda şirketleri; en büyük payı çip makinesi üreticisi ASML tutar
+EWL;iShares MSCI Switzerland ETF;ulke;İsviçre;İsviçre;MSCI Switzerland 25/50;USD;US;iShares (BlackRock);D;;İsviçre'nin büyük şirketleri; ilaç ve gıda ağırlıklı
+EWD;iShares MSCI Sweden ETF;ulke;İsveç;İsveç;MSCI Sweden 25/50;USD;US;iShares (BlackRock);D;;Stockholm'ün büyük şirketleri; sanayi ve banka ağırlıklı
+NORW;Global X MSCI Norway ETF;ulke;Norveç;Norveç;MSCI Norway IMI 25/50;USD;US;Global X;D;;Oslo borsası: petrol, banka, su ürünleri
+EDEN;iShares MSCI Denmark ETF;ulke;Danimarka;Danimarka;MSCI Denmark IMI 25/50;USD;US;iShares (BlackRock);D;;Kopenhag borsası; ilaç şirketi Novo Nordisk en büyük paylardan
+EFNL;iShares MSCI Finland ETF;ulke;Finlandiya;Finlandiya;MSCI Finland IMI 25/50;USD;US;iShares (BlackRock);D;;Helsinki borsası: banka, telekom ekipmanı, makine
+EWK;iShares MSCI Belgium ETF;ulke;Belçika;Belçika;MSCI Belgium IMI 25/50;USD;US;iShares (BlackRock);D;;Brüksel borsası: içecek, ilaç, banka
+EWO;iShares MSCI Austria ETF;ulke;Avusturya;Avusturya;MSCI Austria IMI 25/50;USD;US;iShares (BlackRock);D;;Viyana borsası; banka ve enerji ağırlıklı
+EIRL;iShares MSCI Ireland ETF;ulke;İrlanda;İrlanda;MSCI All Ireland Capped;USD;US;iShares (BlackRock);D;;İrlanda şirketleri: banka, gıda, yapı malzemesi, hava yolu
+EPOL;iShares MSCI Poland ETF;ulke;Polonya;Polonya;MSCI Poland IMI 25/50;USD;US;iShares (BlackRock);D;;Varşova borsası: banka, petrol, sigorta
+GREK;Global X MSCI Greece ETF;ulke;Yunanistan;Yunanistan;MSCI All Greece Select 25/50;USD;US;Global X;D;;Atina borsası; banka ağırlıklı
+EIS;iShares MSCI Israel ETF;ulke;İsrail;İsrail;MSCI Israel Capped IMI;USD;US;iShares (BlackRock);D;;Tel Aviv ve New York'ta işlem gören İsrail şirketleri: banka, savunma, yazılım
+EWJ;iShares MSCI Japan ETF;ulke;Japonya;Japonya;MSCI Japan;USD;US;iShares (BlackRock);D;;Tokyo'nun büyük ve orta boy şirketleri; dolar getirisi yenin değerini de taşır
+DXJ;WisdomTree Japan Hedged Equity Fund;ulke;Japonya;Japonya, kur korumalı;WisdomTree Japan Hedged Equity;USD;US;WisdomTree;D;;Temettü ödeyen Japon ihracatçıları; yen dolar kuruna karşı korunur
+MCHI;iShares MSCI China ETF;ulke;Çin;Çin;MSCI China;USD;US;iShares (BlackRock);D;;Çin'in büyük ve orta boy şirketleri; Hong Kong, New York ve anakara payları birlikte
+FXI;iShares China Large-Cap ETF;ulke;Çin;Çin, büyük 50;FTSE China 50;USD;US;iShares (BlackRock);D;;Hong Kong'da işlem gören en büyük 50 Çin şirketi
+ASHR;Xtrackers Harvest CSI 300 China A-Shares ETF;ulke;Çin;Çin A payları;CSI 300;USD;US;Xtrackers (DWS);D;;Şanghay ve Shenzhen'de yuanla işlem gören 300 büyük şirket
+KWEB;KraneShares CSI China Internet ETF;ulke;Çin;Çin internet;CSI Overseas China Internet;USD;US;KraneShares;D;;Anakara dışında işlem gören Çin internet şirketleri
+EWH;iShares MSCI Hong Kong ETF;ulke;Hong Kong;Hong Kong;MSCI Hong Kong 25/50;USD;US;iShares (BlackRock);D;;Hong Kong'un kendi şirketleri: sigorta, borsa, gayrimenkul
+EWT;iShares MSCI Taiwan ETF;ulke;Tayvan;Tayvan;MSCI Taiwan 25/50;USD;US;iShares (BlackRock);D;;Taipei borsası; çip üreticisi TSMC en büyük pay
+EWY;iShares MSCI South Korea ETF;ulke;Güney Kore;Güney Kore;MSCI Korea 25/50;USD;US;iShares (BlackRock);D;;Seul borsası; Samsung Electronics ve SK Hynix ağırlıklı
+INDA;iShares MSCI India ETF;ulke;Hindistan;Hindistan;MSCI India;USD;US;iShares (BlackRock);D;;Hindistan'ın büyük ve orta boy şirketleri; banka, enerji, bilişim
+EWS;iShares MSCI Singapore ETF;ulke;Singapur;Singapur;MSCI Singapore 25/50;USD;US;iShares (BlackRock);D;;Singapur borsası; banka ağırlıklı
+EWM;iShares MSCI Malaysia ETF;ulke;Malezya;Malezya;MSCI Malaysia;USD;US;iShares (BlackRock);D;;Kuala Lumpur borsası; banka ağırlıklı
+THD;iShares MSCI Thailand ETF;ulke;Tayland;Tayland;MSCI Thailand IMI 25/50;USD;US;iShares (BlackRock);D;;Bangkok borsası; büyük, orta ve küçük şirketler
+EIDO;iShares MSCI Indonesia ETF;ulke;Endonezya;Endonezya;MSCI Indonesia IMI 25/50;USD;US;iShares (BlackRock);D;;Cakarta borsası; banka ağırlıklı
+EPHE;iShares MSCI Philippines ETF;ulke;Filipinler;Filipinler;MSCI Philippines IMI 25/50;USD;US;iShares (BlackRock);D;;Manila borsası: holding, banka, gayrimenkul
+VNM;VanEck Vietnam ETF;ulke;Vietnam;Vietnam;MarketVector Vietnam Local;USD;US;VanEck;D;;Vietnam'da işlem gören şirketler
+EWA;iShares MSCI Australia ETF;ulke;Avustralya;Avustralya;MSCI Australia;USD;US;iShares (BlackRock);D;;Sidney borsası; banka ve madencilik ağırlıklı
+ENZL;iShares MSCI New Zealand ETF;ulke;Yeni Zelanda;Yeni Zelanda;MSCI New Zealand IMI 25/50;USD;US;iShares (BlackRock);D;;Yeni Zelanda borsası: sağlık, altyapı, elektrik
+EWC;iShares MSCI Canada ETF;ulke;Kanada;Kanada;MSCI Canada Custom Capped;USD;US;iShares (BlackRock);D;;Toronto borsası: banka, enerji, madencilik
+EWW;iShares MSCI Mexico ETF;ulke;Meksika;Meksika;MSCI Mexico IMI 25/50;USD;US;iShares (BlackRock);D;;Meksika borsası: perakende, telekom, banka, madencilik
+EWZ;iShares MSCI Brazil ETF;ulke;Brezilya;Brezilya;MSCI Brazil 25/50;USD;US;iShares (BlackRock);D;;São Paulo borsası: petrol, banka, madencilik
+ARGT;Global X MSCI Argentina ETF;ulke;Arjantin;Arjantin;MSCI All Argentina 25/50;USD;US;Global X;D;;Arjantin'le bağlantılı şirketler; internet perakendecisi MercadoLibre en büyük paylardan
+ECH;iShares MSCI Chile ETF;ulke;Şili;Şili;MSCI Chile IMI 25/50;USD;US;iShares (BlackRock);D;;Santiago borsası: lityum, banka, elektrik
+COLO;Global X MSCI Colombia ETF;ulke;Kolombiya;Kolombiya;MSCI All Colombia Select 25/50;USD;US;Global X;D;;Kolombiya şirketleri: banka, petrol, elektrik
+EPU;iShares MSCI Peru and Global Exposure ETF;ulke;Peru;Peru;MSCI All Peru Capped;USD;US;iShares (BlackRock);D;;Peru'da çalışan madenciler ve bankalar; bir kısmı yurt dışında işlem görür
+EZA;iShares MSCI South Africa ETF;ulke;Güney Afrika;Güney Afrika;MSCI South Africa 25/50;USD;US;iShares (BlackRock);D;;Johannesburg borsası: altın madenciliği, banka, internet
+KSA;iShares MSCI Saudi Arabia ETF;ulke;Suudi Arabistan;Suudi Arabistan;MSCI Saudi Arabia IMI 25/50;USD;US;iShares (BlackRock);D;;Riyad borsası: banka, petrol, petrokimya
+UAE;iShares MSCI UAE ETF;ulke;BAE;BAE;MSCI All UAE Capped;USD;US;iShares (BlackRock);D;;Dubai ve Abu Dabi borsaları: banka, gayrimenkul, telekom
+QAT;iShares MSCI Qatar ETF;ulke;Katar;Katar;MSCI All Qatar Capped;USD;US;iShares (BlackRock);D;;Doha borsası; banka ağırlıklı
+SPY;SPDR S&P 500 ETF Trust;faktor;Büyük şirket;S&P 500;S&P 500;USD;US;SPDR (State Street);D;;ABD'nin en büyük 500 kadar şirketi; 1993'ten beri işlem gören ilk ABD borsa fonu
+VOO;Vanguard S&P 500 ETF;faktor;Büyük şirket;;S&P 500;USD;US;Vanguard;D;;S&P 500'ün Vanguard fonu; içeriği SPY ile aynı
+IVV;iShares Core S&P 500 ETF;faktor;Büyük şirket;;S&P 500;USD;US;iShares (BlackRock);D;;S&P 500'ün iShares fonu; içeriği SPY ile aynı
+OEF;iShares S&P 100 ETF;faktor;Büyük şirket;S&P 100;S&P 100;USD;US;iShares (BlackRock);D;;S&P 500'ün en büyük 100 şirketi
+DIA;SPDR Dow Jones Industrial Average ETF Trust;faktor;Büyük şirket;Dow 30;Dow Jones Industrial Average;USD;US;SPDR (State Street);D;;30 büyük ABD şirketi; ağırlığı piyasa değeri değil hisse fiyatı belirler
+VTI;Vanguard Morningstar Total Stock Market ETF;faktor;Toplam piyasa;ABD, bütün borsa;CRSP US Total Market (Morningstar);USD;US;Vanguard;D;;ABD borsalarının tamamına yakını: büyük, orta ve küçük şirketler
+QQQ;Invesco QQQ Trust;faktor;Büyüme;Nasdaq 100;Nasdaq-100;USD;US;Invesco;D;;Nasdaq'ta işlem gören, finans dışındaki en büyük 100 şirket; teknoloji ağırlıklı
+RSP;Invesco S&P 500 Equal Weight ETF;faktor;Eşit ağırlık;Eşit ağırlık;S&P 500 Equal Weight;USD;US;Invesco;D;;S&P 500 şirketlerinin her biri aynı ağırlıkta; dev şirketlerin etkisini ayıklar
+MDY;SPDR S&P MidCap 400 ETF Trust;faktor;Orta boy şirket;Orta boy;S&P MidCap 400;USD;US;SPDR (State Street);D;;ABD'nin 400 orta boy şirketi
+IJH;iShares Core S&P Mid-Cap ETF;faktor;Orta boy şirket;;S&P MidCap 400;USD;US;iShares (BlackRock);D;;S&P MidCap 400'ün iShares fonu; içeriği MDY ile aynı
+IWM;iShares Russell 2000 ETF;faktor;Küçük şirket;Russell 2000;Russell 2000;USD;US;iShares (BlackRock);D;;ABD'nin yaklaşık 2000 küçük şirketi; faize ve iç ekonomiye duyarlı
+IJR;iShares Core S&P Small-Cap ETF;faktor;Küçük şirket;;S&P SmallCap 600;USD;US;iShares (BlackRock);D;;Kâr şartı aranan 600 küçük ABD şirketi
+IWC;iShares Micro-Cap ETF;faktor;Küçük şirket;Mikro şirket;Russell Microcap;USD;US;iShares (BlackRock);D;;Russell 2000'in en küçük şirketleri ve altındakiler
+VUG;Vanguard Morningstar Growth ETF;faktor;Büyüme;Büyüme;CRSP US Large Cap Growth (Morningstar);USD;US;Vanguard;D;;Satışı ve kârı hızlı büyüyen büyük ABD şirketleri
+IWF;iShares Russell 1000 Growth ETF;faktor;Büyüme;;Russell 1000 Growth;USD;US;iShares (BlackRock);D;;Russell 1000'in büyüme şirketleri
+VTV;Vanguard Morningstar Value ETF;faktor;Değer;Değer;CRSP US Large Cap Value (Morningstar);USD;US;Vanguard;D;;Kârına ve defter değerine göre ucuz büyük ABD şirketleri
+IWD;iShares Russell 1000 Value ETF;faktor;Değer;;Russell 1000 Value;USD;US;iShares (BlackRock);D;;Russell 1000'in değer şirketleri
+VLUE;iShares MSCI USA Value Factor ETF;faktor;Değer;;MSCI USA Enhanced Value;USD;US;iShares (BlackRock);D;;Sektörü içinde kârına, defter değerine ve nakit akışına göre en ucuz şirketler
+AVUV;Avantis U.S. Small Cap Value ETF;faktor;Küçük şirket;Küçük ve ucuz;;USD;US;Avantis;D;;Küçük, ucuz ve kârlı ABD şirketleri; aktif yönetilir
+MTUM;iShares MSCI USA Momentum Factor ETF;faktor;Momentum;Momentum;MSCI USA Momentum SR Variant;USD;US;iShares (BlackRock);D;;Son altı ayda ve son bir yılda en çok yükselen büyük şirketler
+QUAL;iShares MSCI USA Quality Factor ETF;faktor;Kalite;Kalite;MSCI USA Sector Neutral Quality;USD;US;iShares (BlackRock);D;;Özkaynak kârlılığı yüksek, borcu düşük, kârı istikrarlı şirketler
+MOAT;VanEck Morningstar Wide Moat ETF;faktor;Kalite;Rekabet üstünlüğü;Morningstar Wide Moat Focus;USD;US;VanEck;D;;Morningstar'ın kalıcı rekabet üstünlüğü gördüğü ve ucuz bulduğu şirketler
+USMV;iShares MSCI USA Min Vol Factor ETF;faktor;Düşük oynaklık;En az oynaklık;MSCI USA Minimum Volatility;USD;US;iShares (BlackRock);D;;Toplam dalgalanmasını en aza indirecek biçimde kurulmuş ABD sepeti
+SPLV;Invesco S&P 500 Low Volatility ETF;faktor;Düşük oynaklık;;S&P 500 Low Volatility;USD;US;Invesco;D;;S&P 500'ün son bir yılda en az dalgalanan 100 hissesi
+SPHB;Invesco S&P 500 High Beta ETF;faktor;Yüksek beta;Yüksek beta;S&P 500 High Beta;USD;US;Invesco;D;;S&P 500'ün piyasaya en duyarlı 100 hissesi
+SCHD;Schwab US Dividend Equity ETF;faktor;Temettü;Temettü, sağlam;Dow Jones U.S. Dividend 100;USD;US;Schwab;D;;En az on yıldır temettü ödeyen, mali yapısı güçlü 100 şirket
+VIG;Vanguard Dividend Appreciation ETF;faktor;Temettü;Temettü, artan;S&P U.S. Dividend Growers;USD;US;Vanguard;D;;En az on yıldır temettüsünü artıran şirketler
+NOBL;ProShares S&P 500 Dividend Aristocrats ETF;faktor;Temettü;Temettü aristokratı;S&P 500 Dividend Aristocrats;USD;US;ProShares;D;;En az 25 yıldır temettüsünü her yıl artıran S&P 500 şirketleri, eşit ağırlıkla
+VYM;Vanguard High Dividend Yield ETF;faktor;Temettü;Yüksek temettü;FTSE High Dividend Yield;USD;US;Vanguard;D;;Temettü verimi ortalamanın üstünde olan büyük ABD şirketleri
+DVY;iShares Select Dividend ETF;faktor;Temettü;;Dow Jones U.S. Select Dividend;USD;US;iShares (BlackRock);D;;Yüksek ve istikrarlı temettü ödeyen 100 ABD şirketi
+HDV;iShares Core High Dividend ETF;faktor;Temettü;;Morningstar Dividend Yield Focus;USD;US;iShares (BlackRock);D;;Mali sağlığı süzgeçten geçmiş, temettüsü yüksek 75 ABD şirketi
+SDY;State Street SPDR S&P Dividend ETF;faktor;Temettü;;S&P High Yield Dividend Aristocrats;USD;US;SPDR (State Street);D;;En az 20 yıldır temettüsünü artıran şirketler; verime göre ağırlıklı
+COWZ;Pacer US Cash Cows 100 ETF;faktor;Nakit akışı ve geri alım;Nakit akışı;Pacer US Cash Cows 100;USD;US;Pacer;D;;Russell 1000'de serbest nakit akışı verimi en yüksek 100 şirket
+PKW;Invesco BuyBack Achievers ETF;faktor;Nakit akışı ve geri alım;Pay geri alımı;Nasdaq US BuyBack Achievers;USD;US;Invesco;D;;Son bir yılda pay sayısını en az yüzde 5 azaltan şirketler
+ESGU;iShares ESG Aware MSCI USA ETF;faktor;Değer temelli (ESG, inanç);ESG;MSCI USA Extended ESG Focus;USD;US;iShares (BlackRock);D;;Çevre, toplum ve yönetim puanı yüksek ABD şirketleri
+XLK;Technology Select Sector SPDR Fund;sektor;Teknoloji;Teknoloji;Technology Select Sector;USD;US;SPDR (State Street);D;;S&P 500'ün yazılım, çip ve donanım şirketleri
+XLC;Communication Services Select Sector SPDR Fund;sektor;İletişim;İletişim;Communication Services Select Sector;USD;US;SPDR (State Street);D;;S&P 500'ün internet, medya ve telekom şirketleri
+XLY;Consumer Discretionary Select Sector SPDR Fund;sektor;Döngüsel tüketim;Döngüsel tüketim;Consumer Discretionary Select Sector;USD;US;SPDR (State Street);D;;S&P 500'ün otomobil, perakende, otel ve restoran şirketleri
+XLP;Consumer Staples Select Sector SPDR Fund;sektor;Temel tüketim;Temel tüketim;Consumer Staples Select Sector;USD;US;SPDR (State Street);D;;S&P 500'ün gıda, içecek, ev bakım ve market şirketleri
+XLF;Financial Select Sector SPDR Fund;sektor;Finans;Finans;Financial Select Sector;USD;US;SPDR (State Street);D;;S&P 500'ün banka, sigorta ve sermaye piyasası şirketleri
+XLV;Health Care Select Sector SPDR Fund;sektor;Sağlık;Sağlık;Health Care Select Sector;USD;US;SPDR (State Street);D;;S&P 500'ün ilaç, sağlık sigortası ve tıbbi cihaz şirketleri
+XLI;Industrial Select Sector SPDR Fund;sektor;Sanayi;Sanayi;Industrial Select Sector;USD;US;SPDR (State Street);D;;S&P 500'ün havacılık, makine ve taşımacılık şirketleri
+XLB;Materials Select Sector SPDR Fund;sektor;Malzeme;Malzeme;Materials Select Sector;USD;US;SPDR (State Street);D;;S&P 500'ün kimya, maden ve ambalaj şirketleri
+XLE;Energy Select Sector SPDR Fund;sektor;Enerji;Enerji;Energy Select Sector;USD;US;SPDR (State Street);D;;S&P 500'ün petrol ve doğal gaz şirketleri
+XLU;Utilities Select Sector SPDR Fund;sektor;Kamu hizmetleri;Kamu hizmetleri;Utilities Select Sector;USD;US;SPDR (State Street);D;;S&P 500'ün elektrik, gaz ve su şirketleri
+XLRE;Real Estate Select Sector SPDR Fund;sektor;Gayrimenkul;Gayrimenkul;Real Estate Select Sector;USD;US;SPDR (State Street);D;;S&P 500'ün gayrimenkul yatırım ortaklıkları
+VNQ;Vanguard Real Estate ETF;sektor;Gayrimenkul;GYO, ABD;MSCI US Investable Market Real Estate 25/50;USD;US;Vanguard;D;;ABD'nin bütün gayrimenkul yatırım ortaklıkları; küçükler de içinde
+VNQI;Vanguard Global ex-U.S. Real Estate ETF;sektor;Gayrimenkul;GYO, ABD dışı;S&P Global ex-U.S. Property;USD;US;Vanguard;D;;ABD dışındaki gayrimenkul şirketleri
+SMH;VanEck Semiconductor ETF;tema;Yarı iletken;Yarı iletken;MVIS US Listed Semiconductor 25;USD;US;VanEck;D;;ABD'de işlem gören en büyük 25 çip şirketi
+SOXX;iShares Semiconductor ETF;tema;Yarı iletken;;NYSE Semiconductor;USD;US;iShares (BlackRock);D;;ABD'de işlem gören 30 çip şirketi; ağırlığı SMH'den dengeli
+IGV;iShares Expanded Tech-Software Sector ETF;tema;Yazılım ve bulut;Yazılım;S&P North American Expanded Technology Software;USD;US;iShares (BlackRock);D;;Kuzey Amerika'nın yazılım şirketleri
+SKYY;First Trust Cloud Computing ETF;tema;Yazılım ve bulut;Bulut;ISE CTA Cloud Computing;USD;US;First Trust;D;;Bulut altyapısı ve hizmeti satan şirketler
+CIBR;First Trust NASDAQ Cybersecurity ETF;tema;Siber güvenlik;Siber güvenlik;Nasdaq CTA Cybersecurity;USD;US;First Trust;D;;Güvenlik yazılımı ve ağ koruması şirketleri
+AIQ;Global X Artificial Intelligence & Technology ETF;tema;Yapay zekâ;Yapay zekâ;Indxx Artificial Intelligence & Big Data;USD;US;Global X;D;;Yapay zekâ geliştiren, donanımını yapan ya da kullanan dünya şirketleri
+CHAT;Roundhill Generative AI & Technology ETF;tema;Yapay zekâ;Üretken yapay zekâ;;USD;US;Roundhill;D;;Üretken yapay zekâya odaklı şirketler; aktif yönetilir
+MAGS;Roundhill Magnificent Seven ETF;tema;Yenilikçi şirketler;Yedi büyükler;;USD;US;Roundhill;D;;Alphabet, Amazon, Apple, Meta, Microsoft, Nvidia ve Tesla; eşit ağırlıkla
+DTCR;Global X Data Center & Digital Infrastructure ETF;tema;Veri merkezi ve ağ;Veri merkezi;Solactive Data Center REITs & Digital Infrastructure;USD;US;Global X;D;;Veri merkezi, baz istasyonu ve bunların donanımını yapan şirketler
+BOTZ;Global X Robotics & Artificial Intelligence ETF;tema;Robotik;Robotik;Indxx Global Robotics & Artificial Intelligence Thematic;USD;US;Global X;D;;Sanayi robotu, otomasyon ve yapay zekâ şirketleri; Japonya payı yüksek
+HUMN;Roundhill Humanoid Robotics ETF;tema;Robotik;İnsansı robot;;USD;US;Roundhill;D;;İnsansı robot ve parçalarını yapan şirketler; aktif yönetilir
+QTUM;Defiance Quantum ETF;tema;Kuantum;Kuantum;BlueStar Quantum Computing and Machine Learning;USD;US;Defiance;D;;Kuantum bilgisayar ve makine öğrenmesi şirketleri, eşit ağırlığa yakın
+ARKK;ARK Innovation ETF;tema;Yenilikçi şirketler;ARK yenilik;;USD;US;ARK;D;;Çığır açıcı bulduğu teknolojilere yatırım yapan, aktif yönetilen ve sert dalgalanan fon
+FDN;First Trust Dow Jones Internet Index Fund;tema;İnternet;İnternet;Dow Jones Internet Composite;USD;US;First Trust;D;;ABD'nin en büyük 40 internet şirketi
+FINX;Global X FinTech ETF;tema;Finansal teknoloji;Finansal teknoloji;Indxx Global FinTech Thematic;USD;US;Global X;D;;Dijital ödeme, kredi ve finans yazılımı şirketleri
+BLOK;Amplify Blockchain Technology ETF;tema;Kripto şirketleri;Kripto şirketleri;;USD;US;Amplify;D;;Blok zinciri geliştiren ya da kullanan şirketler; aktif yönetilir
+WGMI;CoinShares Bitcoin Mining and Digital Power ETF;tema;Kripto şirketleri;Bitcoin madencileri;;USD;US;CoinShares;D;;Bitcoin üreten şirketler ve donanımcıları; aktif yönetilir
+ESPO;VanEck Video Gaming and eSports ETF;tema;Oyun;Oyun;MVIS Global Video Gaming & eSports;USD;US;VanEck;D;;Bilgisayar oyunu yayıncıları ve oyun donanımı üreticileri
+BETZ;Roundhill Sports Betting & iGaming ETF;tema;Şans oyunları;Şans oyunları;;USD;US;Roundhill;D;;Spor bahsi ve çevrim içi oyun şirketleri
+XBI;State Street SPDR S&P Biotech ETF;tema;Biyoteknoloji;Biyoteknoloji;S&P Biotechnology Select Industry;USD;US;SPDR (State Street);D;;ABD biyoteknoloji şirketleri, eşit ağırlığa yakın; küçük şirket payı yüksek
+IBB;iShares Biotechnology ETF;tema;Biyoteknoloji;;NYSE Biotechnology;USD;US;iShares (BlackRock);D;;Biyoteknoloji şirketleri; büyükler ağırlıklı
+ARKG;ARK Genomic Revolution ETF;tema;Genetik;Genetik;;USD;US;ARK;D;;Gen düzenleme, teşhis ve tedavi şirketleri; aktif yönetilir
+IHI;iShares U.S. Medical Devices ETF;tema;Tıbbi cihaz ve sağlık teknolojisi;Tıbbi cihaz;Dow Jones U.S. Select Medical Equipment;USD;US;iShares (BlackRock);D;;ABD'nin tıbbi cihaz üreticileri
+PPH;VanEck Pharmaceutical ETF;tema;İlaç;İlaç;MVIS US Listed Pharmaceutical 25;USD;US;VanEck;D;;ABD'de işlem gören en büyük 25 ilaç şirketi; Avrupalılar da var
+MSOS;AdvisorShares Pure US Cannabis ETF;tema;Kenevir;Kenevir;;USD;US;AdvisorShares;D;;ABD'de yasal kenevir satan şirketler; aktif yönetilir, sert dalgalanır
+ITA;iShares U.S. Aerospace & Defense ETF;tema;Savunma ve havacılık;Savunma, ABD;Dow Jones U.S. Select Aerospace & Defense;USD;US;iShares (BlackRock);D;;ABD'nin uçak, motor ve savunma sanayii şirketleri
+XAR;State Street SPDR S&P Aerospace & Defense ETF;tema;Savunma ve havacılık;;S&P Aerospace & Defense Select Industry;USD;US;SPDR (State Street);D;;ABD savunma ve havacılık şirketleri, eşit ağırlığa yakın
+SHLD;Global X Defense Tech ETF;tema;Savunma ve havacılık;Savunma teknolojisi;Global X Defense Tech;USD;US;Global X;D;;Dünya genelinde savunma teknolojisi şirketleri; Avrupalılar da var
+UFO;Procure Space ETF;tema;Uzay;Uzay;S-Network Space;USD;US;Procure;D;;Uydu, fırlatma ve uzay hizmeti şirketleri
+KBE;State Street SPDR S&P Bank ETF;tema;Bankalar;Bankalar, ABD;S&P Banks Select Industry;USD;US;SPDR (State Street);D;;ABD'nin büyük ve bölgesel bankaları, eşit ağırlığa yakın
+KRE;State Street SPDR S&P Regional Banking ETF;tema;Bankalar;Bölge bankaları;S&P Regional Banks Select Industry;USD;US;SPDR (State Street);D;;ABD'nin bölgesel bankaları; faiz eğrisine duyarlı
+KIE;State Street SPDR S&P Insurance ETF;tema;Sigorta;Sigorta;S&P Insurance Select Industry;USD;US;SPDR (State Street);D;;ABD'nin sigorta şirketleri, eşit ağırlığa yakın
+IAI;iShares U.S. Broker-Dealers & Securities Exchanges ETF;tema;Sermaye piyasaları;Aracı kurum, borsa;Dow Jones U.S. Select Investment Services;USD;US;iShares (BlackRock);D;;Yatırım bankaları, aracı kurumlar ve borsa işletmecileri
+PSP;Invesco Global Listed Private Equity ETF;tema;Sermaye piyasaları;Özel sermaye;Red Rocks Global Listed Private Equity;USD;US;Invesco;D;;Borsada işlem gören özel sermaye şirketleri
+IPO;Renaissance IPO ETF;tema;Halka arz;Yeni halka arz;Renaissance IPO;USD;US;Renaissance Capital;D;;ABD'de son üç yılda halka açılan büyük şirketler
+XRT;State Street SPDR S&P Retail ETF;tema;Perakende;Perakende;S&P Retail Select Industry;USD;US;SPDR (State Street);D;;ABD'nin mağaza ve internet perakendecileri, eşit ağırlığa yakın
+ITB;iShares U.S. Home Construction ETF;tema;Konut yapımı;Konut yapımı;Dow Jones U.S. Select Home Construction;USD;US;iShares (BlackRock);D;;ABD'nin konut üreticileri ve yapı malzemecileri; konut kredisi faizine duyarlı
+XHB;State Street SPDR S&P Homebuilders ETF;tema;Konut yapımı;;S&P Homebuilders Select Industry;USD;US;SPDR (State Street);D;;Konut üreticileri, yapı malzemesi ve ev eşyası şirketleri
+JETS;U.S. Global Jets ETF;tema;Havayolu ve seyahat;Hava yolu;U.S. Global Jets;USD;US;U.S. Global Investors;D;;Hava yolları, uçak üreticileri ve havalimanı işletmecileri; ABD ağırlıklı
+IYT;iShares U.S. Transportation ETF;tema;Taşımacılık;Taşımacılık;S&P Transportation Select Industry FMC Capped;USD;US;iShares (BlackRock);D;;ABD'nin demir yolu, kargo, hava yolu ve araç paylaşımı şirketleri
+BOAT;SonicShares Global Shipping ETF;tema;Taşımacılık;Deniz taşımacılığı;Solactive Global Shipping;USD;US;SonicShares;D;;Konteyner, tanker ve kuru yük gemisi işletmecileri
+XOP;State Street SPDR S&P Oil & Gas Exploration & Production ETF;tema;Petrol ve gaz üretimi;Petrol üretimi;S&P Oil & Gas Exploration & Production Select Industry;USD;US;SPDR (State Street);D;;ABD'nin petrol ve gaz arama üretim şirketleri, eşit ağırlığa yakın
+OIH;VanEck Oil Services ETF;tema;Petrol hizmetleri;Petrol hizmetleri;MVIS US Listed Oil Services 25;USD;US;VanEck;D;;Sondaj ve kuyu hizmeti şirketleri
+AMLP;Alerian MLP ETF;tema;Enerji altyapısı;Boru hattı;Alerian MLP Infrastructure;USD;US;ALPS;D;;ABD'nin petrol ve gaz boru hattı ortaklıkları; getirisinin çoğu dağıtımdır
+ICLN;iShares Global Clean Energy ETF;tema;Temiz enerji;Temiz enerji;S&P Global Clean Energy Transition;USD;US;iShares (BlackRock);D;;Dünyanın güneş, rüzgâr ve yenilenebilir elektrik şirketleri
+TAN;Invesco Solar ETF;tema;Güneş enerjisi;Güneş;MAC Global Solar Energy;USD;US;Invesco;D;;Güneş paneli, invertör ve güneş santrali şirketleri
+FAN;First Trust Global Wind Energy ETF;tema;Temiz enerji;Rüzgâr;ISE Clean Edge Global Wind Energy;USD;US;First Trust;D;;Rüzgâr türbini üreten ve rüzgâr santrali işleten şirketler
+HYDR;Global X Hydrogen ETF;tema;Temiz enerji;Hidrojen;Solactive Global Hydrogen;USD;US;Global X;D;;Hidrojen üretimi ve yakıt hücresi şirketleri
+NLR;VanEck Uranium and Nuclear ETF;tema;Nükleer ve uranyum;Nükleer;MVIS Global Uranium & Nuclear Energy;USD;US;VanEck;D;;Nükleer santral işleten, yapan ve yakıtını üreten şirketler
+URA;Global X Uranium ETF;tema;Nükleer ve uranyum;Uranyum;Solactive Global Uranium & Nuclear Components;USD;US;Global X;D;;Uranyum madencileri ve nükleer parça üreticileri
+URNM;Sprott Uranium Miners ETF;tema;Nükleer ve uranyum;;North Shore Global Uranium Mining;USD;US;Sprott;D;;Uranyum madencileri ve elinde fiziki uranyum tutan fonlar
+GRID;First Trust NASDAQ Clean Edge Smart Grid Infrastructure Index Fund;tema;Elektrik şebekesi;Elektrik şebekesi;Nasdaq Clean Edge Smart Grid Infrastructure;USD;US;First Trust;D;;Trafo, kablo, sayaç ve şebeke yazılımı şirketleri
+LIT;Global X Lithium & Battery Tech ETF;tema;Batarya ve elektrikli araç;Lityum, batarya;Solactive Global Lithium;USD;US;Global X;D;;Lityum madenciliğinden batarya üretimine bütün zincir
+DRIV;Global X Autonomous & Electric Vehicles ETF;tema;Batarya ve elektrikli araç;Elektrikli araç;Solactive Autonomous & Electric Vehicles;USD;US;Global X;D;;Elektrikli ve sürücüsüz araç üreticileri ile parçacıları
+REMX;VanEck Rare Earth and Strategic Metals ETF;tema;Kritik mineraller;Nadir toprak;MVIS Global Rare Earth/Strategic Metals;USD;US;VanEck;D;;Nadir toprak ve stratejik metal madencileri; Çin payı yüksek
+COPX;Global X Copper Miners ETF;tema;Bakır madencileri;Bakır madeni;Solactive Global Copper Miners;USD;US;Global X;D;;Dünyanın bakır madencileri
+GDX;VanEck Gold Miners ETF;tema;Altın madencileri;Altın madeni;MarketVector Global Gold Miners;USD;US;VanEck;D;;Dünyanın büyük altın madencileri; altından daha sert dalgalanır
+GDXJ;VanEck Junior Gold Miners ETF;tema;Altın madencileri;Altın madeni, küçük;MVIS Global Junior Gold Miners;USD;US;VanEck;D;;Küçük ve orta boy altın madencileri
+SIL;Global X Silver Miners ETF;tema;Gümüş madencileri;Gümüş madeni;Solactive Global Silver Miners;USD;US;Global X;D;;Dünyanın gümüş madencileri
+XME;State Street SPDR S&P Metals & Mining ETF;tema;Maden ve metal;Maden ve metal;S&P Metals & Mining Select Industry;USD;US;SPDR (State Street);D;;ABD'nin çelik, alüminyum, kömür ve altın üreticileri
+SLX;VanEck Steel ETF;tema;Maden ve metal;Çelik;;USD;US;VanEck;D;;Dünyanın çelik üreticileri ve demir cevheri madencileri
+MOO;VanEck Agribusiness ETF;tema;Tarım şirketleri;Tarım şirketleri;MVIS Global Agribusiness;USD;US;VanEck;D;;Tohum, gübre, traktör ve tarım ürünü ticareti şirketleri
+WOOD;iShares Global Timber & Forestry ETF;tema;Kereste;Kereste;S&P Global Timber & Forestry;USD;US;iShares (BlackRock);D;;Orman işleten ve kereste, kâğıt üreten şirketler
+PHO;Invesco Water Resources ETF;tema;Su;Su;Nasdaq US Water;USD;US;Invesco;D;;Su arıtma, boru, sayaç ve su dağıtım şirketleri
+PAVE;Global X U.S. Infrastructure Development ETF;tema;Altyapı;Altyapı, ABD;Indxx U.S. Infrastructure Development;USD;US;Global X;D;;ABD'de altyapı yapan ve malzemesini satan şirketler
+IGF;iShares Global Infrastructure ETF;tema;Altyapı;Altyapı, dünya;S&P Global Infrastructure;USD;US;iShares (BlackRock);D;;Havalimanı, otoyol, boru hattı ve elektrik işletmecileri
+SGOV;iShares 0-3 Month Treasury Bond ETF;tahvil;Devlet;0–3 ay;ICE 0-3 Month US Treasury Securities;USD;US;iShares (BlackRock);D;;Vadesine üç aydan az kalmış ABD hazine bonoları; dolar nakdinin karşılığı sayılır
+BIL;State Street SPDR Bloomberg 1-3 Month T-Bill ETF;tahvil;Devlet;;Bloomberg 1-3 Month U.S. Treasury Bill;USD;US;SPDR (State Street);D;;Bir ile üç ay vadeli ABD hazine bonoları
+SHV;iShares 0-1 Year Treasury Bond ETF;tahvil;Devlet;;ICE Short US Treasury Securities;USD;US;iShares (BlackRock);D;;Vadesine bir yıldan az kalmış ABD hazine kâğıtları
+USFR;WisdomTree Floating Rate Treasury Fund;tahvil;Devlet;Değişken faizli hazine;Bloomberg U.S. Treasury Floating Rate Bond;USD;US;WisdomTree;D;;Faizi her hafta yenilenen ABD hazine tahvilleri; fiyatı neredeyse oynamaz
+SHY;iShares 1-3 Year Treasury Bond ETF;tahvil;Devlet;1–3 yıl;ICE U.S. Treasury 1-3 Year Bond;USD;US;iShares (BlackRock);D;;Bir ile üç yıl vadeli ABD hazine tahvilleri; Fed beklentilerine duyarlı
+IEI;iShares 3-7 Year Treasury Bond ETF;tahvil;Devlet;3–7 yıl;ICE U.S. Treasury 3-7 Year Bond;USD;US;iShares (BlackRock);D;;Üç ile yedi yıl vadeli ABD hazine tahvilleri
+IEF;iShares 7-10 Year Treasury Bond ETF;tahvil;Devlet;7–10 yıl;ICE U.S. Treasury 7-10 Year Bond;USD;US;iShares (BlackRock);D;;Yedi ile on yıl vadeli ABD hazine tahvilleri; 10 yıllık faizin aynası
+TLH;iShares 10-20 Year Treasury Bond ETF;tahvil;Devlet;10–20 yıl;ICE U.S. Treasury 10-20 Year Bond;USD;US;iShares (BlackRock);D;;On ile yirmi yıl vadeli ABD hazine tahvilleri
+TLT;iShares 20+ Year Treasury Bond ETF;tahvil;Devlet;20+ yıl;ICE U.S. Treasury 20+ Year Bond;USD;US;iShares (BlackRock);D;;Yirmi yıldan uzun vadeli ABD hazine tahvilleri; fiyatı faize çok duyarlı
+EDV;Vanguard Extended Duration Treasury ETF;tahvil;Devlet;20–30 yıl, kuponsuz;Bloomberg U.S. Treasury STRIPS 20-30 Year Equal Par Bond;USD;US;Vanguard;D;;Yirmi ile otuz yıl vadeli kuponsuz hazine kâğıtları; faize TLT'den de duyarlı
+ZROZ;PIMCO 25+ Year Zero Coupon U.S. Treasury Index ETF;tahvil;Devlet;;ICE BofA Long US Treasury Principal STRIPS;USD;US;PIMCO;D;;Yirmi beş yıldan uzun vadeli kuponsuz hazine kâğıtları
+GOVT;iShares U.S. Treasury Bond ETF;tahvil;Devlet;Hazine, bütün vadeler;ICE U.S. Treasury Core Bond;USD;US;iShares (BlackRock);D;;Bir ile otuz yıl arası bütün ABD hazine tahvilleri
+VTIP;Vanguard Short-Term Inflation-Protected Securities ETF;tahvil;Enflasyona endeksli;TIPS, 0–5 yıl;Bloomberg U.S. TIPS 0-5 Year;USD;US;Vanguard;D;;Beş yıldan kısa vadeli, anaparası enflasyonla artan ABD hazine tahvilleri
+TIP;iShares TIPS Bond ETF;tahvil;Enflasyona endeksli;TIPS, bütün vadeler;ICE US Treasury Inflation Linked Bond;USD;US;iShares (BlackRock);D;;Anaparası ABD enflasyonuyla artan hazine tahvilleri; reel faize duyarlı
+LTPZ;PIMCO 15+ Year U.S. TIPS Index ETF;tahvil;Enflasyona endeksli;TIPS, 15+ yıl;ICE BofA 15+ Year US Inflation-Linked Treasury;USD;US;PIMCO;D;;On beş yıldan uzun vadeli enflasyona endeksli hazine tahvilleri
+AGG;iShares Core U.S. Aggregate Bond ETF;tahvil;Karma tahvil;ABD toplam tahvil;Bloomberg US Aggregate Bond;USD;US;iShares (BlackRock);D;;Hazine, ipotek ve yatırım yapılabilir şirket tahvillerinin tamamı
+BND;Vanguard Total Bond Market ETF;tahvil;Karma tahvil;;Bloomberg US Aggregate Float Adjusted;USD;US;Vanguard;D;;AGG ile aynı piyasanın Vanguard fonu
+JPST;JPMorgan Ultra-Short Income ETF;tahvil;Karma tahvil;Çok kısa vadeli;;USD;US;JPMorgan;D;;Vadesi bir yıl dolayında şirket ve banka kâğıtları; aktif yönetilir
+MINT;PIMCO Enhanced Short Maturity Active ETF;tahvil;Karma tahvil;;;USD;US;PIMCO;D;;Çok kısa vadeli karma tahvil; aktif yönetilir
+MBB;iShares MBS ETF;tahvil;İpotek ve varlık teminatlı;İpotek;Bloomberg U.S. MBS;USD;US;iShares (BlackRock);D;;Devlet destekli kurumların konut kredisine dayalı tahvilleri
+JAAA;Janus Henderson AAA CLO ETF;tahvil;İpotek ve varlık teminatlı;AAA kredi sepeti;;USD;US;Janus Henderson;D;;Banka kredisi havuzlarının en güvenli dilimi (AAA notlu CLO); faizi değişkendir
+VCSH;Vanguard Short-Term Corporate Bond ETF;tahvil;Şirket;Şirket, 1–5 yıl;Bloomberg U.S. 1-5 Year Corporate Bond;USD;US;Vanguard;D;;Kısa vadeli, yatırım yapılabilir ABD şirket tahvilleri
+VCIT;Vanguard Intermediate-Term Corporate Bond ETF;tahvil;Şirket;Şirket, 5–10 yıl;Bloomberg U.S. 5-10 Year Corporate Bond;USD;US;Vanguard;D;;Orta vadeli, yatırım yapılabilir ABD şirket tahvilleri
+LQD;iShares iBoxx $ Investment Grade Corporate Bond ETF;tahvil;Şirket;Şirket, bütün vadeler;iBoxx $ Liquid Investment Grade;USD;US;iShares (BlackRock);D;;En çok işlem gören yatırım yapılabilir dolar şirket tahvilleri
+VCLT;Vanguard Long-Term Corporate Bond ETF;tahvil;Şirket;Şirket, 10+ yıl;Bloomberg U.S. 10+ Year Corporate Bond;USD;US;Vanguard;D;;Uzun vadeli, yatırım yapılabilir ABD şirket tahvilleri
+FLOT;iShares Floating Rate Bond ETF;tahvil;Kredi ve değişken faiz;Değişken faizli şirket;Bloomberg US Floating Rate Note < 5 Years;USD;US;iShares (BlackRock);D;;Faizi üç ayda bir yenilenen, beş yıldan kısa vadeli şirket tahvilleri
+BKLN;Invesco Senior Loan ETF;tahvil;Kredi ve değişken faiz;Banka kredisi;Morningstar LSTA US Leveraged Loan 100;USD;US;Invesco;D;;Borcu yüksek şirketlere verilmiş 100 büyük banka kredisi; faizi değişkendir
+SHYG;iShares 0-5 Year High Yield Corporate Bond ETF;tahvil;Yüksek getirili şirket;Yüksek getirili, 0–5 yıl;iBoxx $ Liquid High Yield 0-5;USD;US;iShares (BlackRock);D;;Yatırım yapılabilir notun altındaki şirketlerin kısa vadeli tahvilleri
+HYG;iShares iBoxx $ High Yield Corporate Bond ETF;tahvil;Yüksek getirili şirket;Yüksek getirili;iBoxx $ Liquid High Yield;USD;US;iShares (BlackRock);D;;Yatırım yapılabilir notun altındaki ABD şirketlerinin tahvilleri; risk iştahının göstergesi
+JNK;State Street SPDR Bloomberg High Yield Bond ETF;tahvil;Yüksek getirili şirket;;Bloomberg High Yield Very Liquid;USD;US;SPDR (State Street);D;;HYG ile aynı piyasanın State Street fonu
+ANGL;VanEck Fallen Angel High Yield Bond ETF;tahvil;Yüksek getirili şirket;Notu düşenler;ICE US Fallen Angel High Yield 10% Constrained;USD;US;VanEck;D;;İhraç edilirken yatırım yapılabilir olup notu sonradan düşmüş tahviller
+MUB;iShares National Muni Bond ETF;tahvil;Belediye;Belediye;ICE AMT-Free US National Municipal;USD;US;iShares (BlackRock);D;;ABD eyalet ve belediye tahvilleri; faizi ABD federal vergisinden muaf
+HYD;VanEck High Yield Muni ETF;tahvil;Belediye;Belediye, yüksek getirili;;USD;US;VanEck;D;;Notu düşük ya da notsuz ABD belediye tahvilleri
+EMB;iShares J.P. Morgan USD Emerging Markets Bond ETF;tahvil;Gelişen ülke;Gelişen ülke, dolar;J.P. Morgan EMBI Global Core;USD;US;iShares (BlackRock);D;;Gelişen ülke devletlerinin dolar tahvilleri; Türkiye'nin eurobondları da içinde
+EMLC;VanEck J.P. Morgan EM Local Currency Bond ETF;tahvil;Gelişen ülke;Gelişen ülke, yerel para;J.P. Morgan GBI-EM Global Core;USD;US;VanEck;D;;Gelişen ülke devletlerinin kendi paralarıyla çıkardığı tahviller; kur riski taşır
+BNDX;Vanguard Total International Bond ETF;tahvil;ABD dışı;ABD dışı, kur korumalı;Bloomberg Global Aggregate ex-USD Float Adjusted RIC Capped (dolar korumalı);USD;US;Vanguard;D;;ABD dışındaki yatırım yapılabilir tahviller; dolar kuruna karşı korunur
+BWX;State Street SPDR Bloomberg International Treasury Bond ETF;tahvil;ABD dışı;ABD dışı devlet;Bloomberg Global Treasury ex-US Capped;USD;US;SPDR (State Street);D;;ABD dışındaki devletlerin kendi paralarıyla çıkardığı tahviller; kur riski taşır
+CWB;State Street SPDR Bloomberg Convertible Securities ETF;tahvil;Dönüştürülebilir;Dönüştürülebilir;Bloomberg U.S. Convertible Liquid Bond;USD;US;SPDR (State Street);D;;Hisseye çevrilebilen şirket tahvilleri; hisseyle tahvil arasında davranır
+PFF;iShares Preferred and Income Securities ETF;tahvil;İmtiyazlı hisse;İmtiyazlı hisse;ICE Exchange-Listed Preferred & Hybrid Securities;USD;US;iShares (BlackRock);D;;Sabit temettülü imtiyazlı hisseler; çoğunu bankalar çıkarır
+GLD;SPDR Gold Shares;emtia;Altın;Altın;LBMA altın fiyatı;USD;US;SPDR (State Street);;;Londra kasalarında fiziki altın tutar; en büyük altın fonu
+IAU;iShares Gold Trust;emtia;Altın;;LBMA altın fiyatı;USD;US;iShares (BlackRock);;;Fiziki altın tutan iShares fonu
+GLDM;SPDR Gold MiniShares Trust;emtia;Altın;;LBMA altın fiyatı;USD;US;SPDR (State Street);;;GLD'nin küçük paylı ve daha düşük ücretli kardeşi
+SLV;iShares Silver Trust;emtia;Gümüş;Gümüş;LBMA gümüş fiyatı;USD;US;iShares (BlackRock);;;Fiziki gümüş tutar
+PPLT;abrdn Physical Platinum Shares ETF;emtia;Platin;Platin;LBMA platin fiyatı;USD;US;abrdn;;;Fiziki platin tutar
+PALL;abrdn Physical Palladium Shares ETF;emtia;Paladyum;Paladyum;LBMA paladyum fiyatı;USD;US;abrdn;;;Fiziki paladyum tutar
+CPER;United States Copper Index Fund;emtia;Bakır;Bakır;SummerHaven Copper;USD;US;USCF;;;Bakır vadeli sözleşmeleri
+DBB;Invesco DB Base Metals Fund;emtia;Sanayi metalleri;Sanayi metalleri;DBIQ Optimum Yield Industrial Metals;USD;US;Invesco;D;;Alüminyum, bakır ve çinko vadeli sözleşmeleri
+USO;United States Oil Fund;emtia;Petrol;Petrol, WTI;WTI ham petrol vadeli sözleşmeleri;USD;US;USCF;;;Yakın vadeli Amerikan petrolü sözleşmeleri; vade geçişinin maliyeti getiriyi spot fiyattan ayırır
+BNO;United States Brent Oil Fund;emtia;Petrol;Petrol, Brent;Brent ham petrol vadeli sözleşmeleri;USD;US;USCF;;;Yakın vadeli Brent petrolü sözleşmeleri
+UGA;United States Gasoline Fund;emtia;Petrol;Benzin;RBOB benzin vadeli sözleşmeleri;USD;US;USCF;;;Yakın vadeli benzin sözleşmeleri
+UNG;United States Natural Gas Fund;emtia;Doğal gaz;Doğal gaz;Henry Hub doğal gaz vadeli sözleşmeleri;USD;US;USCF;;;Yakın vadeli ABD doğal gazı sözleşmeleri; vade geçişi uzun sürede değer eritir
+PDBC;Invesco Optimum Yield Diversified Commodity Strategy No K-1 ETF;emtia;Geniş emtia sepeti;;;USD;US;Invesco;D;;Enerji, metal ve tarım vadeli sözleşmeleri; aktif yönetilir
+DBC;Invesco DB Commodity Index Tracking Fund;emtia;Geniş emtia sepeti;Geniş sepet;DBIQ Optimum Yield Diversified Commodity;USD;US;Invesco;D;;En çok işlem gören 14 emtianın vadeli sözleşmeleri
+GSG;iShares S&P GSCI Commodity-Indexed Trust;emtia;Geniş emtia sepeti;Sepet, enerji ağırlıklı;S&P GSCI Total Return;USD;US;iShares (BlackRock);;;Üretim miktarına göre ağırlıklı emtia sepeti; yarısından fazlası enerji
+DBA;Invesco DB Agriculture Fund;emtia;Tarım ürünleri;Tarım sepeti;DBIQ Diversified Agriculture;USD;US;Invesco;D;;Tahıl, şeker, kahve, kakao ve canlı hayvan sözleşmeleri
+CORN;Teucrium Corn Fund;emtia;Tarım ürünleri;Mısır;Chicago mısır vadeli sözleşmeleri;USD;US;Teucrium;;;Üç ayrı vadede mısır sözleşmesi tutar
+WEAT;Teucrium Wheat Fund;emtia;Tarım ürünleri;Buğday;Chicago buğday vadeli sözleşmeleri;USD;US;Teucrium;;;Üç ayrı vadede buğday sözleşmesi tutar
+SOYB;Teucrium Soybean Fund;emtia;Tarım ürünleri;Soya;Chicago soya vadeli sözleşmeleri;USD;US;Teucrium;;;Üç ayrı vadede soya fasulyesi sözleşmesi tutar
+CANE;Teucrium Sugar Fund;emtia;Tarım ürünleri;Şeker;New York şeker vadeli sözleşmeleri;USD;US;Teucrium;;;Üç ayrı vadede ham şeker sözleşmesi tutar
+KRBN;KraneShares Global Carbon Strategy ETF;emtia;Karbon;Karbon izni;S&P Global Carbon Credit;USD;US;KraneShares;D;;Avrupa ve ABD'nin karbon salım izni sözleşmeleri
+UUP;Invesco DB US Dollar Index Bullish Fund;doviz;Dolar;Dolar endeksi;Deutsche Bank Long USD Currency Portfolio;USD;US;Invesco;D;;Doların avro, yen, sterlin ve üç para birimine karşı değeri
+FXE;Invesco CurrencyShares Euro Currency Trust;doviz;Avro;Avro;Avro/dolar kuru;USD;US;Invesco;D;;Avro mevduatı tutar; avronun dolara karşı değeri
+FXY;Invesco CurrencyShares Japanese Yen Trust;doviz;Yen;Yen;Yen/dolar kuru;USD;US;Invesco;;;Yen mevduatı tutar
+FXB;Invesco CurrencyShares British Pound Sterling Trust;doviz;Sterlin;Sterlin;Sterlin/dolar kuru;USD;US;Invesco;D;;Sterlin mevduatı tutar
+FXF;Invesco CurrencyShares Swiss Franc Trust;doviz;İsviçre frangı;İsviçre frangı;İsviçre frangı/dolar kuru;USD;US;Invesco;;;İsviçre frangı mevduatı tutar
+FXA;Invesco CurrencyShares Australian Dollar Trust;doviz;Avustralya doları;Avustralya doları;Avustralya doları/dolar kuru;USD;US;Invesco;D;;Avustralya doları mevduatı tutar
+FXC;Invesco CurrencyShares Canadian Dollar Trust;doviz;Kanada doları;Kanada doları;Kanada doları/dolar kuru;USD;US;Invesco;D;;Kanada doları mevduatı tutar
+CEW;WisdomTree Emerging Currency Strategy Fund;doviz;Gelişen ülke paraları;Gelişen paralar;;USD;US;WisdomTree;D;;Gelişen ülke paralarından eşit ağırlıklı sepet; aktif yönetilir
+IBIT;iShares Bitcoin Trust;kripto;Bitcoin;Bitcoin;Bitcoin spot fiyatı;USD;US;iShares (BlackRock);;;Fiziki bitcoin tutar; en büyük bitcoin fonu
+FBTC;Fidelity Wise Origin Bitcoin Fund;kripto;Bitcoin;;Bitcoin spot fiyatı;USD;US;Fidelity;;;Fiziki bitcoin tutan Fidelity fonu
+GBTC;Grayscale Bitcoin Trust;kripto;Bitcoin;;Bitcoin spot fiyatı;USD;US;Grayscale;;;İlk bitcoin fonu; ücreti yeni fonlardan yüksek
+BITO;ProShares Bitcoin ETF;kripto;Bitcoin;Bitcoin, vadeli;CME bitcoin vadeli sözleşmeleri;USD;US;ProShares;D;;Bitcoin yerine vadeli sözleşme tutar; kazancını her ay dağıtır
+ETHA;iShares Ethereum Trust;kripto;Ether;Ether;Ether spot fiyatı;USD;US;iShares (BlackRock);;;Fiziki ether tutar
+GSOL;Grayscale Solana Staking ETF;kripto;Solana;Solana;Solana spot fiyatı;USD;US;Grayscale;;;Solana tutar ve ağ ödülü kazanır
+XRPC;Canary XRP ETF;kripto;XRP;XRP;XRP spot fiyatı;USD;US;Canary Capital;;;XRP tutar
+GDLC;Grayscale CoinDesk Crypto 5 ETF;kripto;Kripto sepeti;Kripto sepeti;CoinDesk 5;USD;US;Grayscale;;;En büyük beş kripto paradan piyasa değeri ağırlıklı sepet
+JEPI;JPMorgan Equity Premium Income ETF;opsiyon;Prim geliri;S&P 500, prim;;USD;US;JPMorgan;D;;Büyük ABD hisseleri tutar, alım opsiyonu satarak aylık gelir dağıtır; yükselişin bir kısmından vazgeçer
+JEPQ;JPMorgan Nasdaq Equity Premium Income ETF;opsiyon;Prim geliri;Nasdaq 100, prim;;USD;US;JPMorgan;D;;JEPI'nin Nasdaq hisseleriyle kurulan hali
+SPYI;NEOS S&P 500 High Income ETF;opsiyon;Prim geliri;;;USD;US;NEOS;D;;S&P 500 hisseleri tutar, endeks opsiyonu satarak aylık gelir dağıtır
+XYLD;Global X S&P 500 Covered Call ETF;opsiyon;Prim geliri;;Cboe S&P 500 BuyWrite;USD;US;Global X;D;;S&P 500'ü tutar, bütünü için alım opsiyonu satar; yükselişten pay almaz
+QYLD;Global X NASDAQ 100 Covered Call ETF;opsiyon;Prim geliri;;Cboe Nasdaq-100 BuyWrite V2;USD;US;Global X;D;;Nasdaq 100'ü tutar, bütünü için alım opsiyonu satar; yükselişten pay almaz
+TLTW;iShares TLT Premium Income+ ETF;opsiyon;Prim geliri;Uzun tahvil, prim;Cboe TLT 2% OTM BuyWrite;USD;US;iShares (BlackRock);D;;TLT tutar, üzerine alım opsiyonu satarak aylık gelir dağıtır
+BUFR;FT Vest Laddered Buffer ETF;opsiyon;Tamponlu ve korumalı;S&P 500, tamponlu;;USD;US;First Trust;D;;S&P 500'ün ilk yüzde 10 kaybını opsiyonla karşılayan 12 fonun sepeti; yükselişi sınırlıdır
+AOR;iShares Core 60/40 Balanced Allocation ETF;karma;Varlık dağılımı;60/40;S&P Target Risk Growth;USD;US;iShares (BlackRock);D;;Yüzde 60 dünya hissesi, yüzde 40 tahvil
+NTSX;WisdomTree U.S. Efficient Core Fund;karma;Varlık dağılımı;90/60;;USD;US;WisdomTree;D;;Yüzde 90 ABD hissesi üstüne yüzde 60 hazine vadeli sözleşmesi
+RPAR;RPAR Risk Parity ETF;karma;Varlık dağılımı;Risk dengesi;Advanced Research Risk Parity;USD;US;Evoke;D;;Hisse, emtia, tahvil ve altının riske katkısı birbirine yakın tutulur
+DBMF;iMGP DBi Managed Futures Strategy ETF;karma;Yönetilen vadeli işlemler;Trend izleyen;;USD;US;iM Global Partner;D;;Trend izleyen vadeli işlem fonlarının ortalama pozisyonunu taklit eder
+KMLM;KraneShares Mount Lucas Managed Futures Index Strategy ETF;karma;Yönetilen vadeli işlemler;;KFA MLM;USD;US;KraneShares;D;;Emtia, döviz ve tahvil sözleşmelerinde trend izler
+MNA;NYLIM Merger Arbitrage ETF;karma;Uzun-kısa ve nötr;Birleşme arbitrajı;;USD;US;New York Life;D;;Satın alınması açıklanmış şirketleri alır, fiyat farkından kazanmaya çalışır
+BTAL;AGF U.S. Market Neutral Anti-Beta Fund;karma;Uzun-kısa ve nötr;Düşük beta − yüksek beta;Dow Jones U.S. Thematic Market Neutral Anti-Beta;USD;US;AGF;D;;Sakin hisseleri alır, oynak hisseleri açığa satar; piyasa düşerken değer kazanma eğilimindedir
+TAIL;Cambria Tail Risk ETF;karma;Uzun-kısa ve nötr;Sert düşüş koruması;;USD;US;Cambria;D;;Hazine tahvili ve S&P 500 satım opsiyonu tutar; sakin yıllarda değer yitirir
+VIXY;ProShares VIX Short-Term Futures ETF;karma;Oynaklık (VIX);VIX vadeli;S&P 500 VIX Short-Term Futures;USD;US;ProShares;;;Yakın vadeli oynaklık sözleşmeleri; vade geçişi yüzünden uzun sürede hızla erir
+TQQQ;ProShares UltraPro QQQ;kaldirac;Endeks;;Nasdaq-100;USD;US;ProShares;D;;Nasdaq 100'ün günlük getirisinin üç katını hedefler
+SQQQ;ProShares UltraPro Short QQQ;kaldirac;Endeks;;Nasdaq-100;USD;US;ProShares;D;;Nasdaq 100'ün günlük getirisinin ters yönde üç katını hedefler
+SPXL;Direxion Daily S&P 500 Bull 3X ETF;kaldirac;Endeks;;S&P 500;USD;US;Direxion;D;;S&P 500'ün günlük getirisinin üç katını hedefler
+UPRO;ProShares UltraPro S&P 500;kaldirac;Endeks;;S&P 500;USD;US;ProShares;D;;S&P 500'ün günlük getirisinin üç katını hedefler
+SPXU;ProShares UltraPro Short S&P 500;kaldirac;Endeks;;S&P 500;USD;US;ProShares;D;;S&P 500'ün günlük getirisinin ters yönde üç katını hedefler
+SSO;ProShares Ultra S&P 500;kaldirac;Endeks;;S&P 500;USD;US;ProShares;D;;S&P 500'ün günlük getirisinin iki katını hedefler
+SH;ProShares Short S&P 500;kaldirac;Endeks;;S&P 500;USD;US;ProShares;D;;S&P 500'ün günlük getirisinin tersini hedefler
+TNA;Direxion Daily Small Cap Bull 3X ETF;kaldirac;Endeks;;Russell 2000;USD;US;Direxion;D;;Russell 2000'in günlük getirisinin üç katını hedefler
+SOXL;Direxion Daily Semiconductor Bull 3X ETF;kaldirac;Sektör ve tema;;NYSE Semiconductor;USD;US;Direxion;D;;Çip şirketleri endeksinin günlük getirisinin üç katını hedefler
+SOXS;Direxion Daily Semiconductor Bear 3X ETF;kaldirac;Sektör ve tema;;NYSE Semiconductor;USD;US;Direxion;D;;Çip şirketleri endeksinin günlük getirisinin ters yönde üç katını hedefler
+LABU;Direxion Daily S&P Biotech Bull 3X ETF;kaldirac;Sektör ve tema;;S&P Biotechnology Select Industry;USD;US;Direxion;D;;Biyoteknoloji endeksinin günlük getirisinin üç katını hedefler
+FAS;Direxion Daily Financial Bull 3X ETF;kaldirac;Sektör ve tema;;;USD;US;Direxion;D;;ABD finans şirketlerinin günlük getirisinin üç katını hedefler
+NUGT;Direxion Daily Gold Miners Index Bull 2X ETF;kaldirac;Sektör ve tema;;;USD;US;Direxion;D;;Altın madencilerinin günlük getirisinin iki katını hedefler
+GUSH;Direxion Daily S&P Oil & Gas Exp. & Prod. Bull 2X ETF;kaldirac;Sektör ve tema;;S&P Oil & Gas Exploration & Production Select Industry;USD;US;Direxion;D;;Petrol ve gaz üreticilerinin günlük getirisinin iki katını hedefler
+YINN;Direxion Daily FTSE China Bull 3X ETF;kaldirac;Ülke endeksi;;FTSE China 50;USD;US;Direxion;D;;En büyük 50 Çin şirketinin günlük getirisinin üç katını hedefler
+TMF;Direxion Daily 20+ Year Treasury Bull 3X ETF;kaldirac;Tahvil;;ICE U.S. Treasury 20+ Year Bond;USD;US;Direxion;D;;Uzun vadeli ABD hazine tahvillerinin günlük getirisinin üç katını hedefler
+TMV;Direxion Daily 20+ Year Treasury Bear 3X ETF;kaldirac;Tahvil;;ICE U.S. Treasury 20+ Year Bond;USD;US;Direxion;D;;Uzun vadeli ABD hazine tahvillerinin günlük getirisinin ters yönde üç katını hedefler
+TBT;ProShares UltraShort 20+ Year Treasury;kaldirac;Tahvil;;ICE U.S. Treasury 20+ Year Bond;USD;US;ProShares;D;;Uzun vadeli ABD hazine tahvillerinin günlük getirisinin ters yönde iki katını hedefler
+UCO;ProShares Ultra Bloomberg Crude Oil;kaldirac;Emtia;;Bloomberg ham petrol vadeli sözleşmeleri;USD;US;ProShares;;;Petrol vadeli sözleşmelerinin günlük getirisinin iki katını hedefler
+SCO;ProShares UltraShort Bloomberg Crude Oil;kaldirac;Emtia;;Bloomberg ham petrol vadeli sözleşmeleri;USD;US;ProShares;;;Petrol vadeli sözleşmelerinin günlük getirisinin ters yönde iki katını hedefler
+BOIL;ProShares Ultra Bloomberg Natural Gas;kaldirac;Emtia;;Bloomberg doğal gaz vadeli sözleşmeleri;USD;US;ProShares;;;Doğal gaz vadeli sözleşmelerinin günlük getirisinin iki katını hedefler
+KOLD;ProShares UltraShort Bloomberg Natural Gas;kaldirac;Emtia;;Bloomberg doğal gaz vadeli sözleşmeleri;USD;US;ProShares;;;Doğal gaz vadeli sözleşmelerinin günlük getirisinin ters yönde iki katını hedefler
+AGQ;ProShares Ultra Silver;kaldirac;Emtia;;Bloomberg gümüş vadeli sözleşmeleri;USD;US;ProShares;;;Gümüş vadeli sözleşmelerinin günlük getirisinin iki katını hedefler
+UVXY;ProShares Ultra VIX Short Term Futures ETF;kaldirac;Oynaklık;;S&P 500 VIX Short-Term Futures;USD;US;ProShares;;;VIX vadeli sözleşmelerinin günlük getirisinin bir buçuk katını hedefler; uzun sürede hızla erir
+SVXY;ProShares Short VIX Short Term Futures ETF;kaldirac;Oynaklık;;S&P 500 VIX Short-Term Futures;USD;US;ProShares;;;VIX vadeli sözleşmelerinin günlük getirisinin ters yönde yarısını hedefler
+NVDL;GraniteShares 2x Long NVDA Daily ETF;kaldirac;Tek hisse;;Nvidia hissesi;USD;US;GraniteShares;D;;Nvidia'nın günlük getirisinin iki katını hedefler
+TSLL;Direxion Daily TSLA Bull 2X ETF;kaldirac;Tek hisse;;Tesla hissesi;USD;US;Direxion;D;;Tesla'nın günlük getirisinin iki katını hedefler
+BITX;Volatility Shares 2x Bitcoin Strategy ETF;kaldirac;Kripto;;Bitcoin vadeli sözleşmeleri;USD;US;Volatility Shares;D;;Bitcoin'in günlük getirisinin iki katını hedefler
+VWCE.DE;Vanguard FTSE All-World UCITS ETF USD (Acc);ulke;Dünya;Dünya;FTSE All-World;EUR;DE;Vanguard;B;IE00BK5BQT80;Gelişmiş ve gelişen ülkelerin büyük ve orta boy şirketleri tek fonda; temettüyü fonda biriktirir
+VWRD.L;Vanguard FTSE All-World UCITS ETF USD (Dist);ulke;Dünya;;FTSE All-World;USD;GB;Vanguard;D;IE00B3RBWM25;VWCE'nin temettü dağıtan sınıfı; Londra'da dolarla
+ISAC.L;iShares MSCI ACWI UCITS ETF USD (Acc);ulke;Dünya;;MSCI ACWI;USD;GB;iShares (BlackRock);B;IE00B6R52259;Gelişmiş ve gelişen 47 ülke; dolarla işlem görür
+SPYI.DE;State Street SPDR MSCI All Country World Investable Market UCITS ETF;ulke;Dünya;;MSCI ACWI IMI;EUR;DE;SPDR (State Street);B;IE00B3YLTY66;Gelişmiş ve gelişen ülkeler, küçük şirketler de içinde
+WEBN.DE;Amundi Prime All Country World UCITS ETF (Acc);ulke;Dünya;;Solactive GBS Global Markets Large & Mid Cap;EUR;DE;Amundi;B;IE0003XJA0J9;Bütün dünya; ücreti en düşük dünya fonlarından
+IWDA.L;iShares Core MSCI World UCITS ETF USD (Acc);ulke;Dünya;Gelişmiş ülkeler;MSCI World;USD;GB;iShares (BlackRock);B;IE00B4L5Y983;23 gelişmiş ülkenin büyük ve orta boy şirketleri; yaklaşık yüzde 70'i ABD
+SWRD.L;State Street SPDR MSCI World UCITS ETF;ulke;Dünya;;MSCI World;USD;GB;SPDR (State Street);B;IE00BFY0GT14;IWDA ile aynı endeksin State Street fonu
+XDWD.L;Xtrackers MSCI World UCITS ETF 1C;ulke;Dünya;;MSCI World;USD;GB;Xtrackers (DWS);B;IE00BJ0KDQ92;IWDA ile aynı endeksin Xtrackers fonu
+EIMI.L;iShares Core MSCI EM IMI UCITS ETF USD (Acc);ulke;Gelişen ülkeler;Gelişen ülkeler;MSCI Emerging Markets IMI;USD;GB;iShares (BlackRock);B;IE00BKM4GZ66;Çin, Tayvan, Hindistan ve Güney Kore ağırlıklı; küçük şirketler de içinde
+VFEA.L;Vanguard FTSE Emerging Markets UCITS ETF USD (Acc);ulke;Gelişen ülkeler;;FTSE Emerging;USD;GB;Vanguard;B;IE00BK5BR733;Gelişen ülkeler; Güney Kore bu endekste yok
+XMME.DE;Xtrackers MSCI Emerging Markets UCITS ETF 1C;ulke;Gelişen ülkeler;;MSCI Emerging Markets;EUR;DE;Xtrackers (DWS);B;IE00BTJRMP35;Gelişen ülkelerin büyük ve orta boy şirketleri
+EUNK.DE;iShares Core MSCI Europe UCITS ETF EUR (Acc);ulke;Avrupa;Avrupa;MSCI Europe;EUR;DE;iShares (BlackRock);B;IE00B4K48X80;15 gelişmiş Avrupa ülkesi; İngiltere ve İsviçre de var
+EXSA.DE;iShares STOXX Europe 600 UCITS ETF (DE) EUR (Dist);ulke;Avrupa;;STOXX Europe 600;EUR;DE;iShares (BlackRock);D;DE0002635307;Avrupa'nın büyük, orta ve küçük 600 şirketi
+VGEU.DE;Vanguard FTSE Developed Europe UCITS ETF EUR (Dist);ulke;Avrupa;;FTSE Developed Europe;EUR;DE;Vanguard;D;IE00B945VV12;Avrupa'nın gelişmiş ülkeleri
+SXR7.DE;iShares Core MSCI EMU UCITS ETF EUR (Acc);ulke;Avro bölgesi;Avro bölgesi;MSCI EMU;EUR;DE;iShares (BlackRock);B;IE00B53QG562;Avro kullanan gelişmiş ülkelerin şirketleri
+SXRT.DE;iShares Core EURO STOXX 50 UCITS ETF EUR (Acc);ulke;Avro bölgesi;;EURO STOXX 50;EUR;DE;iShares (BlackRock);B;IE00B53L3W79;Avro bölgesinin en büyük 50 şirketi
+EXS1.DE;iShares Core DAX UCITS ETF (DE);ulke;Almanya;Almanya;DAX;EUR;DE;iShares (BlackRock);B;DE0005933931;Frankfurt'un en büyük 40 şirketi; endeks temettüyü de içerir
+ISF.L;iShares Core FTSE 100 UCITS ETF GBP (Dist);ulke;İngiltere;İngiltere;FTSE 100;GBP;GB;iShares (BlackRock);D;IE0005042456;Londra'nın en büyük 100 şirketi; sterlinle işlem görür
+IJPA.L;iShares Core MSCI Japan IMI UCITS ETF USD (Acc);ulke;Japonya;Japonya;MSCI Japan IMI;USD;GB;iShares (BlackRock);B;IE00B4L5YX21;Tokyo'nun büyük, orta ve küçük şirketleri
+CPXJ.L;iShares Core MSCI Pacific ex-Japan UCITS ETF USD (Acc);ulke;Japonya hariç Asya;Pasifik, Japonya hariç;MSCI Pacific ex Japan;USD;GB;iShares (BlackRock);B;IE00B52MJY50;Avustralya, Hong Kong, Singapur ve Yeni Zelanda
+ICGA.DE;iShares MSCI China UCITS ETF USD (Acc);ulke;Çin;Çin;MSCI China;EUR;DE;iShares (BlackRock);B;IE00BJ5JPG56;Çin'in büyük ve orta boy şirketleri; Hong Kong ve New York payları ağırlıklı
+CNYA.L;iShares MSCI China A UCITS ETF USD (Acc);ulke;Çin;Çin A payları;MSCI China A Inclusion;USD;GB;iShares (BlackRock);B;IE00BQT3WG13;Şanghay ve Shenzhen'de yuanla işlem gören şirketler
+NDIA.L;iShares MSCI India UCITS ETF USD (Acc);ulke;Hindistan;Hindistan;MSCI India;USD;GB;iShares (BlackRock);B;IE00BZCQB185;Hindistan'ın büyük ve orta boy şirketleri
+ITWN.L;iShares MSCI Taiwan UCITS ETF USD (Dist);ulke;Tayvan;Tayvan;MSCI Taiwan 20/35;GBP;GB;iShares (BlackRock);D;;Taipei borsası; çip üreticisi TSMC en büyük pay. Londra'da sterlinle işlem görür
+CSKR.L;iShares MSCI Korea UCITS ETF USD (Acc);ulke;Güney Kore;Güney Kore;MSCI Korea 20/35;USD;GB;iShares (BlackRock);B;IE00B5W4TY14;Seul borsası; Samsung Electronics ve SK Hynix ağırlıklı
+IKSA.L;iShares MSCI Saudi Arabia Capped UCITS ETF USD (Acc);ulke;Suudi Arabistan;Suudi Arabistan;MSCI Saudi Arabia 20/35;USD;GB;iShares (BlackRock);B;IE00BYYR0489;Riyad borsası: banka, petrol, petrokimya
+IDTK.L;iShares MSCI Turkey UCITS ETF USD (Dist);ulke;Türkiye;Türkiye;MSCI Turkey;USD;GB;iShares (BlackRock);D;IE00B1FZS574;Borsa İstanbul'un büyük ve orta boy şirketleri; Londra'da dolarla, hacmi düşük
+TUR.PA;Amundi MSCI Turkey UCITS ETF (Acc);ulke;Türkiye;;MSCI Turkey;EUR;FR;Amundi;B;LU1900067601;Borsa İstanbul'un büyük ve orta boy şirketleri; Paris'te avroyla, temettüyü biriktirir, hacmi düşük
+IDBZ.L;iShares MSCI Brazil UCITS ETF USD (Dist);ulke;Brezilya;Brezilya;MSCI Brazil;USD;GB;iShares (BlackRock);D;IE00B0M63516;São Paulo borsası: petrol, banka, madencilik
+CSPX.L;iShares Core S&P 500 UCITS ETF USD (Acc);faktor;Büyük şirket;S&P 500;S&P 500;USD;GB;iShares (BlackRock);B;IE00B5BMR087;ABD'nin en büyük 500 kadar şirketi; temettüyü fonda biriktirir
+VUAA.L;Vanguard S&P 500 UCITS ETF USD (Acc);faktor;Büyük şirket;;S&P 500;USD;GB;Vanguard;B;IE00BFMXXD54;S&P 500'ün biriktiren Vanguard fonu
+SPYL.L;State Street SPDR S&P 500 UCITS ETF USD (Acc);faktor;Büyük şirket;;S&P 500;USD;GB;SPDR (State Street);B;IE000XZSV718;S&P 500'ün State Street fonu; ücreti en düşük olanlardan
+SPXS.L;Invesco S&P 500 UCITS ETF;faktor;Büyük şirket;;S&P 500;USD;GB;Invesco;B;IE00B3YCGJ38;S&P 500'ü hisse almadan, banka sözleşmesiyle (swap) izler
+VUSD.L;Vanguard S&P 500 UCITS ETF USD (Dist);faktor;Büyük şirket;;S&P 500;USD;GB;Vanguard;D;IE00B3XXRP09;S&P 500'ün temettü dağıtan Vanguard fonu
+IBCF.DE;iShares S&P 500 EUR Hedged UCITS ETF (Acc);faktor;Büyük şirket;S&P 500, avro korumalı;S&P 500 (avro korumalı);EUR;DE;iShares (BlackRock);B;IE00B3ZW0K18;S&P 500; dolar avroya karşı düşse de getiri avroda korunur
+CNDX.L;iShares NASDAQ 100 UCITS ETF USD (Acc);faktor;Büyüme;Nasdaq 100;Nasdaq-100;USD;GB;iShares (BlackRock);B;IE00B53SZB19;Nasdaq'ın finans dışındaki en büyük 100 şirketi
+EQQQ.DE;Invesco EQQQ NASDAQ-100 UCITS ETF;faktor;Büyüme;;Nasdaq-100;EUR;DE;Invesco;D;IE0032077012;Nasdaq 100; Frankfurt'ta avroyla, temettü dağıtır
+ZPRR.DE;State Street SPDR Russell 2000 U.S. Small Cap UCITS ETF (Acc);faktor;Küçük şirket;Russell 2000;Russell 2000;EUR;DE;SPDR (State Street);B;IE00BJ38QD84;ABD'nin yaklaşık 2000 küçük şirketi
+WSML.L;iShares MSCI World Small Cap UCITS ETF USD (Acc);faktor;Küçük şirket;Küçük şirket, dünya;MSCI World Small Cap;USD;GB;iShares (BlackRock);B;IE00BF4RFH31;Gelişmiş ülkelerin küçük şirketleri
+IWMO.L;iShares Edge MSCI World Momentum Factor UCITS ETF USD (Acc);faktor;Momentum;Momentum;MSCI World Momentum;USD;GB;iShares (BlackRock);B;IE00BP3QZ825;Gelişmiş ülkelerde son altı ayda ve son bir yılda en çok yükselenler
+IWQU.L;iShares Edge MSCI World Quality Factor UCITS ETF USD (Acc);faktor;Kalite;Kalite;MSCI World Sector Neutral Quality;USD;GB;iShares (BlackRock);B;IE00BP3QZ601;Gelişmiş ülkelerin kârlı, az borçlu, istikrarlı şirketleri
+IWVL.L;iShares Edge MSCI World Value Factor UCITS ETF USD (Acc);faktor;Değer;Değer;MSCI World Enhanced Value;USD;GB;iShares (BlackRock);B;IE00BP3QZB59;Gelişmiş ülkelerin sektörü içinde ucuz şirketleri
+MVOL.L;iShares Edge MSCI World Minimum Volatility UCITS ETF USD (Acc);faktor;Düşük oynaklık;En az oynaklık;MSCI World Minimum Volatility;USD;GB;iShares (BlackRock);B;IE00B8FHGS14;Gelişmiş ülkelerden, toplam dalgalanması en aza indirilmiş sepet
+VHYD.L;Vanguard FTSE All-World High Dividend Yield UCITS ETF USD (Dist);faktor;Temettü;Yüksek temettü;FTSE All-World High Dividend Yield;USD;GB;Vanguard;D;IE00B8GKDB10;Temettü verimi ortalamanın üstündeki dünya şirketleri
+VGWE.DE;Vanguard FTSE All-World High Dividend Yield UCITS ETF USD (Acc);faktor;Temettü;;FTSE All-World High Dividend Yield;EUR;DE;Vanguard;B;IE00BK5BR626;VHYD'nin temettüyü biriktiren sınıfı
+TDIV.AS;VanEck Morningstar Developed Markets Dividend Leaders UCITS ETF;faktor;Temettü;Temettü liderleri;Morningstar Developed Markets Large Cap Dividend Leaders;EUR;NL;VanEck;D;NL0011683594;Gelişmiş ülkelerde temettüsü yüksek ve sürekli 100 şirket
+ISPA.DE;iShares STOXX Global Select Dividend 100 UCITS ETF (DE) EUR (Dist);faktor;Temettü;;STOXX Global Select Dividend 100;EUR;DE;iShares (BlackRock);D;DE000A0F5UH1;Amerika, Avrupa ve Asya'dan temettüsü yüksek 100 şirket
+UDVD.L;State Street SPDR S&P U.S. Dividend Aristocrats UCITS ETF (Dist);faktor;Temettü;Temettü aristokratı;S&P High Yield Dividend Aristocrats;USD;GB;SPDR (State Street);D;IE00B6YX5D40;En az 20 yıldır temettüsünü artıran ABD şirketleri
+FUSA.L;Fidelity US Quality Income UCITS ETF (Acc);faktor;Temettü;Kaliteli temettü;Fidelity U.S. Quality Income;USD;GB;Fidelity;B;IE00BYXVGY31;Temettü ödeyen, mali yapısı sağlam ABD şirketleri
+IUIT.L;iShares S&P 500 Information Technology Sector UCITS ETF USD (Acc);sektor;Teknoloji;Teknoloji;S&P 500 Capped 35/20 Information Technology;USD;GB;iShares (BlackRock);B;IE00B3WJKG14;S&P 500'ün yazılım, çip ve donanım şirketleri
+IUCM.L;iShares S&P 500 Communication Services Sector UCITS ETF USD (Acc);sektor;İletişim;İletişim;S&P 500 Capped 35/20 Communication Services;USD;GB;iShares (BlackRock);B;IE00BDDRF478;S&P 500'ün internet, medya ve telekom şirketleri
+IUCD.L;iShares S&P 500 Consumer Discretionary Sector UCITS ETF USD (Acc);sektor;Döngüsel tüketim;Döngüsel tüketim;S&P 500 Capped 35/20 Consumer Discretionary;USD;GB;iShares (BlackRock);B;IE00B4MCHD36;S&P 500'ün otomobil, perakende, otel ve restoran şirketleri
+IUCS.L;iShares S&P 500 Consumer Staples Sector UCITS ETF USD (Acc);sektor;Temel tüketim;Temel tüketim;S&P 500 Capped 35/20 Consumer Staples;USD;GB;iShares (BlackRock);B;IE00B40B8R38;S&P 500'ün gıda, içecek, ev bakım ve market şirketleri
+IUFS.L;iShares S&P 500 Financials Sector UCITS ETF USD (Acc);sektor;Finans;Finans;S&P 500 Capped 35/20 Financials;USD;GB;iShares (BlackRock);B;IE00B4JNQZ49;S&P 500'ün banka, sigorta ve sermaye piyasası şirketleri
+IUHC.L;iShares S&P 500 Health Care Sector UCITS ETF USD (Acc);sektor;Sağlık;Sağlık;S&P 500 Capped 35/20 Health Care;USD;GB;iShares (BlackRock);B;IE00B43HR379;S&P 500'ün ilaç, sağlık sigortası ve tıbbi cihaz şirketleri
+IUIS.L;iShares S&P 500 Industrials Sector UCITS ETF USD (Acc);sektor;Sanayi;Sanayi;S&P 500 Capped 35/20 Industrials;USD;GB;iShares (BlackRock);B;IE00B4LN9N13;S&P 500'ün havacılık, makine ve taşımacılık şirketleri
+IUMS.L;iShares S&P 500 Materials Sector UCITS ETF USD (Acc);sektor;Malzeme;Malzeme;S&P 500 Capped 35/20 Materials;USD;GB;iShares (BlackRock);B;IE00B4MKCJ84;S&P 500'ün kimya, maden ve ambalaj şirketleri
+IUES.L;iShares S&P 500 Energy Sector UCITS ETF USD (Acc);sektor;Enerji;Enerji;S&P 500 Capped 35/20 Energy;USD;GB;iShares (BlackRock);B;IE00B42NKQ00;S&P 500'ün petrol ve doğal gaz şirketleri
+IUUS.L;iShares S&P 500 Utilities Sector UCITS ETF USD (Acc);sektor;Kamu hizmetleri;Kamu hizmetleri;S&P 500 Capped 35/20 Utilities;USD;GB;iShares (BlackRock);B;IE00B4KBBD01;S&P 500'ün elektrik, gaz ve su şirketleri
+XDWT.DE;Xtrackers MSCI World Information Technology UCITS ETF 1C;sektor;Teknoloji;Teknoloji, dünya;MSCI World Information Technology;EUR;DE;Xtrackers (DWS);B;IE00BM67HT60;Gelişmiş ülkelerin teknoloji şirketleri
+XDWH.DE;Xtrackers MSCI World Health Care UCITS ETF 1C;sektor;Sağlık;Sağlık, dünya;MSCI World Health Care;EUR;DE;Xtrackers (DWS);B;IE00BM67HK77;Gelişmiş ülkelerin sağlık şirketleri
+IDUP.L;iShares US Property Yield UCITS ETF USD (Dist);sektor;Gayrimenkul;GYO, ABD;FTSE EPRA Nareit United States Dividend+;USD;GB;iShares (BlackRock);D;IE00B1FZSF77;Temettü verimi yüksek ABD gayrimenkul ortaklıkları
+IDWP.L;iShares Developed Markets Property Yield UCITS ETF USD (Dist);sektor;Gayrimenkul;GYO, dünya;FTSE EPRA Nareit Developed Dividend+;USD;GB;iShares (BlackRock);D;IE00B1FZS350;Gelişmiş ülkelerin temettü verimi yüksek gayrimenkul ortaklıkları
+SMH.L;VanEck Semiconductor UCITS ETF;tema;Yarı iletken;Yarı iletken;MVIS US Listed Semiconductor 10% Capped ESG;USD;GB;VanEck;B;IE00BMC38736;ABD'de işlem gören en büyük 25 çip şirketi; tek hissenin payı sınırlı
+SEC0.DE;iShares MSCI Global Semiconductors UCITS ETF USD (Acc);tema;Yarı iletken;;;EUR;DE;iShares (BlackRock);B;IE000I8KRLL9;Dünyanın çip ve çip makinesi şirketleri
+XAIX.DE;Xtrackers Artificial Intelligence & Big Data UCITS ETF 1C;tema;Yapay zekâ;Yapay zekâ;Nasdaq Global Artificial Intelligence and Big Data;EUR;DE;Xtrackers (DWS);B;IE00BGV5VN51;Yapay zekâ ve büyük veride patenti ya da işi olan büyük şirketler
+WTAI.L;WisdomTree Artificial Intelligence UCITS ETF USD (Acc);tema;Yapay zekâ;;Nasdaq CTA Artificial Intelligence;USD;GB;WisdomTree;B;IE00BDVPNG13;Yapay zekâ yazılımı ve donanımı şirketleri, eşit ağırlığa yakın
+RBOT.L;iShares Automation & Robotics UCITS ETF USD (Acc);tema;Robotik;Robotik;;USD;GB;iShares (BlackRock);B;IE00BYZK4552;Sanayi otomasyonu ve robot şirketleri
+LOCK.L;iShares Digital Security UCITS ETF USD (Acc);tema;Siber güvenlik;Siber güvenlik;STOXX Global Digital Security;USD;GB;iShares (BlackRock);B;IE00BG0J4C88;Güvenlik yazılımı ve veri koruma şirketleri
+USPY.L;L&G Cyber Security UCITS ETF;tema;Siber güvenlik;;ISE Cyber Security UCITS;USD;GB;L&G;B;IE00BYPLS672;Siber güvenlik donanımı, yazılımı ve hizmeti satan şirketler
+DGTL.L;iShares Digitalisation UCITS ETF USD (Acc);tema;Yenilikçi şirketler;Dijitalleşme;;USD;GB;iShares (BlackRock);B;IE00BYZK4883;İnternetten satış, ödeme ve bulut hizmeti veren şirketler
+QNTM.L;VanEck Quantum Computing UCITS ETF A USD (Acc);tema;Kuantum;Kuantum;;USD;GB;VanEck;B;IE0007Y8Y157;Kuantum bilgisayar geliştiren ve patent sahibi şirketler
+DFNS.L;VanEck Defense UCITS ETF A USD (Acc);tema;Savunma ve havacılık;Savunma;MarketVector Global Defense Industry;USD;GB;VanEck;B;IE000YYE6WK5;Gelirinin en az yarısını savunmadan sağlayan dünya şirketleri
+ASWC.DE;HANetf Future of Defence UCITS ETF (Acc);tema;Savunma ve havacılık;;;EUR;DE;HANetf;B;IE000OJ5TQP4;NATO ülkelerinin savunma ve siber savunma şirketleri
+JEDI.L;VanEck Space Innovators UCITS ETF A USD (Acc);tema;Uzay;Uzay;MVIS Global Space Industry ESG;USD;GB;VanEck;B;;Uydu, fırlatma ve uzay hizmeti şirketleri
+EXV1.DE;iShares STOXX Europe 600 Banks UCITS ETF (DE);tema;Bankalar;Bankalar, Avrupa;STOXX Europe 600 Banks;EUR;DE;iShares (BlackRock);D;DE000A0F5UJ7;Avrupa'nın büyük bankaları
+HEAL.L;iShares Healthcare Innovation UCITS ETF USD (Acc);tema;Tıbbi cihaz ve sağlık teknolojisi;Sağlık teknolojisi;STOXX Global Breakthrough Healthcare;USD;GB;iShares (BlackRock);B;IE00BYZK4776;Yeni tedavi, teşhis ve tıbbi cihaz geliştiren şirketler
+IQQH.DE;iShares Global Clean Energy Transition UCITS ETF USD (Dist);tema;Temiz enerji;Temiz enerji;S&P Global Clean Energy Transition;EUR;DE;iShares (BlackRock);D;IE00B1XNHC34;Dünyanın güneş, rüzgâr ve yenilenebilir elektrik şirketleri
+NUCL.L;VanEck Uranium and Nuclear Technologies UCITS ETF A USD (Acc);tema;Nükleer ve uranyum;Nükleer;;USD;GB;VanEck;B;;Uranyum madencileri ve nükleer santral teknolojisi şirketleri
+URNU.L;Global X Uranium UCITS ETF USD (Acc);tema;Nükleer ve uranyum;Uranyum;Solactive Global Uranium & Nuclear Components;USD;GB;Global X;B;IE000NDWFGA5;Uranyum madencileri ve nükleer parça üreticileri
+ECAR.L;iShares Electric Vehicles and Driving Technology UCITS ETF USD (Acc);tema;Batarya ve elektrikli araç;Elektrikli araç;;USD;GB;iShares (BlackRock);B;IE00BGL86Z12;Elektrikli araç üreticileri, parçacıları ve teknoloji sağlayıcıları
+BATT.L;L&G Battery Value-Chain UCITS ETF;tema;Batarya ve elektrikli araç;Batarya;Solactive Battery Value-Chain;USD;GB;L&G;B;IE00BF0M2Z96;Batarya üreticileri ve lityum madencileri
+GDX.L;VanEck Gold Miners UCITS ETF;tema;Altın madencileri;Altın madeni;;USD;GB;VanEck;B;IE00BQQP9F84;Dünyanın büyük altın madencileri; altından daha sert dalgalanır
+GDXJ.L;VanEck Junior Gold Miners UCITS ETF;tema;Altın madencileri;Altın madeni, küçük;MVIS Global Junior Gold Miners;USD;GB;VanEck;B;IE00BQQP9G91;Küçük ve orta boy altın madencileri
+IAUP.L;iShares Gold Producers UCITS ETF USD (Acc);tema;Altın madencileri;;S&P Commodity Producers Gold;USD;GB;iShares (BlackRock);B;IE00B6R52036;Altın üreten dünya şirketleri
+ESPO.L;VanEck Video Gaming and eSports UCITS ETF A USD (Acc);tema;Oyun;Oyun;MVIS Global Video Gaming & eSports ESG;USD;GB;VanEck;B;IE00BYWQWR46;Bilgisayar oyunu yayıncıları ve oyun donanımı üreticileri
+XEON.DE;Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C;tahvil;Para piyasası;Avro gecelik;Solactive €STR +8.5 Daily;EUR;DE;Xtrackers (DWS);B;LU0290358497;Avro gecelik faizi biriktirir; avro nakdinin karşılığı sayılır
+IB01.L;iShares $ Treasury Bond 0-1yr UCITS ETF USD (Acc);tahvil;Devlet;0–1 yıl;ICE US Treasury Short Bond;USD;GB;iShares (BlackRock);B;IE00BGSF1X88;Bir yıldan kısa vadeli ABD hazine kâğıtları; faizi fonda biriktirir
+IBTA.L;iShares $ Treasury Bond 1-3yr UCITS ETF USD (Acc);tahvil;Devlet;1–3 yıl;ICE US Treasury 1-3 Year Bond;USD;GB;iShares (BlackRock);B;IE00BYXPSP02;Bir ile üç yıl vadeli ABD hazine tahvilleri
+CBU7.L;iShares $ Treasury Bond 3-7yr UCITS ETF USD (Acc);tahvil;Devlet;3–7 yıl;ICE US Treasury 3-7 Year Bond;USD;GB;iShares (BlackRock);B;IE00B3VWN393;Üç ile yedi yıl vadeli ABD hazine tahvilleri
+CBU0.L;iShares $ Treasury Bond 7-10yr UCITS ETF USD (Acc);tahvil;Devlet;7–10 yıl;ICE US Treasury 7-10 Year Bond;USD;GB;iShares (BlackRock);B;IE00B3VWN518;Yedi ile on yıl vadeli ABD hazine tahvilleri
+IDTM.L;iShares $ Treasury Bond 7-10yr UCITS ETF USD (Dist);tahvil;Devlet;;ICE US Treasury 7-10 Year Bond;USD;GB;iShares (BlackRock);D;IE00B1FZS798;CBU0'ın faizi dağıtan sınıfı
+DTLA.L;iShares $ Treasury Bond 20+yr UCITS ETF USD (Acc);tahvil;Devlet;20+ yıl;ICE US Treasury 20+ Year Bond;USD;GB;iShares (BlackRock);B;IE00BFM6TC58;Yirmi yıldan uzun vadeli ABD hazine tahvilleri; fiyatı faize çok duyarlı
+IDTL.L;iShares $ Treasury Bond 20+yr UCITS ETF USD (Dist);tahvil;Devlet;;ICE US Treasury 20+ Year Bond;USD;GB;iShares (BlackRock);D;IE00BSKRJZ44;DTLA'nın faizi dağıtan sınıfı
+VDTA.L;Vanguard USD Treasury Bond UCITS ETF USD (Acc);tahvil;Devlet;Hazine, bütün vadeler;Bloomberg Global Aggregate US Treasury Float Adjusted;USD;GB;Vanguard;B;IE00BGYWFS63;Bir yıldan uzun vadeli bütün ABD hazine tahvilleri
+IDTP.L;iShares $ TIPS UCITS ETF USD (Acc);tahvil;Enflasyona endeksli;TIPS, bütün vadeler;Bloomberg US Government Inflation-Linked Bond;USD;GB;iShares (BlackRock);B;IE00B1FZSC47;Anaparası ABD enflasyonuyla artan hazine tahvilleri
+ERND.L;iShares $ Ultrashort Bond UCITS ETF USD (Dist);tahvil;Şirket;Çok kısa vadeli şirket;iBoxx $ Liquid Investment Grade Ultrashort;USD;GB;iShares (BlackRock);D;IE00BCRY6227;Vadesi bir yıldan kısa ya da faizi değişken dolar şirket tahvilleri
+FLOA.L;iShares $ Floating Rate Bond UCITS ETF USD (Acc);tahvil;Kredi ve değişken faiz;Değişken faizli şirket;Bloomberg US Floating Rate Note < 5 Years;USD;GB;iShares (BlackRock);B;IE00BDFGJ627;Faizi üç ayda bir yenilenen kısa vadeli dolar şirket tahvilleri
+LQDA.L;iShares $ Corp Bond UCITS ETF USD (Acc);tahvil;Şirket;Şirket, dolar;iBoxx $ Liquid Investment Grade;USD;GB;iShares (BlackRock);B;IE00BYXYYJ35;En çok işlem gören yatırım yapılabilir dolar şirket tahvilleri
+LQDE.L;iShares $ Corp Bond UCITS ETF USD (Dist);tahvil;Şirket;;iBoxx $ Liquid Investment Grade;USD;GB;iShares (BlackRock);D;IE0032895942;LQDA'nın faizi dağıtan sınıfı
+IHYA.L;iShares $ High Yield Corp Bond UCITS ETF USD (Acc);tahvil;Yüksek getirili şirket;Yüksek getirili, dolar;iBoxx $ Liquid High Yield Capped;USD;GB;iShares (BlackRock);B;IE00BYXYYL56;Yatırım yapılabilir notun altındaki şirketlerin dolar tahvilleri
+IHYU.L;iShares $ High Yield Corp Bond UCITS ETF USD (Dist);tahvil;Yüksek getirili şirket;;iBoxx $ Liquid High Yield Capped;USD;GB;iShares (BlackRock);D;IE00B4PY7Y77;IHYA'nın faizi dağıtan sınıfı
+JPEA.L;iShares J.P. Morgan $ EM Bond UCITS ETF USD (Acc);tahvil;Gelişen ülke;Gelişen ülke, dolar;J.P. Morgan EMBI Global Core;USD;GB;iShares (BlackRock);B;IE00BYXYYK40;Gelişen ülke devletlerinin dolar tahvilleri; Türkiye'nin eurobondları da içinde
+IEMB.L;iShares J.P. Morgan $ EM Bond UCITS ETF USD (Dist);tahvil;Gelişen ülke;;J.P. Morgan EMBI Global Core;USD;GB;iShares (BlackRock);D;IE00B2NPKV68;JPEA'nın faizi dağıtan sınıfı
+AGGU.L;iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc);tahvil;Karma tahvil;Dünya tahvili, dolar korumalı;Bloomberg Global Aggregate (dolar korumalı);USD;GB;iShares (BlackRock);B;IE00BZ043R46;Dünyanın yatırım yapılabilir bütün tahvilleri; dolar dışı kurlara karşı korunur
+AGGG.L;iShares Core Global Aggregate Bond UCITS ETF USD (Dist);tahvil;Karma tahvil;;Bloomberg Global Aggregate;USD;GB;iShares (BlackRock);D;IE00B3F81409;Dünyanın yatırım yapılabilir bütün tahvilleri; kur koruması yok
+EUNH.DE;iShares Core € Govt Bond UCITS ETF EUR (Dist);tahvil;ABD dışı;Avro devlet;Bloomberg Euro Treasury Bond;EUR;DE;iShares (BlackRock);D;IE00B4WXJJ64;Avro bölgesi devletlerinin tahvilleri
+EUN5.DE;iShares Core € Corp Bond UCITS ETF EUR (Dist);tahvil;ABD dışı;Avro şirket;Bloomberg Euro Corporate Bond;EUR;DE;iShares (BlackRock);D;IE00B3F81R35;Yatırım yapılabilir avro şirket tahvilleri
+IBCI.DE;iShares € Inflation Linked Govt Bond UCITS ETF EUR (Acc);tahvil;Enflasyona endeksli;Avro enflasyon;Bloomberg Euro Government Inflation-Linked Bond;EUR;DE;iShares (BlackRock);B;IE00B0M62X26;Avro bölgesi devletlerinin enflasyona endeksli tahvilleri
+IGLN.L;iShares Physical Gold ETC;emtia;Altın;Altın;LBMA altın fiyatı;USD;GB;iShares (BlackRock);;IE00B4ND3602;Fiziki altın tutar; Londra'da dolarla
+SGLD.L;Invesco Physical Gold ETC;emtia;Altın;;LBMA altın fiyatı;USD;GB;Invesco;;IE00B579F325;Fiziki altın tutan Invesco ürünü
+4GLD.DE;Xetra-Gold;emtia;Altın;;Gram altın, avro;EUR;DE;Deutsche Börse Commodities;;DE000A0S9GB0;Bir payı bir gram altın; Frankfurt'ta avroyla, teslim alınabilir
+ISLN.L;iShares Physical Silver ETC;emtia;Gümüş;Gümüş;LBMA gümüş fiyatı;USD;GB;iShares (BlackRock);;IE00B4NCWG09;Fiziki gümüş tutar
+PHAG.L;WisdomTree Physical Silver;emtia;Gümüş;;LBMA gümüş fiyatı;USD;GB;WisdomTree;;JE00B1VS3333;Fiziki gümüş tutan WisdomTree ürünü
+PHPT.L;WisdomTree Physical Platinum;emtia;Platin;Platin;LBMA platin fiyatı;USD;GB;WisdomTree;;JE00B1VS2W53;Fiziki platin tutar
+COPA.L;WisdomTree Copper;emtia;Bakır;Bakır;Bloomberg Copper;USD;GB;WisdomTree;;GB00B15KXQ89;Bakır vadeli sözleşmelerinin getirisi
+BRNT.L;WisdomTree Brent Crude Oil;emtia;Petrol;Petrol, Brent;Brent ham petrol vadeli sözleşmeleri;USD;GB;WisdomTree;;JE00B78CGV99;Yakın vadeli Brent petrolü sözleşmelerinin getirisi
+CRUD.L;WisdomTree WTI Crude Oil;emtia;Petrol;Petrol, WTI;WTI ham petrol vadeli sözleşmeleri;USD;GB;WisdomTree;;GB00B15KXV33;Amerikan petrolü sözleşmelerinin getirisi
+NGAS.L;WisdomTree Natural Gas;emtia;Doğal gaz;Doğal gaz;Henry Hub doğal gaz vadeli sözleşmeleri;USD;GB;WisdomTree;;GB00B15KY104;Yakın vadeli ABD doğal gazı sözleşmelerinin getirisi; vade geçişi uzun sürede değer eritir
+AIGA.L;WisdomTree Agriculture;emtia;Tarım ürünleri;Tarım sepeti;Bloomberg Agriculture;USD;GB;WisdomTree;;GB00B15KYH63;Tahıl, şeker, kahve ve pamuk sözleşmelerinin getirisi
+ICOM.L;iShares Diversified Commodity Swap UCITS ETF;emtia;Geniş emtia sepeti;Geniş sepet;Bloomberg Commodity;USD;GB;iShares (BlackRock);B;IE00BDFL4P12;Enerji, metal ve tarım; tek emtianın payı sınırlı
+CMOD.L;Invesco Bloomberg Commodity UCITS ETF;emtia;Geniş emtia sepeti;;Bloomberg Commodity;USD;GB;Invesco;B;IE00BD6FTQ80;ICOM ile aynı endeksin Invesco fonu
+IB1T.DE;iShares Bitcoin ETP;kripto;Bitcoin;Bitcoin;Bitcoin spot fiyatı;EUR;DE;iShares (BlackRock);;XS2940466316;Fiziki bitcoin tutan BlackRock ürünü; Frankfurt'ta avroyla
+BTCE.DE;Bitwise Physical Bitcoin ETC;kripto;Bitcoin;;Bitcoin spot fiyatı;EUR;DE;Bitwise;;;Fiziki bitcoin tutan Bitwise ürünü
+WBIT.DE;WisdomTree Physical Bitcoin;kripto;Bitcoin;;Bitcoin spot fiyatı;EUR;DE;WisdomTree;;;Fiziki bitcoin tutan WisdomTree ürünü
+JEPG.L;JPMorgan Global Equity Premium Income Active UCITS ETF USD (Dist);opsiyon;Prim geliri;Dünya, prim;;USD;GB;JPMorgan;D;IE0003UVYC20;Dünya hisseleri tutar, alım opsiyonu satarak aylık gelir dağıtır; yükselişin bir kısmından vazgeçer
+JEPQ.L;JPMorgan Nasdaq Equity Premium Income Active UCITS ETF USD (Dist);opsiyon;Prim geliri;Nasdaq, prim;;USD;GB;JPMorgan;D;IE000U9J8HX9;Nasdaq hisseleri tutar, alım opsiyonu satarak aylık gelir dağıtır

@@ -1,0 +1,6 @@
+/* EQS, EQBT, DON: ölçüt cümleleri, satır seçme, eylem çubuğu */
+.secb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:2px 0 6px}.secb:empty{min-height:30px}
+.tb input.sec{margin:0 7px 0 0;width:14px;height:14px;vertical-align:-2px;accent-color:var(--accent);cursor:pointer}
+.tb tr.secili td{background:var(--raise)}
+.fun .chip{padding:2px 7px;gap:6px}.fun .chip b{font-weight:600}.fun .chip.no{border-style:dashed;color:var(--warn)}
+@media (max-width:640px){.secb .bt{flex:1 1 44%}.secb>span{flex:1 1 100%}.tb input.sec{width:18px;height:18px}}

@@ -1,0 +1,39 @@
+name: Something is wrong
+description: A wrong number, a broken screen, or the program does not start. English or Turkish, both are fine.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach your portfolio, `data/user.db`, any key, or market data you downloaded.** From `data/log/terminal.log`, copy only the lines that matter.
+        For a security problem, use the repository's Security tab instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: The command you typed (for example `AAPL GP`), what you saw, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: number
+    attributes:
+      label: If a number is wrong
+      description: Which number, what it should be, and where we can check it (a public page).
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of the self-check
+      description: "`python3 -m bt --denetle SCREEN`, for example `python3 -m bt --denetle GP`. Also what the `DURUM` screen says, if a source is yellow or red."
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and Python version
+      placeholder: macOS 26, Python 3.13
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Program version
+      description: At the end of the HELP screen.

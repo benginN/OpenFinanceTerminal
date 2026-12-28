@@ -1,0 +1,81 @@
+# Her gönderide: ağa çıkmayan testler ve üretilmiş örnek veriyle bütün ekranlar. Üç işletim sistemi, en eski ve en yeni Python.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sinama-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sinama:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.x"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        if: runner.os != 'macOS' || matrix.python != '3.9'
+        with:
+          python-version: ${{ matrix.python }}
+
+      # Mac'te 3.9, sistemle gelen Python'dur; kullanıcıların çoğunda programı o çalıştırır
+      - name: Python
+        env:
+          ISTENEN: ${{ matrix.python }}
+        run: |
+          PY=python
+          if [ "$RUNNER_OS" = macOS ] && [ "$ISTENEN" = 3.9 ]; then PY=/usr/bin/python3; fi
+          echo "PY=$PY" >> "$GITHUB_ENV"
+          "$PY" -c "import os, sys, sqlite3, ssl; print(sys.version, sqlite3.sqlite_version, ssl.OPENSSL_VERSION); assert os.environ['ISTENEN'] == '3.x' or sys.version_info[:2] == (3, 9)"
+
+      # test_arayuz Chrome ister, yerelde çalıştırılır; test_ekranlar aşağıda
+      - name: Birim testleri
+        run: |
+          for f in tests/test_*.py; do
+            case "$f" in *test_arayuz.py|*test_ekranlar.py) continue;; esac
+            set -- "$@" "tests.$(basename "$f" .py)"
+          done
+          "$PY" -W ignore -m unittest "$@"
+
+      # uydurma piyasayla her ekran, her seçeneğiyle; beş ayrı gün ve saatte, bir de boş depoyla
+      - name: Bütün ekranlar
+        run: |
+          "$PY" -W ignore -m unittest tests.test_ekranlar
+
+      # Python'u başlatıcı kendisi bulsun
+      - name: Başlatıcı (Mac, Linux)
+        if: runner.os != 'Windows'
+        env:
+          BT_DENEME: "1"
+        run: sh start.sh
+
+      - name: Başlatıcı (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        env:
+          BT_DENEME: "1"
+        run: |
+          call start.bat
+          if errorlevel 1 exit /b 1
+
+      # boş veri klasörü, ağ kapalı: açılıyor, /api/ping yanıt veriyor, düzgün kapanıyor mu
+      - name: Başlatıcıyla aç, sor, kapat
+        timeout-minutes: 5
+        run: |
+          "$PY" -W ignore -m tests.baslatici

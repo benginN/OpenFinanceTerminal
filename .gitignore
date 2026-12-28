@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+__pycache__/
+*.pyc
+# Piyasa verisi, kişisel kayıtlar ve indirilen Python: asla git'e girmez
+/data/
+/runtime/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.zip
+*.yarim
+*.log
+node_modules/

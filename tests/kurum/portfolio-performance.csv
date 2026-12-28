@@ -1,0 +1,9 @@
+Datum;Typ;Wert;Buchungswährung;Bruttobetrag;Währung Bruttobetrag;Wechselkurs;Gebühren;Steuern;Stück;ISIN;WKN;Ticker-Symbol;Wertpapiername;Notiz
+2026-02-27T00:00;Einlage;5.000,00;EUR;;;;;;;;;;;
+2026-06-01T09:30;Kauf;905,00;EUR;;;;5,00;0,00;5;DE0007164600;716460;SAP.DE;SAP SE;
+2026-10-01T15:30;Kauf;1.005,00;EUR;1.100,00;USD;0,9091;5,00;0,00;10;US0378331005;865985;AAPL;Apple Inc.;Sparplan
+2026-11-12T00:00;Dividende;1,14;EUR;1,56;USD;0,8974;0,00;0,26;;US0378331005;865985;AAPL;Apple Inc.;
+2026-11-20T00:00;Verkauf;545,00;EUR;;;;5,00;0,00;3;DE0007164600;716460;SAP.DE;SAP SE;
+2026-12-01T00:00;Gebühren;2,00;EUR;;;;;;;;;;;Depotgebühr
+2026-12-02T00:00;Einlieferung;95,00;EUR;;;;0,00;0,00;1;IE00BK5BQT80;A2PKXG;VWCE.DE;Vanguard FTSE All-World;
+2026-12-03T00:00;Entnahme;100,00;EUR;;;;;;;;;;;

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Terminal: bağlan</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="giris">
+<main>
+  <form id="g" autocomplete="off">
+    <b>Bağlantı anahtarı</b>
+    <p>Terminal başka bir bilgisayarda çalışıyor. Anahtar, o bilgisayarda terminal penceresinde ve AYAR ekranının “Taşıma ve erişim” bölümünde yazar; bu cihaz bir kez sorar.</p>
+    <label for="k">Anahtar</label>
+    <input id="k" class="in" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="12" required>
+    <button class="bt go">Bağlan</button>
+    <p class="fe" role="alert" id="h"></p>
+  </form>
+</main>
+<noscript>Terminal JavaScript ile çalışır.</noscript>
+<script src="/dil.js"></script>
+<script type="module" src="/js/giris.js"></script>
+</body>
+</html>

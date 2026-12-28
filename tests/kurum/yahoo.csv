@@ -1,0 +1,5 @@
+Symbol,Current Price,Date,Time,Change,Open,High,Low,Volume,Trade Date,Purchase Price,Quantity,Commission,High Limit,Low Limit,Comment,Transaction Type
+AAPL,115.0,2026/12/24,13:00 EST,1.0,114.1,115.6,113.9,41000000,20260302,250.5,4.0,1.0,,,first,BUY
+SAP.DE,189.7,2026/12/23,17:35 CET,2.2,187.9,190.1,187.0,1500000,20260601,180.0,5.0,,,,,BUY
+KO,71.0,2026/12/24,13:00 EST,0.1,70.9,71.3,70.7,9000000,,,,,,,,
+MSFT,480.0,2026/12/24,13:00 EST,1.0,479.0,482.0,478.0,20000000,,400.0,2.0,,,,,BUY

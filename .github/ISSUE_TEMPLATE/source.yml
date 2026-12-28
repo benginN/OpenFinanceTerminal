@@ -1,0 +1,47 @@
+name: Suggest a data source
+description: A site or service the program could read. Its terms must allow reading by software.
+labels: ["source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read the site's terms first. A source that forbids automated access, needs a paid contract, or has to be read by getting around bot protection cannot be added.
+  - type: input
+    id: name
+    attributes:
+      label: Name and address of the source
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: What data does it give, and which screen would use it?
+      description: Coverage, delay, and how far back it goes.
+    validations:
+      required: true
+  - type: input
+    id: terms
+    attributes:
+      label: Link to its terms of use
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: sentence
+    attributes:
+      label: The sentence in the terms about automated access or reuse
+      description: Copy the sentence itself, in the original language. If there is none, write "none found" and where you looked.
+    validations:
+      required: true
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Checks
+      options:
+        - label: It works without a password, a payment or getting around bot protection. If it needs a free key, I wrote that above.
+          required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example request
+      description: The address of one request. Do not paste the data itself.

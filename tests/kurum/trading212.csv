@@ -1,0 +1,12 @@
+Action,Time,ISIN,Ticker,Name,No. of shares,Price / share,Currency (Price / share),Exchange rate,Total,Currency (Total),Withholding tax,Currency (Withholding tax),Notes,ID,Currency conversion fee,Currency (Currency conversion fee),Stamp duty reserve tax,Currency (Stamp duty reserve tax)
+Deposit,2026-02-27 09:00:00,,,,,,,,3000.00,"GBP",,,"Bank Transfer",a1,,,,
+Market buy,2026-03-02 14:35:10,US0378331005,AAPL,"Apple",10,125.0,USD,1.25,1001.50,"GBP",,,,a2,1.50,"GBP",,
+Limit buy,2026-06-01 09:10:11,GB00BP6MXD84,SHEL,"Shell",100,3000.0,GBX,100,3015.00,"GBP",,,,a3,,,15.00,"GBP"
+Market sell,2026-10-01 15:00:00,US0378331005,AAPL,"Apple",4,140.0,USD,1.28,436.85,"GBP",,,,a4,0.65,"GBP",,
+Dividend (Ordinary),2026-11-12 12:00:00,US0378331005,AAPL,"Apple",6,0.2600,USD,Not available,1.04,"GBP",0.23,USD,,a5,,,,
+Interest on cash,2026-07-01 02:00:00,,,,,,,,0.37,"GBP",,,"Interest on cash",a6,,,,
+Stock split close,2026-08-03 06:00:00,US67066G1040,NVDA,"NVIDIA",2,1200.0,USD,1.28,,,,,,a7,,,,
+Stock split open,2026-08-03 06:00:00,US67066G1040,NVDA,"NVIDIA",20,120.0,USD,1.28,,,,,,a8,,,,
+Market buy,2026-05-05 14:35:10,US67066G1040,NVDA,"NVIDIA",2,1100.0,USD,1.25,1760.00,"GBP",,,,a9,,,,
+Withdrawal,2026-12-01 10:00:00,,,,,,,,-100.00,"GBP",,,,a10,,,,
+Card debit,2026-12-02 10:00:00,,,,,,,,-12.40,"GBP",,,,a11,,,,

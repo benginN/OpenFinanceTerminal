@@ -1,0 +1,202 @@
+# Ülke kod eşlemesi. Bir ülkenin bütün kaynaklardaki kodu, parası, bölgesi ve üye olduğu gruplar tek satırdadır.
+# iso2;iso3;weo;borsa;para;ad;bölge;gruplar;takma ad
+# iso3 Dünya Bankası ile TCMB EVDS'nin, weo IMF'nin kullandığı koddur; yalnız Kosova ile Batı Şeria ve Gazze'de ayrılırlar. borsa: borsalar.csv'deki kod, boşsa bu programda borsası yok.
+# gruplar: GEL gelişmiş ekonomi (IMF, Ekim 2026 WEO: 43 ülke; ötekiler gelişen ekonomidir), G20 (19 ülke), AB (27 ülke), AVRO avro bölgesi (21 ülke; Bulgaristan 1 Ocak 2026'da katıldı).
+# takma ad: komutta Türkçe adın yanında kabul edilen adlar, virgülle ayrılır. Dünya, Avro Bölgesi gibi toplamlar ülke değildir ve burada yer almaz (bt/model/makro.py BOLGE).
+US;USA;USA;US;USD;ABD;Amerika;GEL G20;amerika, amerika birlesik devletleri, united states
+AF;AFG;AFG;;AFN;Afganistan;Asya ve Pasifik;;
+DE;DEU;DEU;DE;EUR;Almanya;Avrupa;GEL G20 AB AVRO;germany
+AD;AND;AND;;EUR;Andorra;Avrupa;GEL;
+AO;AGO;AGO;;AOA;Angola;Sahra Altı Afrika;;
+AG;ATG;ATG;;XCD;Antigua ve Barbuda;Amerika;;
+AR;ARG;ARG;AR;ARS;Arjantin;Amerika;G20;argentina
+AL;ALB;ALB;;ALL;Arnavutluk;Avrupa;;
+AW;ABW;ABW;;AWG;Aruba;Amerika;;
+AU;AUS;AUS;AU;AUD;Avustralya;Asya ve Pasifik;GEL G20;australia
+AT;AUT;AUT;AT;EUR;Avusturya;Avrupa;GEL AB AVRO;austria
+AZ;AZE;AZE;;AZN;Azerbaycan;Kafkasya ve Orta Asya;;azerbaijan
+BS;BHS;BHS;;BSD;Bahamalar;Amerika;;
+BH;BHR;BHR;;BHD;Bahreyn;Orta Doğu ve Kuzey Afrika;;bahrain
+BD;BGD;BGD;;BDT;Bangladeş;Asya ve Pasifik;;
+BB;BRB;BRB;;BBD;Barbados;Amerika;;
+PS;PSE;WBG;;ILS;Batı Şeria ve Gazze;Orta Doğu ve Kuzey Afrika;;filistin, palestine
+BY;BLR;BLR;;BYN;Belarus;Avrupa;;beyaz rusya
+BE;BEL;BEL;BE;EUR;Belçika;Avrupa;GEL AB AVRO;belgium
+BZ;BLZ;BLZ;;BZD;Belize;Amerika;;
+BJ;BEN;BEN;;XOF;Benin;Sahra Altı Afrika;;
+AE;ARE;ARE;AE;AED;Birleşik Arap Emirlikleri;Orta Doğu ve Kuzey Afrika;;bae, uae, dubai, abu dabi
+BO;BOL;BOL;;BOB;Bolivya;Amerika;;
+BA;BIH;BIH;;BAM;Bosna-Hersek;Avrupa;;bosna
+BW;BWA;BWA;;BWP;Botsvana;Sahra Altı Afrika;;
+BR;BRA;BRA;BR;BRL;Brezilya;Amerika;G20;brazil, brasil
+BN;BRN;BRN;;BND;Brunei;Asya ve Pasifik;;
+BG;BGR;BGR;;EUR;Bulgaristan;Avrupa;GEL AB AVRO;bulgaria
+BF;BFA;BFA;;XOF;Burkina Faso;Sahra Altı Afrika;;
+BI;BDI;BDI;;BIF;Burundi;Sahra Altı Afrika;;
+BT;BTN;BTN;;BTN;Butan;Asya ve Pasifik;;
+DZ;DZA;DZA;;DZD;Cezayir;Orta Doğu ve Kuzey Afrika;;algeria
+DJ;DJI;DJI;;DJF;Cibuti;Sahra Altı Afrika;;
+TD;TCD;TCD;;XAF;Çad;Sahra Altı Afrika;;
+CZ;CZE;CZE;CZ;CZK;Çekya;Avrupa;GEL AB;cek cumhuriyeti, czechia
+CN;CHN;CHN;CN;CNY;Çin;Asya ve Pasifik;G20;cin, china
+DK;DNK;DNK;DK;DKK;Danimarka;Avrupa;GEL AB;denmark
+TL;TLS;TLS;;USD;Doğu Timor;Asya ve Pasifik;;
+DO;DOM;DOM;;DOP;Dominik Cumhuriyeti;Amerika;;
+DM;DMA;DMA;;XCD;Dominika;Amerika;;
+EC;ECU;ECU;;USD;Ekvador;Amerika;;
+GQ;GNQ;GNQ;;XAF;Ekvator Ginesi;Sahra Altı Afrika;;
+SV;SLV;SLV;;USD;El Salvador;Amerika;;
+ID;IDN;IDN;ID;IDR;Endonezya;Asya ve Pasifik;G20;indonesia
+ER;ERI;ERI;;ERN;Eritre;Sahra Altı Afrika;;
+AM;ARM;ARM;;AMD;Ermenistan;Kafkasya ve Orta Asya;;
+EE;EST;EST;EE;EUR;Estonya;Avrupa;GEL AB AVRO;
+SZ;SWZ;SWZ;;SZL;Esvatini;Sahra Altı Afrika;;svaziland
+ET;ETH;ETH;;ETB;Etiyopya;Sahra Altı Afrika;;
+MA;MAR;MAR;;MAD;Fas;Orta Doğu ve Kuzey Afrika;;morocco
+FJ;FJI;FJI;;FJD;Fiji;Asya ve Pasifik;;
+CI;CIV;CIV;;XOF;Fildişi Sahili;Sahra Altı Afrika;;fildisi
+PH;PHL;PHL;PH;PHP;Filipinler;Asya ve Pasifik;;philippines
+FI;FIN;FIN;FI;EUR;Finlandiya;Avrupa;GEL AB AVRO;finland
+FR;FRA;FRA;FR;EUR;Fransa;Avrupa;GEL G20 AB AVRO;france
+GA;GAB;GAB;;XAF;Gabon;Sahra Altı Afrika;;
+GM;GMB;GMB;;GMD;Gambiya;Sahra Altı Afrika;;
+GH;GHA;GHA;;GHS;Gana;Sahra Altı Afrika;;ghana
+GN;GIN;GIN;;GNF;Gine;Sahra Altı Afrika;;
+GW;GNB;GNB;;XOF;Gine-Bissau;Sahra Altı Afrika;;
+GD;GRD;GRD;;XCD;Grenada;Amerika;;
+GT;GTM;GTM;;GTQ;Guatemala;Amerika;;
+GY;GUY;GUY;;GYD;Guyana;Amerika;;
+ZA;ZAF;ZAF;ZA;ZAR;Güney Afrika;Sahra Altı Afrika;G20;south africa
+KR;KOR;KOR;KR;KRW;Güney Kore;Asya ve Pasifik;GEL G20;kore, korea, south korea
+SS;SSD;SSD;;SSP;Güney Sudan;Sahra Altı Afrika;;
+GE;GEO;GEO;;GEL;Gürcistan;Kafkasya ve Orta Asya;;georgia
+HT;HTI;HTI;;HTG;Haiti;Amerika;;
+HR;HRV;HRV;;EUR;Hırvatistan;Avrupa;GEL AB AVRO;croatia
+IN;IND;IND;IN;INR;Hindistan;Asya ve Pasifik;G20;india
+NL;NLD;NLD;NL;EUR;Hollanda;Avrupa;GEL AB AVRO;netherlands, holland
+HN;HND;HND;;HNL;Honduras;Amerika;;
+HK;HKG;HKG;HK;HKD;Hong Kong;Asya ve Pasifik;GEL;hongkong
+IQ;IRQ;IRQ;;IQD;Irak;Orta Doğu ve Kuzey Afrika;;iraq
+GB;GBR;GBR;GB;GBP;İngiltere;Avrupa;GEL G20;birlesik krallik, britanya, uk, united kingdom, england
+IR;IRN;IRN;;IRR;İran;Orta Doğu ve Kuzey Afrika;;iran
+IE;IRL;IRL;IE;EUR;İrlanda;Avrupa;GEL AB AVRO;ireland
+ES;ESP;ESP;ES;EUR;İspanya;Avrupa;GEL AB AVRO;spain
+IL;ISR;ISR;IL;ILS;İsrail;Orta Doğu ve Kuzey Afrika;GEL;israel
+SE;SWE;SWE;SE;SEK;İsveç;Avrupa;GEL AB;sweden
+CH;CHE;CHE;CH;CHF;İsviçre;Avrupa;GEL;switzerland
+IT;ITA;ITA;IT;EUR;İtalya;Avrupa;GEL G20 AB AVRO;italy
+IS;ISL;ISL;IS;ISK;İzlanda;Avrupa;GEL;iceland
+JM;JAM;JAM;;JMD;Jamaika;Amerika;;
+JP;JPN;JPN;JP;JPY;Japonya;Asya ve Pasifik;GEL G20;japan
+KH;KHM;KHM;;KHR;Kamboçya;Asya ve Pasifik;;
+CM;CMR;CMR;;XAF;Kamerun;Sahra Altı Afrika;;
+CA;CAN;CAN;CA;CAD;Kanada;Amerika;GEL G20;canada
+ME;MNE;MNE;;EUR;Karadağ;Avrupa;;
+QA;QAT;QAT;QA;QAR;Katar;Orta Doğu ve Kuzey Afrika;;qatar
+KZ;KAZ;KAZ;;KZT;Kazakistan;Kafkasya ve Orta Asya;;kazakhstan
+KE;KEN;KEN;;KES;Kenya;Sahra Altı Afrika;;
+CY;CYP;CYP;;EUR;Kıbrıs Cumhuriyeti;Avrupa;GEL AB AVRO;cyprus, guney kibris, kibris
+KG;KGZ;KGZ;;KGS;Kırgızistan;Kafkasya ve Orta Asya;;
+KI;KIR;KIR;;AUD;Kiribati;Asya ve Pasifik;;
+CO;COL;COL;;COP;Kolombiya;Amerika;;colombia
+KM;COM;COM;;KMF;Komorlar;Sahra Altı Afrika;;
+CG;COG;COG;;XAF;Kongo Cumhuriyeti;Sahra Altı Afrika;;kongo
+CD;COD;COD;;CDF;Kongo Demokratik Cumhuriyeti;Sahra Altı Afrika;;demokratik kongo
+XK;XKX;UVK;;EUR;Kosova;Avrupa;;kosovo
+CR;CRI;CRI;;CRC;Kosta Rika;Amerika;;
+KW;KWT;KWT;KW;KWD;Kuveyt;Orta Doğu ve Kuzey Afrika;;kuwait
+MK;MKD;MKD;;MKD;Kuzey Makedonya;Avrupa;;makedonya
+LA;LAO;LAO;;LAK;Laos;Asya ve Pasifik;;
+LS;LSO;LSO;;LSL;Lesotho;Sahra Altı Afrika;;
+LV;LVA;LVA;LV;EUR;Letonya;Avrupa;GEL AB AVRO;
+LR;LBR;LBR;;LRD;Liberya;Sahra Altı Afrika;;
+LY;LBY;LBY;;LYD;Libya;Orta Doğu ve Kuzey Afrika;;
+LI;LIE;LIE;;CHF;Lihtenştayn;Avrupa;GEL;
+LT;LTU;LTU;LT;EUR;Litvanya;Avrupa;GEL AB AVRO;
+LB;LBN;LBN;;LBP;Lübnan;Orta Doğu ve Kuzey Afrika;;lebanon
+LU;LUX;LUX;;EUR;Lüksemburg;Avrupa;GEL AB AVRO;luxembourg
+HU;HUN;HUN;HU;HUF;Macaristan;Avrupa;AB;hungary
+MG;MDG;MDG;;MGA;Madagaskar;Sahra Altı Afrika;;
+MO;MAC;MAC;;MOP;Makao;Asya ve Pasifik;GEL;macau
+MW;MWI;MWI;;MWK;Malavi;Sahra Altı Afrika;;
+MV;MDV;MDV;;MVR;Maldivler;Asya ve Pasifik;;
+MY;MYS;MYS;MY;MYR;Malezya;Asya ve Pasifik;;malaysia
+ML;MLI;MLI;;XOF;Mali;Sahra Altı Afrika;;
+MT;MLT;MLT;;EUR;Malta;Avrupa;GEL AB AVRO;
+MH;MHL;MHL;;USD;Marshall Adaları;Asya ve Pasifik;;
+MU;MUS;MUS;;MUR;Mauritius;Sahra Altı Afrika;;morityus
+MX;MEX;MEX;MX;MXN;Meksika;Amerika;G20;mexico
+EG;EGY;EGY;EG;EGP;Mısır;Orta Doğu ve Kuzey Afrika;;egypt
+FM;FSM;FSM;;USD;Mikronezya;Asya ve Pasifik;;
+MN;MNG;MNG;;MNT;Moğolistan;Asya ve Pasifik;;
+MD;MDA;MDA;;MDL;Moldova;Avrupa;;
+MR;MRT;MRT;;MRU;Moritanya;Sahra Altı Afrika;;
+MZ;MOZ;MOZ;;MZN;Mozambik;Sahra Altı Afrika;;
+MM;MMR;MMR;;MMK;Myanmar;Asya ve Pasifik;;burma
+NA;NAM;NAM;;NAD;Namibya;Sahra Altı Afrika;;
+NR;NRU;NRU;;AUD;Nauru;Asya ve Pasifik;;
+NP;NPL;NPL;;NPR;Nepal;Asya ve Pasifik;;
+NE;NER;NER;;XOF;Nijer;Sahra Altı Afrika;;
+NG;NGA;NGA;;NGN;Nijerya;Sahra Altı Afrika;;nigeria
+NI;NIC;NIC;;NIO;Nikaragua;Amerika;;
+NO;NOR;NOR;NO;NOK;Norveç;Avrupa;GEL;norway
+CF;CAF;CAF;;XAF;Orta Afrika Cumhuriyeti;Sahra Altı Afrika;;
+UZ;UZB;UZB;;UZS;Özbekistan;Kafkasya ve Orta Asya;;uzbekistan
+PK;PAK;PAK;;PKR;Pakistan;Asya ve Pasifik;;
+PW;PLW;PLW;;USD;Palau;Asya ve Pasifik;;
+PA;PAN;PAN;;USD;Panama;Amerika;;
+PG;PNG;PNG;;PGK;Papua Yeni Gine;Asya ve Pasifik;;
+PY;PRY;PRY;;PYG;Paraguay;Amerika;;
+PE;PER;PER;;PEN;Peru;Amerika;;
+PL;POL;POL;PL;PLN;Polonya;Avrupa;AB;poland
+PT;PRT;PRT;PT;EUR;Portekiz;Avrupa;GEL AB AVRO;portugal
+PR;PRI;PRI;;USD;Porto Riko;Amerika;GEL;
+RO;ROU;ROU;RO;RON;Romanya;Avrupa;AB;romania
+RW;RWA;RWA;;RWF;Ruanda;Sahra Altı Afrika;;
+RU;RUS;RUS;;RUB;Rusya;Avrupa;G20;russia
+KN;KNA;KNA;;XCD;Saint Kitts ve Nevis;Amerika;;
+LC;LCA;LCA;;XCD;Saint Lucia;Amerika;;
+VC;VCT;VCT;;XCD;Saint Vincent ve Grenadinler;Amerika;;
+WS;WSM;WSM;;WST;Samoa;Asya ve Pasifik;;
+SM;SMR;SMR;;EUR;San Marino;Avrupa;GEL;
+ST;STP;STP;;STN;Sao Tome ve Principe;Sahra Altı Afrika;;
+SN;SEN;SEN;;XOF;Senegal;Sahra Altı Afrika;;
+SC;SYC;SYC;;SCR;Seyşeller;Sahra Altı Afrika;;
+RS;SRB;SRB;;RSD;Sırbistan;Avrupa;;serbia
+SL;SLE;SLE;;SLE;Sierra Leone;Sahra Altı Afrika;;
+SG;SGP;SGP;SG;SGD;Singapur;Asya ve Pasifik;GEL;singapore
+SK;SVK;SVK;;EUR;Slovakya;Avrupa;GEL AB AVRO;slovakia
+SI;SVN;SVN;;EUR;Slovenya;Avrupa;GEL AB AVRO;slovenia
+SB;SLB;SLB;;SBD;Solomon Adaları;Asya ve Pasifik;;
+SO;SOM;SOM;;SOS;Somali;Sahra Altı Afrika;;
+LK;LKA;LKA;;LKR;Sri Lanka;Asya ve Pasifik;;
+SD;SDN;SDN;;SDG;Sudan;Sahra Altı Afrika;;
+SR;SUR;SUR;;SRD;Surinam;Amerika;;
+SY;SYR;SYR;;SYP;Suriye;Orta Doğu ve Kuzey Afrika;;syria
+SA;SAU;SAU;SA;SAR;Suudi Arabistan;Orta Doğu ve Kuzey Afrika;G20;suudi, saudi arabia, arabistan
+CL;CHL;CHL;CL;CLP;Şili;Amerika;;chile
+TJ;TJK;TJK;;TJS;Tacikistan;Kafkasya ve Orta Asya;;
+TZ;TZA;TZA;;TZS;Tanzanya;Sahra Altı Afrika;;
+TH;THA;THA;TH;THB;Tayland;Asya ve Pasifik;;thailand
+TW;TWN;TWN;TW;TWD;Tayvan;Asya ve Pasifik;GEL;taiwan
+TG;TGO;TGO;;XOF;Togo;Sahra Altı Afrika;;
+TO;TON;TON;;TOP;Tonga;Asya ve Pasifik;;
+TT;TTO;TTO;;TTD;Trinidad ve Tobago;Amerika;;
+TN;TUN;TUN;;TND;Tunus;Orta Doğu ve Kuzey Afrika;;
+TV;TUV;TUV;;AUD;Tuvalu;Asya ve Pasifik;;
+TR;TUR;TUR;TR;TRY;Türkiye;Avrupa;G20;turkey
+TM;TKM;TKM;;TMT;Türkmenistan;Kafkasya ve Orta Asya;;
+UG;UGA;UGA;;UGX;Uganda;Sahra Altı Afrika;;
+UA;UKR;UKR;;UAH;Ukrayna;Avrupa;;ukraine
+OM;OMN;OMN;;OMR;Umman;Orta Doğu ve Kuzey Afrika;;
+UY;URY;URY;;UYU;Uruguay;Amerika;;
+JO;JOR;JOR;;JOD;Ürdün;Orta Doğu ve Kuzey Afrika;;jordan
+VU;VUT;VUT;;VUV;Vanuatu;Asya ve Pasifik;;
+VE;VEN;VEN;;VES;Venezuela;Amerika;;
+VN;VNM;VNM;;VND;Vietnam;Asya ve Pasifik;;
+YE;YEM;YEM;;YER;Yemen;Orta Doğu ve Kuzey Afrika;;
+NZ;NZL;NZL;NZ;NZD;Yeni Zelanda;Asya ve Pasifik;GEL;new zealand
+CV;CPV;CPV;;CVE;Yeşil Burun Adaları;Sahra Altı Afrika;;
+GR;GRC;GRC;GR;EUR;Yunanistan;Avrupa;GEL AB AVRO;greece
+ZM;ZMB;ZMB;;ZMW;Zambiya;Sahra Altı Afrika;;
+ZW;ZWE;ZWE;;ZWG;Zimbabve;Sahra Altı Afrika;;
