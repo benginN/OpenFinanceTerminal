@@ -2,7 +2,7 @@
 
 Güvenlik: Host başlığı denetlenir (DNS rebinding), yazan isteklerde Origin ve özel başlık aranır (CSRF),
 sayfa dışarıdan hiçbir şey yükleyemez (CSP). Dosyalar yalnız web/ altından verilir. Ağdaki öteki cihazlar
-bağlantı anahtarını girmeden hiçbir veriyi okuyamaz ve yazamaz.
+bağlantı anahtarını girmeden hiçbir veriyi okuyamaz ve yazamaz. Sunucu kipinde (net.sunucu) anahtar bu bilgisayardan da istenir.
 """
 from __future__ import annotations
 
@@ -82,6 +82,7 @@ class Server(ThreadingHTTPServer):
 
     def __init__(self, host: str, port: int, lan: bool):
         self.lan = lan
+        self.sunucu, self.adlar = net.sunucu(), net.adlar()
         self.gate = threading.BoundedSemaphore(48)
         self.started = time.time()
         super().__init__((host, port), Handler)
@@ -111,13 +112,13 @@ class Handler(BaseHTTPRequestHandler):
         if not self.server.lan:
             return False
         try:
-            return ipaddress.ip_address(h).is_private
+            return ipaddress.ip_address(h).is_private or self.server.sunucu          # DNS rebinding hep bir adla gelir; sunucuda adres serbest, veriyi anahtar korur
         except ValueError:
-            return h == socket.gethostname().lower() or h.endswith(".local")
+            return self.server.sunucu and h in self.server.adlar or h == socket.gethostname().lower() or h.endswith(".local")
 
     def _key_ok(self) -> bool:
         """Bu bilgisayarın dışından gelen istek, bağlantı anahtarının verdiği çerezi taşımalı."""
-        if self.client_address[0] in self.LOCAL:
+        if self.client_address[0] in self.LOCAL and not self.server.sunucu:
             return True
         c = dict(x.strip().split("=", 1) for x in (self.headers.get("Cookie") or "").split(";") if "=" in x)
         return net.known(c.get(self.server.cookie, ""))
@@ -152,7 +153,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if not self._host_ok():
-            return self._error(403, "Bu adresle erişime izin yok")
+            return self._error(403, "Bu adresle erişime izin yok", "Sunucunun BT_HOST ayarına bu adı ekleyip yeniden başlat." if self.server.sunucu else "")
         u = urlsplit(self.path)
         p, q = unquote(u.path), dict(parse_qsl(u.query, keep_blank_values=True))
         if p.startswith("/api/") and not self._key_ok():
@@ -206,6 +207,8 @@ class Handler(BaseHTTPRequestHandler):
         if not ok:
             return self._move("/?hata=1") if page else self._error(401, "Anahtar yanlış", "Büyük küçük harf fark etmez; anahtarda I, L, O, 0 ve 1 bulunmaz.")
         c = [("Set-Cookie", f"{self.server.cookie}={net.token()}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax")]
+        if self.server.sunucu and self.headers.get("X-Forwarded-Proto") == "https":
+            c = [(k, ";".join((v, "secure"))) for k, v in c]
         return self._move("/", c) if page else self._send(200, dumps({"ok": True}), extra=c)
 
     def _call(self, table: dict, name: str, params: dict) -> None:

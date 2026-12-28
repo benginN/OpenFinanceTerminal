@@ -1084,5 +1084,9 @@
 "Şimdi değil": "Not now",
 "Fiyatları aç": "Turn on prices",
 "Fiyatlar açıldı. İlk indirme birkaç dakika sürer; ekranlar kendiliğinden dolar.": "Prices are on. The first download takes a few minutes; screens fill in by themselves.",
-"veri kaynakları": "data sources"
+"veri kaynakları": "data sources",
+"Başka cihazda bu sayfanın adresini aç ve anahtarı gir: {0}. Yeni anahtar üretirsen bağlı bütün cihazlar yeniden anahtar ister.": "On another device, open this page's address and enter the key: {0}. If you create a new key, every connected device will have to enter it again.",
+"Sunucunun BT_HOST ayarına bu adı ekleyip yeniden başlat.": "Add this name to the server's BT_HOST setting and restart it.",
+"Terminal hazır, kapı {0}. Tarayıcıda bu sunucunun adresini aç ve anahtarı bir kez gir: {1}": "The terminal is ready on port {0}. Open this server's address in a browser and enter the key once: {1}",
+"Terminal başka bir bilgisayarda çalışıyor. Anahtar, o bilgisayarda terminal penceresinde ve AYAR ekranının “Taşıma ve erişim” bölümünde yazar; bu cihaz bir kez sorar. Docker kullanıyorsan anahtar kabın günlüğündedir: docker compose logs": "The terminal is running on another computer. The key is shown on that computer, in the terminal window and in the “Transfer and access” section of the SETTINGS screen; this device asks for it only once. With Docker, the key is in the container's log: docker compose logs"
 }

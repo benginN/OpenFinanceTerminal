@@ -138,11 +138,19 @@ class Uzak:
     def _sor(self, kapi: int, yol: str, sure: float) -> tuple:
         c = http.client.HTTPConnection("127.0.0.1", kapi, timeout=sure)
         try:
-            c.request("GET", yol, headers={"Accept-Encoding": "identity"})
+            c.request("GET", yol, headers=dict({"Accept-Encoding": "identity"}, **self._cerez(kapi)))
             r = c.getresponse()
             return r.status, json.loads(r.read())
         finally:
             c.close()
+
+    @staticmethod
+    def _cerez(kapi: int) -> dict:
+        """Sunucu kipinde terminal bu bilgisayardan geleni de anahtarla tanır; aynı veri klasörünü okuyan bu süreç anahtarı bilir."""
+        if os.environ.get("BT_SERVER") != "1":
+            return {}
+        from .core import net
+        return {"Cookie": f"bt{kapi}={net.token()}"}
 
     def bul(self) -> int:
         """Bu veri klasörünün açık terminali; yoksa 0. Açık terminal kapısını veri klasörüne yazar; başka kapı yoklanmaz, yanıtlayan başka bir programsa ona da istek gitmez."""

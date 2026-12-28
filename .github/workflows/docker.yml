@@ -1,0 +1,61 @@
+# Kabı gerçekten kurar ve çalıştırır: anahtar, veri klasörü, yeniden başlatma, kapanış. Bir yere yüklenmez.
+name: Docker
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Kur ve başlat
+        run: |
+          mkdir -p data && echo gizli > data/user.db            # klasörde duran kişisel veri kaba girmemeli
+          docker compose up -d --build --wait --wait-timeout 120
+          docker compose logs
+          docker image ls openfinanceterminal
+      - name: Denetle
+        run: |
+          set -eu
+          C=openfinanceterminal; U=http://127.0.0.1:8787
+          kod() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
+          ol() { [ "$1" = "$2" ] || { echo "HATA: $3: beklenen $1, gelen $2"; exit 1; }; echo "tamam: $3"; }
+          ol 1000 "$(docker exec $C id -u)" "root değil"
+          ol yok "$(docker exec $C sh -c '[ -e /app/data ] && echo var || echo yok')" "klasördeki veri kapta yok"
+          ol 200 "$(kod $U/)" "giriş sayfası"
+          ol 401 "$(kod $U/api/boot)" "anahtarsız veri yok"
+          ol 401 "$(docker exec $C python -c "
+          import urllib.request as u, urllib.error as e
+          try: print(u.urlopen('http://127.0.0.1:8787/api/boot').status)
+          except e.HTTPError as x: print(x.code)")" "kabın içinden de anahtar istenir"
+          ol 403 "$(kod -H 'Host: kotu.example' $U/)" "tanınmayan ad"
+          K=$(docker compose logs --no-log-prefix | grep -oE '[A-HJKMNP-Z2-9]{8}$' | head -1)
+          ol 200 "$(kod -c cerez -H 'X-BT: 1' -d "{\"k\":\"$K\"}" $U/api/giris)" "anahtarla giriş"
+          ol 200 "$(kod -b cerez $U/api/boot)" "girişten sonra veri"
+          ol 200 "$(kod -b cerez -H 'X-BT: 1' -d '{"theme":"acik"}' $U/api/do/settings)" "ayar yazılır"
+          t=$(date +%s); docker compose down; s=$(( $(date +%s) - t ))
+          [ $s -lt 9 ] || { echo "HATA: kapanış $s sn; süre dolup öldürülmüş"; exit 1; }
+          docker compose up -d --wait --wait-timeout 120
+          ol 200 "$(kod -b cerez $U/api/boot)" "yeniden kurulunca anahtar ve oturum yerinde"
+          curl -s -b cerez $U/api/boot | grep -q '"acik"' || { echo "HATA: ayar kayboldu"; exit 1; }
+          if docker compose logs | grep -E 'Traceback|HATA|ERROR'; then exit 1; fi
+      - name: Günlük
+        if: failure()
+        run: docker compose logs; docker inspect --format '{{json .State}}' openfinanceterminal

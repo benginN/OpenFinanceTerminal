@@ -1,0 +1,25 @@
+# docker compose up -d      then: docker compose logs   (shows the access key)
+# Guide: docs/docker.md
+services:
+  terminal:
+    build: .
+    image: openfinanceterminal
+    container_name: openfinanceterminal
+    restart: unless-stopped
+    ports:
+      - "8787:8787"            # behind a reverse proxy on the same machine: "127.0.0.1:8787:8787"
+    environment:
+      BT_HOST: ""              # names you open it with, such as "finance.example.com, nas"; IP addresses always work
+      TZ: Etc/UTC
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

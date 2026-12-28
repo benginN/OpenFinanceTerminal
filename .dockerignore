@@ -1,0 +1,15 @@
+# Everything stays out unless listed, so data/ and personal files can never end up in an image
+*
+!LICENSE
+!NOTICE
+!README.md
+!README.tr.md
+!config
+!istemci
+!web
+!bt
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+**/*.db
+**/*.db-*

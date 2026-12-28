@@ -365,7 +365,7 @@ def _tasi(s: dict) -> dict:
              U.form("restore", [{"id": "file", "label": "Yedek dosyası", "type": "select", "options": yedek or [("", "henüz yedek yok")]}], "Geri yükle", title="Kişisel veri yedekleri", off=not yedek,
                     note=f"Portföy, notlar, alarmlar ve ayarlar her gün data/yedek altına kopyalanır. Son 14 günün, son 12 ayın her birinin ilk yedeği ve en dolu yedek saklanır. Konum: {paths.BACKUP}")]
     lan = U.form("lankey", [], "Yeni anahtar üret", title="Ağdan bağlan",
-                 note=f"Telefonda ya da öteki bilgisayarda bir kez şu adresi aç: {net.url(s['port'])}  Elle girmek istersen anahtar: {net.key()}. Yeni anahtar üretirsen bağlı bütün cihazlar yeniden anahtar ister.") if s["lan"] else None
+                 note=(f"Başka cihazda bu sayfanın adresini aç ve anahtarı gir: {net.key()}." if net.sunucu() else f"Telefonda ya da öteki bilgisayarda bir kez şu adresi aç: {net.url(s['port'])}  Elle girmek istersen anahtar: {net.key()}.") + " Yeni anahtar üretirsen bağlı bütün cihazlar yeniden anahtar ister.") if s["lan"] or net.sunucu() else None
     return {"forms": forms, "lan": lan}
 
 

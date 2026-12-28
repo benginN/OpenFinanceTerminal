@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import os
 import secrets
 import socket
 import threading
@@ -16,6 +17,16 @@ ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"      # birbirine benzeyen harf ve raka
 WRONG, SPAN = 10, 600.0
 _lock = threading.Lock()
 _wrong: deque = deque()
+
+
+def sunucu() -> bool:
+    """Sunucu kipi (BT_SERVER=1; Docker böyle başlatır): anahtar herkesten istenir. Önündeki ters vekil bütün istekleri bu bilgisayardan gelmiş gösterebilir."""
+    return os.environ.get("BT_SERVER") == "1"
+
+
+def adlar() -> frozenset:
+    """Sunucu kipinde kabul edilen alan adları: BT_HOST, virgülle ya da boşlukla ayrılmış."""
+    return frozenset(x.strip(".").lower() for x in os.environ.get("BT_HOST", "").replace(",", " ").split())
 
 
 def lan_ip() -> str:

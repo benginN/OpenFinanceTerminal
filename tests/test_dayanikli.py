@@ -576,6 +576,77 @@ class AgdanErisim(unittest.TestCase):
         self.assertEqual(self.iste("GET", "/api/boot", uzak=False)[0], 200)
 
 
+class SunucuKipi(unittest.TestCase):
+    """BT_SERVER=1 (Docker): ters vekil her isteği bu bilgisayardan gelmiş gösterir; anahtar yine de istenir."""
+
+    @classmethod
+    def setUpClass(cls):
+        with mock.patch.dict(os.environ, BT_SERVER="1", BT_HOST="finans.example.com, NAS"):
+            cls.srv = shttp.Server("127.0.0.1", 0, True)
+        cls.port = cls.srv.server_address[1]
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.closing = True
+        cls.srv.shutdown()
+        cls.srv.server_close()
+
+    def setUp(self):
+        net._wrong.clear()
+
+    def iste(self, m, yol, host="", body=None, **h):
+        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        c.request(m, yol, json.dumps(body) if body is not None else None, dict({"Host": host or f"127.0.0.1:{self.port}"}, **{k.replace("_", "-"): v for k, v in h.items()}))
+        r = c.getresponse()
+        b = r.read()
+        c.close()
+        return r.status, dict(r.getheaders()), b
+
+    def test_bu_bilgisayardan_da_anahtar_istenir(self):
+        for m, yol, b in (("GET", "/api/ping", None), ("GET", "/api/boot", None), ("GET", "/api/fn/PORT", None), ("GET", "/api/events", None), ("POST", "/api/do/settings", {"theme": "acik"})):
+            self.assertEqual(self.iste(m, yol, body=b, X_BT="1")[0], 401, yol)
+        self.assertIn("Bağlantı anahtarı", self.iste("GET", "/")[2].decode())                          # sağlık denetimi bu sayfaya bakar
+        self.assertEqual(settings.get("theme"), "klasik")
+
+    def test_adlar(self):
+        for h, k in (("finans.example.com", 200), ("FINANS.example.com:443", 200), ("nas:8787", 200), ("203.0.113.9:8787", 200), ("192.168.1.5", 200), ("example.com", 403), ("x.finans.example.com", 403), ("kotu.example", 403)):
+            self.assertEqual(self.iste("GET", "/", h)[0], k, h)
+
+    def test_https_arkasinda_giris(self):
+        d = "finans.example.com"
+        k, h, _ = self.iste("POST", "/api/giris", d, {"k": net.key()}, X_BT="1", Origin="https://" + d, X_Forwarded_Proto="https")
+        self.assertEqual((k, h["Set-Cookie"].endswith(";secure")), (200, True))
+        self.assertEqual(self.iste("GET", "/api/boot", d, Cookie=h["Set-Cookie"].split(";")[0])[0], 200)
+        self.assertEqual(self.iste("POST", "/api/giris", d, {"k": net.key()}, X_BT="1", Origin="https://kotu.example")[0], 403)
+        self.assertNotIn("secure", self.iste("POST", "/api/giris", body={"k": net.key()}, X_BT="1")[1]["Set-Cookie"])
+
+    def test_yapay_zeka_baglantisi(self):
+        """Aynı kaptaki MCP süreci anahtarı veri klasöründen bilir."""
+        from bt import mcp
+        kapi = paths.DATA / "kapi"
+        kapi.write_text(str(self.port))
+        self.addCleanup(kapi.unlink)
+        self.assertEqual(mcp.Uzak().bul(), 0)
+        with mock.patch.dict(os.environ, BT_SERVER="1"):
+            self.assertEqual(mcp.Uzak().bul(), self.port)
+
+
+class Docker(unittest.TestCase):
+    """Kap Docker olmadan da denetlenen yanlarıyla: ne kopyalanır, hangi ayarla başlar. Gerçek deneme .github/workflows/docker.yml"""
+
+    def test_yalniz_program_girer(self):
+        oku = lambda ad: (paths.ROOT / ad).read_text(encoding="utf-8").splitlines()
+        izin = [s for s in oku(".dockerignore") if s and not s.startswith("#")]
+        self.assertEqual(izin[0], "*")                                                                 # önce her şey dışarıda
+        giren = {s[1:] for s in izin if s.startswith("!")}
+        self.assertEqual(giren, {"LICENSE", "NOTICE", "README.md", "README.tr.md", "config", "istemci", "web", "bt"})
+        self.assertEqual({x for s in oku("Dockerfile") if s.startswith("COPY ") for x in s.split()[1:-1]}, giren)
+        d = "\n".join(oku("Dockerfile"))
+        for x in ("BT_SERVER=1", "BT_DATA_DIR=/data", "USER 1000:1000"):
+            self.assertIn(x, d)
+
+
 class Kopya(unittest.TestCase):
     def test_kisiselsiz_kopyaya_kokteki_yabanci_dosya_girmez(self):
         x = paths.ROOT / f"deneme-ekstre-{os.getpid()}.csv"          # iki Python sürümü aynı anda sınanabilir

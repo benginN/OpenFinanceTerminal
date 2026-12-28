@@ -182,7 +182,7 @@ def _start(o) -> int:
     inst.load_world()
     series.load()
     fn.load_all()
-    lan = o.lan or settings.get("lan")
+    lan = o.lan or net.sunucu() or settings.get("lan")
     srv = None
     for p in ([o.port] if o.port else range(settings.get("port"), settings.get("port") + 10)):
         if _taken(p):
@@ -236,9 +236,12 @@ def _start(o) -> int:
     log.info("Terminal %s hazır: %s", VERSION, url)
     t = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.3}, name="sunucu", daemon=True)
     t.start()
-    _say(f"\n  Terminal hazır: {url}" + (f"\n  Ağdaki cihazlardan: {net.url(port)}" if lan else "") + "\n  Kapatmak için Ctrl+C\n")
+    if net.sunucu():
+        _say(f"\n  Terminal hazır, kapı {port}. Tarayıcıda bu sunucunun adresini aç ve anahtarı bir kez gir: {net.key()}\n")
+    else:
+        _say(f"\n  Terminal hazır: {url}" + (f"\n  Ağdaki cihazlardan: {net.url(port)}" if lan else "") + "\n  Kapatmak için Ctrl+C\n")
     threading.Thread(target=inst.search, args=("a", 1), name="arama", daemon=True).start()          # arama dizini şimdiden kurulsun, ilk tuş beklemesin
-    if not o.no_browser:
+    if not o.no_browser and not net.sunucu():
         threading.Timer(0.4, webbrowser.open, (url,)).start()
     try:
         while not dur:
