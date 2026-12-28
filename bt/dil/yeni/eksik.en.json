@@ -21,7 +21,6 @@
 "5. İki ekranı yan yana koy": "5. Put two screens side by side",
 "Komutu Enter yerine Ctrl+Enter ile aç: yeni ekran bunun yanına gelir. Mac'te ⌘+Enter.": "Open a command with Ctrl+Enter instead of Enter: the new screen appears next to this one. On a Mac, ⌘+Enter.",
 "6. Kendine göre ayarla": "6. Set it up your way",
-"Veri kaynakları, ülke, dil ve renkler ayarlardadır. Bir ekranı anlamadıysan ? tuşuna bas.": "Data sources, country, language and colors are in the settings. If a screen is unclear, press the ? key.",
 "Kârlı": "Profitable",
 "Marjı yüksek": "High margin",
 "Temettülü": "Pays a dividend",
@@ -1075,5 +1074,15 @@
 "Dolar ve dünya": "Dollar and world",
 "SEC için e-posta adresin": "Your email for SEC filings",
 "isteğe bağlı": "optional",
-"ABD'nin sermaye piyasası kurumu, belgelerini okuyan programlardan bir iletişim adresi ister ve vermeyeni geri çevirebilir. Adresin bu bilgisayarda durur, yalnız sec.gov'a gider.": "The US regulator asks programs that read its filings for a contact address and may refuse those without one. Your address stays on this computer and is sent only to sec.gov."
+"ABD'nin sermaye piyasası kurumu, belgelerini okuyan programlardan bir iletişim adresi ister ve vermeyeni geri çevirebilir. Adresin bu bilgisayarda durur, yalnız sec.gov'a gider.": "The US regulator asks programs that read its filings for a contact address and may refuse those without one. Your address stays on this computer and is sent only to sec.gov.",
+"Hisse fiyatlarını, ülkeyi, dili ve renkleri buradan açar ya da değiştirirsin. Bir ekranı anlamadıysan ? tuşuna bas.": "Turn on stock prices and change the country, language and colors here. Press ? on any screen for an explanation.",
+"Hisse fiyatları kapalı": "Stock prices are off",
+"Program yalnız resmî ve açık kaynaklarla başladı: SEC belgeleri, merkez bankaları, istatistik kurumları, kripto, haber başlıkları.": "The terminal started with official and open sources only: SEC filings, central banks, statistics offices, crypto and news headlines.",
+"ABD ve dünya hisse fiyatları kapalı, çünkü geldikleri sitelerin koşulları programla okumayı kısıtlıyor. Açana kadar hisse ekranlarının çoğu boş kalır.": "US and world stock prices are off, because the terms of the sites they come from restrict automated access. Until you turn them on, most stock screens stay empty.",
+"Açarsan bilgisayarın bu sitelere doğrudan bağlanır. Önce koşullarını oku; uymak senin sorumluluğundadır.": "If you turn them on, your computer connects to those sites directly. Read their terms first; following them is your responsibility.",
+"Sonradan açmak ya da kapatmak için yaz:": "To change this later, type:",
+"Şimdi değil": "Not now",
+"Fiyatları aç": "Turn on prices",
+"Fiyatlar açıldı. İlk indirme birkaç dakika sürer; ekranlar kendiliğinden dolar.": "Prices are on. The first download takes a few minutes; screens fill in by themselves.",
+"veri kaynakları": "data sources"
 }

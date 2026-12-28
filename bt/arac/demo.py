@@ -504,7 +504,7 @@ def kabuk(yer: Path, sayfa: str, sozluk: bytes, an: float) -> None:
                      f"<script>window.BT_DEMO={json.dumps({'an': round(an * 1000), 'depo': DEPO})}</script>", '<script src="./js/core/demo.js"></script>'])
     s = re.sub(r"<title>.*?</title>", f"<title>{BASLIK}</title>", goreli(sayfa, 0))
     s = s.replace("</head>", ust + "\n</head>", 1)
-    s = s.replace("</body>", f'<div id="demo" role="note"><span>Demo with invented data<i>: no real companies or prices</i>.</span> <a href="{DEPO}" target="_blank" rel="noopener">Get the real one</a></div>\n</body>', 1)
+    s = s.replace("</body>", f'<div id="demo" role="note"><span>Demo with invented companies and prices<i>, because most data sites do not allow their prices to be republished</i>.</span> <a href="{DEPO}#start-in-three-steps" target="_blank" rel="noopener">Get the real one, free<i>: about 5 minutes, step by step in the README</i></a></div>\n</body>', 1)
     (yer / "index.html").write_text(s, encoding="utf-8")
     (yer / ".nojekyll").write_text("", encoding="utf-8")
 

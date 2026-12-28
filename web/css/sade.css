@@ -96,3 +96,4 @@ tr.g td{color:var(--ink);background:none;padding-top:9px}tr.hl td{background:var
 .kyd{margin-top:18px}.kyd .bt{height:32px;padding:0 22px}
 .gpb.pc{gap:6px 10px}.tools .cop[disabled]{opacity:.35}
 .pb:focus,.pb:focus-visible{outline:none}
+.fya{width:min(520px,calc(100vw - 24px));padding:20px 22px}.fya[open]{display:grid;gap:11px}.fya>b{font-size:1.2em;font-weight:600;color:var(--ink)}.fya p{line-height:1.6}.fya p.mute{color:var(--ink3)}.fya code{color:var(--ink);font:inherit}.fya .sob{margin-top:4px}.fya .bt{height:30px}

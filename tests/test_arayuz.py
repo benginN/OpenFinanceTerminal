@@ -498,6 +498,7 @@ class Arayuz(unittest.TestCase):
             while p.js("!!document.querySelector('.tur')"):
                 n += 1
                 self.assertTrue(p.js("document.querySelector('.trn').textContent").startswith(f"{n} / 6"))
+                self.assertNotIn("null", p.js("document.querySelector('.tur').textContent"))
                 if bitir == "esc" and n == 3:
                     p.tus("Escape")
                     break
@@ -506,6 +507,27 @@ class Arayuz(unittest.TestCase):
             p.bekle("!document.querySelector('.tur') && bt.ws.count() === 1 && bt.ws.active.st.fn === 'GP' && bt.ws.active.st.s === 'EQ:THYAO' && " + HAZIR, 10, "turdan önceki ekran geri gelmedi")
             self.assertEqual(n, 6 if bitir == "son" else 3)
         self.temiz(p)
+
+    def test_fiyat_penceresi(self):
+        """Fiyat siteleri kapalıysa bir kez sorulur: “Şimdi değil” hiçbir şeyi değiştirmez ve yeniden sorulmaz, “Fiyatları aç” yalnız o siteleri açar."""
+        self.addCleanup(self.s.post, "do/settings", {"kapali": ""})
+        self.s.post("do/settings", {"kapali": "cnbc yahoo nasdaq isy"})
+        p = self.ac("THYAO GP")
+        p.js("localStorage.removeItem('bt.fiyat'); location.reload()")
+        p.bekle("document.querySelector('.fya[open]')", 10, "fiyatlar kapalıyken pencere çıkmadı")
+        self.assertEqual(p.js("document.querySelectorAll('.fya a[href^=http]').length"), 3)
+        p.tikla(".fya .bt:not(.go)")
+        p.bekle("!document.querySelector('.fya')")
+        self.assertEqual(set(p.js("fetch('/api/ayar').then(r => r.json()).then(s => s.kapali)").split()), {"cnbc", "yahoo", "nasdaq", "isy"})
+        p.js("location.reload()")
+        p.bekle("window.bt?.ws?.active?.doc")
+        time.sleep(2)
+        self.assertFalse(p.js("!!document.querySelector('.fya')"), "ikinci kez soruldu")
+        p.js("localStorage.removeItem('bt.fiyat'); location.reload()")
+        p.bekle("document.querySelector('.fya[open]')", 10)
+        p.tikla(".fya .go")
+        p.bekle("!document.querySelector('.fya')")
+        self.assertEqual(p.js("fetch('/api/ayar').then(r => r.json()).then(s => s.kapali)"), "isy")
 
     def test_serit_yarim_oge_cizmez(self):
         """Üst şeritte sığmayan öğe hiç görünmez; görünenler seçilen sıranın başından gelir ve genişlik değişince yeniden hesaplanır."""

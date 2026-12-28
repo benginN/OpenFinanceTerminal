@@ -1,8 +1,10 @@
 /* Tanıtım sitesinin tek satırlık şeridi (js/core/demo.js). Sayfanın altında kendi yeri vardır, hiçbir şeyin üstünü örtmez. */
-body{box-sizing:border-box;padding-bottom:22px}
-#demo{position:fixed;left:0;right:0;bottom:0;height:22px;box-sizing:border-box;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;border-top:1px solid var(--line);background:var(--panel);color:var(--ink2);font:400 11.5px/1 var(--mono);white-space:nowrap;overflow:hidden}
-#demo a{color:var(--link)}
-#toasts{bottom:56px}
+body{box-sizing:border-box;padding-bottom:30px}
+#demo{position:fixed;left:0;right:0;bottom:0;height:30px;box-sizing:border-box;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;border-top:1px solid var(--line);background:var(--panel);color:var(--ink2);font:400 12px/1.3 var(--mono);white-space:nowrap;overflow:hidden}
+#demo a{color:var(--accent);font-weight:600}
+#toasts{bottom:64px}.tur{bottom:54px}
 #demo i{font-style:normal}
-@media(max-width:600px){#demo i{display:none}}
+@media(max-width:1330px){#demo a i{display:none}}
+@media(max-width:1000px){#demo i{display:none}}
+@media(max-width:560px){body{padding-bottom:42px}#demo{height:42px;flex-direction:column;gap:2px}#toasts{bottom:76px}.tur{bottom:66px}}
 @media print{#demo{position:static}body{padding-bottom:0}}

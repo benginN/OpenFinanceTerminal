@@ -43,7 +43,7 @@ class Disari(unittest.TestCase):
                     self.assertEqual(kalan, [], f.name)
             s = (yer / "index.html").read_text(encoding="utf-8")
             self.assertLess(s.index("BT_DEMO"), s.index("js/app.js"))
-            for x in ("og:image", 'name="description"', demo.DEPO, "invented data"):
+            for x in ("og:image", 'name="description"', demo.DEPO, "invented companies and prices"):
                 self.assertIn(x, s)
             self.assertTrue((yer / ".nojekyll").exists())
             self.assertFalse((yer / "giris.html").exists())

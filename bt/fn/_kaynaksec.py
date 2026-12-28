@@ -30,6 +30,12 @@ def kart() -> Optional[dict]:
 FIYAT = ("cnbc", "yahoo")              # ABD ve dünya hisselerinin fiyatı yalnız bu ikisinden gelir
 
 
+def fiyat_siteleri() -> List[dict]:
+    """Fiyat penceresinin (web/js/ui/fiyat.js) saydığı siteler ve koşul sayfaları"""
+    ks = kaynak.hepsi()
+    return [{"k": x["k"], "n": x["n"], "url": x["url"]} for x in satirlar() if x["k"] in FIYAT + ("nasdaq",) and x["k"] in ks and not x["yok"]]
+
+
 def fiyat_yok() -> Optional[dict]:
     """Fiyat kaynaklarının ikisi de kapalıyken hisse ekranları boştur; nedeni ve açılacağı yer söylenir."""
     if kaynak.sor() or not all(kaynak.kapali(k) for k in FIYAT):

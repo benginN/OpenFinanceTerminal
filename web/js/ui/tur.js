@@ -1,11 +1,11 @@
 // Altı adımlık tur: her adım ekranı gerçekten açar ve anlattığı yeri çerçeveler. İlk açılışta kaynak seçiminden sonra, sonra Yardım'dan başlar.
-// adimlar: [{ad, s, cmd}] (bt/fn/_karsila.py). Bitince ya da kapatılınca düzen turdan önceki hâline döner.
+// adimlar: [{ad, s, cmd}] (bt/fn/_karsila.py); url ve l varsa metnin altına bağlantı gelir. bitti(): tur kapandı. Bitince ya da kapatılınca düzen turdan önceki hâline döner.
 import { $, h, clear } from '../core/dom.js';
 import { tt } from '../core/dil.js';
 
 const YER = ['#cmd', '.pn.on .sek', '.pn.on .pc', '.pn.on .pb', '.pn.on .ph', '#kis'];
 
-export function tur(app, adimlar) {
+export function tur(app, adimlar, bitti) {
   let i = -1, eski = null, kutu = null, halka = null;
   const ol = () => {
     const e = $(YER[i]), r = e?.offsetParent !== undefined && e.getBoundingClientRect();
@@ -17,11 +17,11 @@ export function tur(app, adimlar) {
   function git(n) {
     i = n; const a = adimlar[i], son = i === adimlar.length - 1;
     app.exec(a.cmd, { split: i === 4 && app.ws.count() < 2 });
-    clear(kutu).append(h('div', { class: 'trn' }, `${i + 1} / ${adimlar.length}`, h('button', { class: 'trx', type: 'button', onclick: bitir }, tt('Turu kapat'))), h('b', null, a.ad), h('p', null, a.s),
+    clear(kutu).append(h('div', { class: 'trn' }, `${i + 1} / ${adimlar.length}`, h('button', { class: 'trx', type: 'button', onclick: bitir }, tt('Turu kapat'))), h('b', null, a.ad), h('p', null, a.s), ...(a.url ? [h('p', null, h('a', { href: a.url, target: '_blank', rel: 'noopener' }, a.l))] : []),
       h('div', { class: 'trd' }, i ? h('button', { class: 'bt', type: 'button', onclick: () => git(i - 1) }, tt('Geri')) : null, h('button', { class: 'bt go', type: 'button', onclick: () => son ? bitir() : git(i + 1) }, son ? tt('Bitir') : tt('İleri'))));
     kutu.querySelector('.go').focus({ preventScroll: true }); ol();
   }
-  function bitir() { if (i < 0) return; i = -1; kutu.remove(); halka.remove(); removeEventListener('keydown', tus, true); app.ws.restore(eski); app.drawTabs(); app.ws.active?.body.focus({ preventScroll: true }); }
+  function bitir() { if (i < 0) return; i = -1; kutu.remove(); halka.remove(); removeEventListener('keydown', tus, true); app.ws.restore(eski); app.drawTabs(); app.ws.active?.body.focus({ preventScroll: true }); bitti?.(); }
   const tus = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); bitir(); } };
   function basla() {
     if (i >= 0 || !adimlar?.length) return;

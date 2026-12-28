@@ -16,5 +16,5 @@ def tur() -> List[tuple]:
         ("3. Grafiği kullan", "Aralığı değiştir, gösterge ekle, başka bir kodla kıyasla. Fare tekerleği yaklaştırır, sürükleyince geçmişe gidersin.", f"{k} GP"),
         ("4. Piyasayı süz", "Bütün hisseleri fiyata, büyümeye ya da herhangi bir orana göre süz. Sütun başlığına tıklayınca sıralanır.", "EQS"),
         ("5. İki ekranı yan yana koy", "Komutu Enter yerine Ctrl+Enter ile aç: yeni ekran bunun yanına gelir. Mac'te ⌘+Enter.", f"{k} N"),
-        ("6. Kendine göre ayarla", "Veri kaynakları, ülke, dil ve renkler ayarlardadır. Bir ekranı anlamadıysan ? tuşuna bas.", "SETTINGS data sources" if dil.secili() == "en" else "AYAR veri kaynakları"),
+        ("6. Kendine göre ayarla", "Hisse fiyatlarını, ülkeyi, dili ve renkleri buradan açar ya da değiştirirsin. Bir ekranı anlamadıysan ? tuşuna bas.", "SETTINGS data sources" if dil.secili() == "en" else "AYAR veri kaynakları"),
     ]

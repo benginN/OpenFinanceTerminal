@@ -48,9 +48,11 @@
   const oku = yol => { if (!eldeki.has(yol)) { if (eldeki.size > 120) eldeki.delete(eldeki.keys().next().value); eldeki.set(yol, asil('./veri/' + yol + '.bin').then(ac).catch(e => { eldeki.delete(yol); throw e; })); } return eldeki.get(yol).then(JSON.parse); };
   // {"$": ad}: birçok ekranda aynı olan büyük parça kendi dosyasındadır
   const tam = async x => { if (!x || typeof x !== 'object') return x; if (x.$) return oku('p/' + x.$); await Promise.all(Object.keys(x).map(async k => { const v = x[k]; if (v && typeof v === 'object') x[k] = await tam(v); })); return x; };
+  // Turun son adımı: burada görülenin uydurma olduğu, gerçeğinin nasıl kurulacağı
+  const SON_ADIM = { ad: '6. Now get the real one', s: 'Every company and price in this demo is invented, because most data sites do not allow their prices to be republished. The installed program is the same terminal with real data, downloaded straight to your own computer. It is free, needs no account, and takes about 5 minutes to set up.', url: D.depo + '#start-in-three-steps', l: 'Open the step-by-step guide on GitHub', cmd: 'TOP' };
   const ana = oku('boot');
   let ayar = null, V = null;
-  const hazir = ana.then(v => { V = v; ayar = { ...v.boot.settings }; try { Object.assign(ayar, JSON.parse(sessionStorage.getItem('oft.demo') || '{}')); } catch { /* yer yok */ } });
+  const hazir = ana.then(v => { V = v; if (v.boot.tur?.length) v.boot.tur[v.boot.tur.length - 1] = { ...v.boot.tur.at(-1), ...SON_ADIM }; ayar = { ...v.boot.settings }; try { Object.assign(ayar, JSON.parse(sessionStorage.getItem('oft.demo') || '{}')); } catch { /* yer yok */ } });
 
   // Altı adımlık tur ilk gelişte kendiliğinden başlar; belirli bir ekranın adresiyle gelene ve yazdırmaya karışmaz
   const basla = n => { const b = globalThis.bt; if (b?.tur && b.ws?.active?.doc) return b.tur.basla(); if (n) setTimeout(basla, 200, n - 1); };

@@ -11,6 +11,7 @@ import { layouts, opening } from './ui/duzen.js';
 import { ribbon } from './ui/serit.js';
 import { sekmeGoster } from './ui/yol.js';
 import { tur } from './ui/tur.js';
+import { fiyatSor } from './ui/fiyat.js';
 import { toast } from './ui/toast.js';
 import * as tip from './ui/tip.js';
 import { tt } from './core/dil.js';
@@ -118,7 +119,7 @@ async function boot() {
   if (await tani(b.settings)) b = await get('boot').catch(() => b);          // ilk açılış ya da yer değişti: sunucu saatleri ve ülkeyi yeni dilime göre yazar
   app.kinds = b.kinds; app.ad = b.ad; app.applySettings(b.settings); ulkeyle(b.settings.ev); tip.install();
   const u = new URLSearchParams(location.search); if (u.has('yazdir')) return print(b, u.get('yazdir'), u.has('bekle'));
-  app.ws = new Workspace(app, $('#ws')); app.cmd = new Cmd(app); app.fav = favorites(app); app.duzen = layouts(app); sekmeGoster(app); app.tur = tur(app, b.tur);
+  app.ws = new Workspace(app, $('#ws')); app.cmd = new Cmd(app); app.fav = favorites(app); app.duzen = layouts(app); sekmeGoster(app); const fiyat = () => fiyatSor(app, b.fiyat); app.tur = tur(app, b.tur, fiyat);
   let loc = null; try { loc = JSON.parse(localStorage.getItem('bt.ws')); } catch { /* yok say */ }
   const hash = decodeURIComponent(location.hash.slice(1).replaceAll('+', ' '));
   status(); app.setStatus(b.status);
@@ -126,7 +127,7 @@ async function boot() {
   app.ws.restore(history.state?.ws || (hash ? last : opening(app, last)));          // seçilen açılış ekranı yalnız yeni açılışta gelir; sayfa yenilenince eldeki düzen durur
   const eski = hash && [app.ws.active, ...app.ws.visible()].find(p => app.ws.cmdOf(p) === hash);
   if (eski) app.ws.focus(eski); else if (hash) app.exec(hash, {});
-  foot(); app.ribbon = ribbon(app); heads(); alerts(); install(app); autoRefresh(app); connect();
+  foot(); app.ribbon = ribbon(app); heads(); alerts(); install(app); autoRefresh(app); connect(); setTimeout(fiyat, 1500);
   addEventListener('popstate', e => { if (e.state?.ws) app.ws.restore(e.state.ws); else if (location.hash) app.exec(decodeURIComponent(location.hash.slice(1).replaceAll('+', ' '))); foot(); });
   $('#brand').addEventListener('click', () => app.exec(app.settings.home || 'TOP'));
   const help = e => { app.cmd.done(''); app.exec('HELP', { split: e.metaKey || e.ctrlKey }); };

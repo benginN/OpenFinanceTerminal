@@ -10,7 +10,7 @@ from ..core import ad, bus, cal, health, paths, settings, tr
 from ..core.db import mdb, udb
 from ..core.errors import FetchError, UserError
 from ..core.jobs import scheduler
-from ..fn import _karsila, _komut, ayar
+from ..fn import _karsila, _kaynaksec, _komut, ayar
 from ..model import bars, durum, ev, expr, inst, market, pf, quotes
 from .http import get, post, Raw
 from . import disa
@@ -30,7 +30,8 @@ def _ws(w):
 @get("boot")
 def boot(p):
     """Sayfa açılışında gereken her şey tek istekte."""
-    return {"v": VERSION, "ad": ad.AD, "fns": fn.catalog(), "settings": ayar.view(), "ws": _ws(settings.workspace(settings.load("ui.ws"))), "kinds": inst.KINDS, "status": status(p), "tur": [{"ad": a, "s": s, "cmd": k} for a, s, k in _karsila.tur()]}
+    return {"v": VERSION, "ad": ad.AD, "fns": fn.catalog(), "settings": ayar.view(), "ws": _ws(settings.workspace(settings.load("ui.ws"))), "kinds": inst.KINDS, "status": status(p), "tur": [{"ad": a, "s": s, "cmd": k} for a, s, k in _karsila.tur()],
+            "fiyat": _kaynaksec.fiyat_siteleri()}
 
 
 @get("ayar")
