@@ -92,6 +92,7 @@ Just start typing; the command line is always listening.
 | --- | --- |
 | `AAPL` | Company summary |
 | `AAPL GP` | Price chart with indicators and drawing tools |
+| `AAPL GIP` | Intraday chart; US stocks and funds include pre-market and after hours |
 | `AAPL FA` | Financial statements |
 | `AAPL RV` | The company next to its peers |
 | `EQS` | Stock screener |

@@ -223,6 +223,25 @@ def state(b: Borsa, t: Optional[dt.datetime] = None) -> Tuple[str, dt.datetime]:
     return st, t
 
 
+UZUN = {"US": (dt.time(4), dt.time(20))}          # kaynakların seans dışı işlemi verdiği borsalar: ilk ve son işlemin yerel saati
+ONCESI, SONRASI = "pre", "post"                  # seans öncesi, kapanış sonrası
+
+
+def extended(b: Optional[Borsa], d: dt.date) -> Optional[Tuple[dt.datetime, dt.datetime]]:
+    """O yerel günün seans öncesinin başı ve kapanış sonrasının sonu; seans dışı işlemi izlenmeyen borsada ve kapalı günde yoktur."""
+    ss = sessions(b, d) if b and b.id in UZUN else []
+    return (dt.datetime.combine(d, UZUN[b.id][0], ss[0][0].tzinfo), dt.datetime.combine(d, UZUN[b.id][1], ss[0][0].tzinfo)) if b and ss else None
+
+
+def off_hours(b: Optional[Borsa], t: Optional[dt.datetime] = None) -> str:
+    """O an seans dışı işlem sürüyorsa ONCESI ya da SONRASI, yoksa boş."""
+    t = t or cal.now()
+    x = extended(b, local(b, t).date()) if b else None
+    if not b or not x or not x[0] <= t < x[1]:
+        return ""
+    return {ONCE: ONCESI, SONRA: SONRASI}.get(state(b, t)[0], "")
+
+
 def last_close(b: Borsa, t: Optional[dt.datetime] = None, late: int = 25) -> dt.datetime:
     """Kapanışı `late` dakika geride kalmış son seansın kapanış anı (hafta içi varsayımıyla)."""
     t = t or cal.now()

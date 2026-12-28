@@ -53,12 +53,12 @@ def restore(v: Dict[str, dict]) -> Dict[str, dict]:
     return v
 
 
-def chart(symbol: str, rng: str = "5y", iv: str = "1d") -> dict:
+def chart(symbol: str, rng: str = "5y", iv: str = "1d", ext: bool = False) -> dict:
     """{"meta": …, "bars": [{t,o,h,l,c,v}], "div": [(t, tutar)], "split": [(t, oran)]}. Fiyatlar ana parayla, bölünmeye göre düzeltilmiş.
     meta.prev istenen dönemin başından önceki kapanıştır; rng 1d ise dünkü kapanış. rng max bütün geçmiştir; tarihle istenir, çünkü kaynak
-    "range=max" sorusunda adımı kendiliğinden aya ya da çeyreğe çıkarır."""
+    "range=max" sorusunda adımı kendiliğinden aya ya da çeyreğe çıkarır. ext: ABD'de seans öncesi ve kapanış sonrası mumlar da gelir; hacimleri yoktur."""
     p = {"period1": -2208988800, "period2": int(time.time())} if rng == "max" else {"range": rng}
-    v = fetch("yahoo", CHART + symbol, params=dict(p, interval=iv, events="div,splits"), expect="json").json()
+    v = fetch("yahoo", CHART + symbol, params=dict(p, interval=iv, events="div,splits", **({"includePrePost": "true"} if ext else {})), expect="json").json()
     r = ((v.get("chart") or {}).get("result") or [None])[0]
     if not r:
         raise FetchError(errors.NOTFOUND, symbol)

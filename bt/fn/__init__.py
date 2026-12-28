@@ -16,7 +16,7 @@ from ..core import cache, cal, errors, req, tr
 from ..core.errors import FetchError, NoData, UserError
 from ..core.jobs import durgun
 from ..core.log import log
-from ..model import ev, expr, inst, quotes
+from ..model import borsa, ev, expr, inst, quotes
 
 GROUPS = ["Hisse", "Piyasa", "Dünya", "Makro", "Tahvil", "Vadeli", "Fon", "Analiz", "Kişisel", "Sistem"]
 
@@ -257,7 +257,8 @@ class Ctx:
     def quote(self, sym: str = "", fresh: bool = True) -> dict:
         s = sym or self.sym
         if fresh and not expr.is_expr(s):
-            quotes.on_demand(s, 90 if cal.is_open() else 1800)
+            b = borsa.of(inst.get(s))
+            quotes.on_demand(s, 90 if cal.is_open() or b and (borsa.state(b)[0] == borsa.ACIK or borsa.off_hours(b)) else 1800)
         q = quotes.get(s)
         self.src(q["src"], q["d"], q["status"], q["note"])
         return q
@@ -345,6 +346,7 @@ def _run(f: Fn, params: Dict[str, str], gaps: List[str]) -> dict:
             try:
                 q = quotes.get(c.sym)
                 out["quote"] = {k: q[k] for k in ("px", "chg", "pct", "status", "ts", "d", "dec", "ccy", "src", "delay", "note")}
+                out["quote"]["dis"] = quotes.off_hours(q)
                 if c.r["kind"] in inst.FOREIGN:          # başlıktaki fiyatın parası: mali tablosu başka parayla olan şirkette ikisi karışmasın
                     from ._pazar import SIM
                     out["quote"]["sim"] = SIM.get(q["ccy"], q["ccy"])

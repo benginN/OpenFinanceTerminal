@@ -73,7 +73,7 @@ def komut(p):
 @get("quotes")
 def get_quotes(p):
     s = [x for x in (p.get("s") or "").split(",") if x][:200]
-    return {"q": [{k: q.get(k) for k in ("sym", "code", "name", "px", "chg", "pct", "dec", "status", "ts", "ccy")} for q in quotes.many(s)]}
+    return {"q": [dict({k: q.get(k) for k in ("sym", "code", "name", "px", "chg", "pct", "dec", "status", "ts", "ccy")}, dis=quotes.off_hours(q)) for q in quotes.many(s)]}
 
 
 @get("hist")

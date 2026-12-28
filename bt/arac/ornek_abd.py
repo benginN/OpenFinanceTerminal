@@ -289,8 +289,8 @@ def _kapanislar(rs: Dict[str, dict], tick: Any) -> Dict[str, Dict[int, float]]:
     return {c: dict(mdb.tuples("SELECT d,c FROM bars WHERE inst=?", r["id"])) for c, r in rs.items()}
 
 
-def _gunici(r: dict, n: int, adim: int) -> Tuple[List[dict], str]:
-    """Son n günün dakikaları, günün mumundan üretilir: ilk nokta açılış, son nokta kapanış."""
+def _gunici(r: dict, n: int, adim: int, ext: bool = False) -> Tuple[List[dict], str]:
+    """Son n günün dakikaları, günün mumundan üretilir: ilk nokta açılış, son nokta kapanış. ext: önünde ve ardında seans dışının seyrek noktaları."""
     from bt.core import tr
     from bt.core.db import mdb
     from bt.model import borsa
@@ -308,7 +308,14 @@ def _gunici(r: dict, n: int, adim: int) -> Tuple[List[dict], str]:
         m = len(ts) - 1
         y = [a - y[-1] * i / m for i, a in enumerate(y)]                     # başı ve sonu sıfır olan yürüyüş
         k = 0.8 * (h - l) / ((max(y) - min(y)) or 1)
-        out += [{"t": t, "c": round(min(h, max(l, o + (c - o) * i / m + a * k)), 4)} for i, (t, a) in enumerate(zip(ts, y)) if i % adim == 0 or i == m]
+        gun = [{"t": t, "c": round(min(h, max(l, o + (c - o) * i / m + a * k)), 4)} for i, (t, a) in enumerate(zip(ts, y)) if i % adim == 0 or i == m]
+        w = borsa.extended(b, g) if ext else None
+        if w:
+            sn = max(adim, 5) * 60
+            on, son = range(int(w[0].timestamp()), ts[0], sn), range(ts[-1] + sn, int(w[1].timestamp()), sn)
+            gun = ([{"t": t, "c": round(o + (h - l) * 0.12 * z.gauss(0, 1), 4), "s": 1} for t in on] + gun
+                   + [{"t": t, "c": round(c + (h - l) * 0.06 * z.gauss(0, 1), 4), "s": 2} for t in son])
+        out += gun
     return out, "Yahoo Finance"
 
 

@@ -751,8 +751,9 @@ class Arayuz(unittest.TestCase):
         """Faizde yüzde değil puan; birden çok seride her birinin kendi değişimi; sütunda toplam."""
         def olc(komut, bas):
             p = self.ac(komut)
-            i = p.js(f"[...document.querySelectorAll('.ch.zs svg')].findIndex(e => (e.getAttribute('aria-label') || '').startsWith({json.dumps(bas)}))")
-            self.assertGreaterEqual(i, 0, bas)
+            bul = f"[...document.querySelectorAll('.ch.zs svg')].findIndex(e => (e.getAttribute('aria-label') || '').startsWith({json.dumps(bas)}))"
+            p.bekle(bul + " >= 0", 10, bas)                  # veri gelmiştir, çizim bir an sonra biter
+            i = p.js(bul)
             x, y, w, h = self.cizim(p, i)
             p.surukle([x + w * 0.35, y + h * 0.4], [x + w * 0.7, y + h * 0.4])
             t = p.js("[...document.querySelectorAll('.ch.zs svg')][%d].getAttribute('aria-label')" % i)
@@ -1074,7 +1075,9 @@ class Arayuz(unittest.TestCase):
         p = self.ac("AYAR")
         zemin = "getComputedStyle(document.body).backgroundColor"
         ilk = p.js(zemin)
-        p.js("[...document.querySelectorAll('select')].find(s => [...s.options].some(o => /açık/i.test(o.textContent))).focus()")
+        sec = "[...document.querySelectorAll('select')].find(s => [...s.options].some(o => /açık/i.test(o.textContent)))"
+        p.bekle(f"!!{sec}", 10, "tema seçeneği çizilmedi")
+        p.js(sec + ".focus()")
         self.assertTrue(p.js("""(() => { const s = document.activeElement, o = [...s.options].find(o => /açık/i.test(o.textContent)); s.value = o.value; s.dispatchEvent(new Event('change', {bubbles: true})); return true; })()"""))
         if p.js("[...document.querySelectorAll('form.fm button')].some(b => b.textContent.trim() === 'Kaydet')"):
             p.tikla("metin=Kaydet")

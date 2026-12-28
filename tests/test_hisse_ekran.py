@@ -4,10 +4,10 @@ import unittest
 from unittest import mock
 
 from bt import fn
-from bt.core import cache, tr
+from bt.core import cache, cal, tr
 from bt.core.db import mdb
 from bt.fn import _ortak, grafik, ui
-from bt.model import bars, borsa, inst, wfin, yurtdisi
+from bt.model import bars, borsa, inst, quotes, wfin, yurtdisi
 from tests.sahte import Dunya, an, gunler, hisse, kot, seri
 
 fn.load_all()
@@ -240,6 +240,60 @@ class Mum(Dunya):
         cache.write("gip:US:TST:1:1", mum, "CNBC")
         with mock.patch.object(grafik, "intraday", lambda *a: (mum, "CNBC")):
             self.assertIsNone(fn.run("GIP", {"s": "US:TST"}).get("error"))
+
+
+class SeansDisi(Dunya):
+    """ABD kâğıtlarında seans öncesi ve kapanış sonrası. New York 28 Aralık 2026 Pazartesi; 24 Aralık yarım gündür (13.00)."""
+    def ny(self, s):
+        return dt.datetime.fromisoformat(s).replace(tzinfo=dt.timezone(dt.timedelta(hours=-5)))
+
+    def mum(self, bas, son, adim=5, v=100.0):
+        a, z = self.ny(bas).timestamp(), self.ny(son).timestamp()
+        return [{"t": int(a + i * adim * 60), "o": 10.0, "h": 10.2, "l": 9.9, "c": 10.1, "v": v} for i in range(int((z - a) / 60 / adim))]
+
+    def cek(self, mumlar, simdi, gun=1, ext=True):
+        r, istek = hisse("US", "TST"), []
+        def chart(*a):
+            istek.append(a)
+            return {"bars": mumlar}
+        with mock.patch.object(grafik.yahoo, "chart", chart), mock.patch.object(cal, "now", lambda: self.ny(simdi)):
+            return grafik.intraday(r, gun, 5, *((True,) if ext else ()))[0], istek[0]
+
+    def test_seans_oncesinde_son_seans_da_durur(self):
+        v = self.mum("2026-12-23 04:00", "2026-12-23 09:30", v=None) + self.mum("2026-12-23 09:30", "2026-12-23 16:00") + self.mum("2026-12-23 16:00", "2026-12-23 20:00", v=None)
+        x, istek = self.cek(v + self.mum("2026-12-28 04:00", "2026-12-28 07:00", v=None), "2026-12-28 07:00")
+        self.assertEqual(istek[1:], ("2d", "5m", True))
+        self.assertEqual([sum(q.get("s", 0) == k for q in x) for k in (0, 1, 2)], [78, 66 + 36, 48])
+
+    def test_kapanis_muzayedesi_seanstandir(self):
+        x, _ = self.cek(self.mum("2026-12-23 15:55", "2026-12-23 16:05") + self.mum("2026-12-23 16:05", "2026-12-23 16:30", v=None), "2026-12-23 17:00")
+        self.assertEqual([q.get("s", 0) for q in x], [0, 0, 2, 2, 2, 2, 2])
+
+    def test_yarim_gun(self):
+        x, _ = self.cek(self.mum("2026-12-24 09:30", "2026-12-24 13:05") + self.mum("2026-12-24 13:05", "2026-12-24 15:00", v=None), "2026-12-24 18:00")
+        self.assertEqual([q.get("s", 0) for q in x], [0] * 43 + [2] * 23)
+
+    def test_istenmeyince_gelmez(self):
+        x, istek = self.cek(self.mum("2026-12-23 04:00", "2026-12-23 20:00"), "2026-12-23 21:00", ext=False)
+        self.assertEqual(istek[1:], ("1d", "5m"))
+        self.assertFalse(any(q.get("s") for q in x) or x[0]["t"] < self.ny("2026-12-23 09:25").timestamp())
+
+    def test_saatlik_acilis_seans_oncesine_karismaz(self):
+        a = [dict(self.mum(f"2026-12-23 {s}", "2026-12-23 23:00", 60)[0], **k) for s, k in (("09:00", {"s": 1}), ("09:30", {}), ("10:30", {}))]
+        self.assertEqual([x["t"] for x in grafik._adim(a, 3600)], [x["t"] for x in a])
+
+    def test_fiyat(self):
+        r = hisse("US", "TST")
+        def q(px, ts, tip, kind="US", kapanis="2026-12-24 13:00"):
+            return {"sym": r["sym"], "kind": kind, "px": 100.0, "ts": self.ny(kapanis).timestamp(), "extra": {"ext": {"px": px, "ts": self.ny(ts).timestamp(), "type": tip}}}
+        al = lambda x, simdi: quotes.off_hours(x, self.ny(simdi))
+        x = al(q(98.0, "2026-12-28 06:48", "PRE_MKT"), "2026-12-28 06:50")
+        self.assertEqual((x["k"], round(x["pct"], 6), round(x["chg"], 6)), ("pre", -2.0, -2.0))
+        self.assertEqual(al(q(101.0, "2026-12-24 14:00", "POST_MKT"), "2026-12-24 14:01")["k"], "post")          # yarım gün: takvim seansı açık sanır
+        self.assertIsNone(al(q(98.0, "2026-12-28 09:20", "PRE_MKT"), "2026-12-28 09:40"))                        # seans açıldı
+        self.assertIsNone(al(q(98.0, "2026-12-24 12:00", "PRE_MKT"), "2026-12-24 20:30"))                        # kapanıştan eski
+        self.assertIsNone(al(q(98.0, "2026-12-28 06:48", "PRE_MKT"), "2027-01-04 06:00"))                        # bir hafta yenilenmemiş
+        self.assertIsNone(al(q(98.0, "2026-12-28 06:48", "PRE_MKT", kind="EQ"), "2026-12-28 06:50"))
 
 
 if __name__ == "__main__":

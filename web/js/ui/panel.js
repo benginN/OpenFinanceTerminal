@@ -11,6 +11,7 @@ import { Help } from './help.js';
 import { shut } from './sutun.js';
 import { kod, tt } from '../core/dil.js';
 
+const DIS = { pre: tt('Seans öncesi'), post: tt('Kapanış sonrası') };
 const STAT = { live: tt('canlı'), delayed: tt('gecikmeli'), eod: tt('kapanış'), stale: tt('eski') };
 let uid = 0;
 
@@ -153,7 +154,7 @@ export class Panel {
       { label: tt('Yenile'), run: () => this.load() }, { label: tt('Yazdır ya da PDF olarak kaydet'), hint: 'Ctrl+P', run: () => this.print() },
       W.count() > 1 ? { label: this.st.l ? tt('Bağ rengini değiştir') : tt('Öteki panellerle bağla'), run: bag } : null]);
   }
-  qSpan(q) { const t = F.tone(q.pct, 'pct'); return [h('b', null, F.px(q.px, q.dec), q.sim ? h('i', null, ' ' + q.sim) : null), h('span', { class: t }, F.pct(q.pct, 2, true))]; }
+  qSpan(q) { const t = F.tone(q.pct, 'pct'); return [h('b', null, F.px(q.px, q.dec), q.sim ? h('i', null, ' ' + q.sim) : null), h('span', { class: t }, F.pct(q.pct, 2, true)), q.dis ? h('span', { class: 'dis', 'data-tip': tt`${DIS[q.dis.k]}, son kapanışa göre · ${F.dt(q.dis.ts)}` }, DIS[q.dis.k] + ' ', h('b', null, F.px(q.dis.px, q.dec)), ' ', h('span', { class: F.tone(q.dis.pct, 'pct') }, F.pct(q.dis.pct, 2, true))) : null].filter(Boolean); }
   setQuote(q) { if (this.doc?.quote) Object.assign(this.doc.quote, q); const e = this.head.querySelector('.q'); if (e) clear(e).append(...this.qSpan(q)); }
   fresh(d) {
     if (this.stale) return h('span', { class: 'fr stale', 'data-tip': tt`Son yenileme başarısız: ${this.stale} Ekrandaki veri ${F.ago(this.last / 1000)} alındı.` }, tt('⚠ yenilenemedi'));

@@ -236,7 +236,7 @@ def gp(c):
     return U.custom("gp", {"flush": True, "key": f"{c.sym}|{f}|{adj}|{ccy}", "sym": c.sym, "code": c.code, "name": c.r["name"], "type": ty, "ohlc": has, "dec": dec, "f": f,
                            "d": h["d"], "o": [r3(v) for v in h["o"]] if has else None, "h": [r3(v) for v in h["h"]] if has else None, "l": [r3(v) for v in h["l"]] if has else None, "c": [r3(v) for v in h["c"]],
                            "ind": ins, "itext": text, "cat": catalog(), "cmp": cmp_, "ctext": c.p.get("cmp") or "", "bench": b or None, "kiyas": e, "tam": _ortak.gunluk(h["d"]) if f == "D" else 0, "baslik": {"D": "Günlük fiyat", "W": "Haftalık fiyat", "M": "Aylık fiyat"}[f], "adj": adj if k in inst.STOCKS else "", "kaynak": _ortak.kaynak(None if x else c.r), "olc": "puan" if k == "RT" else None, "ev": ev, "lines": lines, "draw": settings.load("draw:" + c.sym, []) if f == "D" and not ccy else [], "candraw": f == "D" and not ccy, "prev": q["prev"] if q else None,
-                           "unit": UNIT.get(unit, unit)})
+                           "unit": UNIT.get(unit, unit), "dis": quotes.off_hours(q) if q and f == "D" and not ccy else None})
 
 
 @action("draw")
@@ -256,8 +256,8 @@ def gpdef(b):
 
 
 # --- gün içi -----------------------------------------------------------------------------------------------------
-def intraday(r: dict, days: int, step: int) -> Tuple[List[dict], str]:
-    """Gün içi noktalar: [{t, o, h, l, c, v}], kaynak"""
+def intraday(r: dict, days: int, step: int, ext: bool = False) -> Tuple[List[dict], str]:
+    """Gün içi noktalar: [{t, o, h, l, c, v}], kaynak. ext: seans dışı mumlar da gelir; onlarda "s" 1 (seans öncesi) ya da 2 (kapanış sonrası)"""
     k, now = r["kind"], cal.now()
     if k in ("EQ", "IDX"):
         d = cal.today() if cal.is_trading_day(cal.date()) and now.time() >= dt.time(9, 50) else cal.prev_trading_day(cal.date())
@@ -267,7 +267,7 @@ def intraday(r: dict, days: int, step: int) -> Tuple[List[dict], str]:
         v = isy.chart(r["code"], 1 if step < 5 else 5 if step < 60 else 60, a, dt.datetime.combine(cal.date(), dt.time(23, 59)))
         return [{"t": t, "c": x} for t, x in v if x], "İş Yatırım"
     if k in inst.FOREIGN:
-        return _seans(r, days, step)
+        return _seans(r, days, step, ext)
     src = r["meta"].get("src") or ""
     if src.startswith("bin:"):
         iv = {1: "1m", 5: "5m", 15: "15m", 60: "1h"}[step]
@@ -292,7 +292,7 @@ def intraday(r: dict, days: int, step: int) -> Tuple[List[dict], str]:
     return [{q: x[q] for q in ("t", "o", "h", "l", "c", "v")} for x in v if day(x) in keep], "CNBC"
 
 
-def _seans(r: dict, days: int, step: int) -> Tuple[List[dict], str]:
+def _seans(r: dict, days: int, step: int, ext: bool = False) -> Tuple[List[dict], str]:
     """Yabancı hissenin seans içi mumları, ana parayla. Yahoo bütün borsaları ve yalnız seans saatlerini verir; olmazsa CNBC'nin son beş günü."""
     b = borsa.of(r)
     if b is None:
@@ -300,7 +300,8 @@ def _seans(r: dict, days: int, step: int) -> Tuple[List[dict], str]:
     (cn, yh), v, name, miss = yurtdisi.symbols(b, r["code"]), [], "Yahoo Finance", None
     if yh:
         try:
-            v = yahoo.chart(yh, "1d" if days == 1 else "5d" if days <= 5 else "1mo", {1: "1m", 5: "5m", 15: "15m"}.get(step, "60m"))["bars"]
+            iv = {1: "1m", 5: "5m", 15: "15m"}.get(step, "60m")          # seans öncesinde bugün daha başlamamıştır: istenen günlerin yanına eklenir
+            v = yahoo.chart(yh, f"{days + (borsa.state(b)[0] == borsa.ONCE)}d", iv, True)["bars"] if ext else yahoo.chart(yh, "1d" if days == 1 else "5d" if days <= 5 else "1mo", iv)["bars"]
         except FetchError as e:
             miss = e
     if not v and cn:
@@ -312,10 +313,49 @@ def _seans(r: dict, days: int, step: int) -> Tuple[List[dict], str]:
     out: Dict[int, List[dict]] = {}
     for x in v:
         d = borsa.day_of(b, x["t"])
-        ss = borsa.sessions(b, tr.to_date(d))
-        if not ss or ss[0][0].timestamp() - 300 <= x["t"] <= ss[-1][1].timestamp() + 900:          # kapanış müzayedesi seansın birkaç dakika sonrasına düşer
-            out.setdefault(d, []).append({q: x[q] for q in ("t", "o", "h", "l", "c", "v")})
-    return [x for d in sorted(out)[-days:] for x in out[d]], name
+        ss, y = borsa.sessions(b, tr.to_date(d)), {q: x[q] for q in ("t", "o", "h", "l", "c", "v")}
+        w = borsa.extended(b, tr.to_date(d)) if ext else None
+        if w:
+            on, son = ss[0][0].timestamp(), ss[-1][1].timestamp()
+            if w[0].timestamp() <= x["t"] < w[1].timestamp():
+                s = 1 if x["t"] < on else 2 if x["t"] >= son + (120 if x["v"] else 0) else 0          # kapanış müzayedesinin hacmi 16.00 mumundadır
+                out.setdefault(d, []).append(dict(y, s=s) if s else y)
+        elif not ss or ss[0][0].timestamp() - 300 <= x["t"] <= ss[-1][1].timestamp() + 900:          # kapanış müzayedesi seansın birkaç dakika sonrasına düşer
+            out.setdefault(d, []).append(y)
+    for d, xs in out.items() if ext else ():
+        _erken(b, xs)
+    ds = sorted(out)
+    if ext and ds and all(x.get("s") for x in out[ds[-1]]):          # bugünün yalnız seans öncesi varsa son seansın yanında durur
+        days += 1
+    return [x for d in ds[-days:] for x in out[d]], name
+
+
+def _erken(b: borsa.Borsa, xs: List[dict]) -> None:
+    """Yarım gün: ABD borsaları bazı tatil arifelerinde 13.00'te kapanır, takvim bunu bilmez. Sonraki mumların hacmi yoktur; kapanış sonrası sayılırlar."""
+    son = max((x["t"] for x in xs if x["v"] and not x.get("s")), default=0)
+    if son and 12 * 60 <= (z := borsa.local(b, tr.an(son, borsa.UTC))).hour * 60 + z.minute <= 13 * 60 + 5:
+        son = z.replace(hour=13, minute=0, second=0).timestamp()
+        art = [x for x in xs if x["t"] >= son and not x.get("s") and not x["v"]]
+        if art and xs[-1]["t"] - son >= 900:
+            for x in art:
+                x["s"] = 2
+
+
+def _adim(v: List[dict], sec: int) -> List[dict]:
+    """Seans dışı da olan mumları istenen adıma toplar. Seans saat başında açılmaz: 9.00'daki seans öncesi mumuyla 9.30'daki açılış ayrı kalır."""
+    out: List[dict] = []
+    son = None
+    for x in v:
+        k = (x["t"] // sec, x.get("s"))
+        if out and k == son and sec > 60:
+            y = out[-1]
+            y.update(h=max(y["h"], x.get("h") or x["c"]), l=min(y["l"], x.get("l") or x["c"]), c=x["c"], v=(y["v"] or 0) + (x.get("v") or 0) or None)
+        elif sec > 60:
+            out.append({"o": x["c"], "h": x["c"], "l": x["c"], "v": None, **x})
+        else:
+            out.append(dict(x))
+        son = k
+    return out
 
 
 def breaks(b: borsa.Borsa, ts: List[int], step: int) -> List[int]:
@@ -345,14 +385,17 @@ def gip(c):
     b = borsa.of(c.r) if world else borsa.by_index(c.sym) if k == "W" else None
     n = int(c.opt("n", "Dönem", [("1", "1 gün"), ("2", "2 gün"), ("5", "5 gün")] + ([("10", "10 gün")] if tr_ or world or k == "CRY" else []), "1"))
     st = int(c.opt("st", "Adım", [("1", "1 dk")] * (not world or n <= 5) + [("5", "5 dk"), ("15", "15 dk"), ("60", "1 saat")], "5" if n > 1 else "1"))
+    dis = bool(world and b and b.id in borsa.UZUN) and c.opt("sd", "Saatler", [("tam", "Seans dışı dahil"), ("dar", "Yalnız seans")], "tam") == "tam"
     q = c.quote()
     def load():
-        v, name = intraday(c.r, n, st)
+        v, name = intraday(c.r, n, st, True) if dis else intraday(c.r, n, st)
         if not v:                                  # boş yanıt önbelleğe girmez; varsa son dolu yanıt gösterilir
             raise FetchError(errors.EMPTY, f"{c.code} gün içi")
         return {"src": name, "v": v} if world else v
     ttl = (60 if cal.is_open() else 1800) if tr_ else {borsa.ACIK: 60, borsa.ARA: 300, borsa.SONRA: 600}.get(borsa.state(b)[0], 3600) if world else 60
-    v, m = cache.get(f"gip:{'y:' if world else ''}{c.sym}:{n}:{st}", ttl, load, src="İş Yatırım" if tr_ else "Binance" if k == "CRY" else "CNBC", max_age=86400)
+    if dis and ttl > 60:                           # seans dışında da işlem var; açılmadan önceki gece on dakikada bir bakılır
+        ttl = 60 if borsa.off_hours(b) else 600
+    v, m = cache.get(f"gip:{'y:' if world else ''}{c.sym}:{n}:{st}{':sd' if dis else ''}", ttl, load, src="İş Yatırım" if tr_ else "Binance" if k == "CRY" else "CNBC", max_age=86400)
     if world:
         m, v = dict(m, source=v["src"]), v["v"]
     c.meta(m)
@@ -364,7 +407,9 @@ def gip(c):
             i -= 1
         if len(v) - i > 5:
             v = v[:i]
-    if st > 1:                                     # istenen adıma toplanır
+    if dis:
+        v = _adim(v, st * 60)
+    elif st > 1:                                   # istenen adıma toplanır
         out: List[dict] = []
         for x in v:
             t = int(x["t"] // (st * 60) * st * 60)
@@ -381,6 +426,7 @@ def gip(c):
     h["val"] = [None] * len(v)
     text = c.p.get("ind") if c.p.get("ind") is not None else "ema:20"
     ins, d = compute(h, text), [int(x["t"]) for x in v]
+    ses = [x.get("s") or 0 for x in v] if dis and any(x.get("s") for x in v) else None
     tz: List[list] = []
     if b and b.id != "TR":
         empty = breaks(b, d, st)
@@ -397,7 +443,9 @@ def gip(c):
             if not tz or tz[-1][1] != o:
                 tz.append([t, o])
         c.sub = _saat(b, borsa.day_of(b, d[-1]))
+        if ses:
+            c.sub += "; gölgeli bölüm seans dışıdır"
     elif tr_ and not S.istanbul():
         tz, c.sub = [[0, 10800]], _saat(borsa.need("TR"), borsa.day_of(borsa.need("TR"), d[-1]))
     return U.custom("gp", {"flush": True, "intra": True, "key": f"{c.sym}|i{n}|{st}", "sym": c.sym, "code": c.code, "name": c.r["name"], "type": "mum" if has else "alan", "ohlc": has, "dec": inst.decimals(c.r), "f": "I", "d": d, "tz": tz,
-                           "o": h["o"] if has else None, "h": h["h"] if has else None, "l": h["l"] if has else None, "c": h["c"], "ind": ins, "itext": text, "cat": catalog(), "cmp": [], "ev": {"v": []}, "lines": [], "draw": [], "candraw": False, "prev": q["prev"], "baslik": f"{n} dakikalık fiyat", "unit": UNIT.get(c.r["ccy"], c.r["ccy"])})
+                           "o": h["o"] if has else None, "h": h["h"] if has else None, "l": h["l"] if has else None, "c": h["c"], "ind": ins, "itext": text, "cat": catalog(), "cmp": [], "ev": {"v": []}, "lines": [], "draw": [], "candraw": False, "prev": q["prev"], "ses": ses, "kap": q["px"] if ses and ses[-1] else None, "baslik": f"{n} dakikalık fiyat", "unit": UNIT.get(c.r["ccy"], c.r["ccy"])})

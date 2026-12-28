@@ -16,6 +16,7 @@ const DONEM = { '1A': tt('1 ay'), '3A': tt('3 ay'), '6A': tt('6 ay'), '1Y': tt('
 const TOOLS = [['', tt('İmleç'), 'M4 2l8 6-4 1-2 4z'], ['trend', tt('Eğilim çizgisi'), 'M3 13L13 3'], ['yatay', tt('Yatay çizgi'), 'M2 8h12'], ['fib', tt('Fibonacci'), 'M2 3h12M2 6.5h12M2 9h12M2 13h12'], ['olc', tt('Ölç: iki gün arasını sürükle. Shift’e basılı tutarak da ölçülür'), 'M8 2v12M5 5l3-3 3 3M5 11l3 3 3-3']];
 const COP = 'M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5';
 const HARF = [tt('Açılış'), tt('Yüksek'), tt('Düşük'), tt('Kapanış')].map(t => t[0]);
+const DIS = { pre: tt('Seans öncesi'), post: tt('Kapanış sonrası') };
 const DUZ = { split: tt('bölünme düzeltilmiş'), all: tt('temettü dahil'), none: tt('ham fiyat') };
 const FIB = [0, .236, .382, .5, .618, .786, 1];
 const svg = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 16 16'); const p = document.createElementNS(s.namespaceURI, 'path'); p.setAttribute('d', d); s.append(p); return s; };
@@ -28,7 +29,14 @@ class Drawings {
   attached(p) { this.p = p; } detached() { this.p = null; }
   update() { this.p?.requestUpdate(); }
   updateAllViews() {}
-  paneViews() { const me = this; return [{ zOrder: () => 'top', renderer: () => ({ draw: t => t.useMediaCoordinateSpace(s => me.paint(s.context, s.mediaSize)) }) }]; }
+  paneViews() { const me = this, kat = (z, f) => ({ zOrder: () => z, renderer: () => ({ draw: t => t.useMediaCoordinateSpace(s => me[f](s.context, s.mediaSize)) }) }); return [kat('bottom', 'golge'), kat('top', 'paint')]; }
+  // Seans dışındaki mumların arkası; kapanış sonrasıyla ertesi günün seans öncesi arasında ince bir boşluk kalır
+  golge(c, sz) {
+    const S = this.ses; if (!S) return; const ts = this.p.chart.timeScale(), r = ts.getVisibleLogicalRange(), y = ts.options().barSpacing / 2; if (!r) return;
+    c.globalAlpha = .07; c.fillStyle = css('--ink');
+    for (let i = Math.max(0, Math.floor(r.from)), n = Math.min(S.length - 1, Math.ceil(r.to)); i <= n; i++) { if (!S[i]) continue; const a = i; while (i < n && S[i + 1] === S[i]) i++; const x0 = ts.logicalToCoordinate(a), x1 = ts.logicalToCoordinate(i); if (x0 != null && x1 != null) c.fillRect(x0 - y, 0, x1 - x0 + 2 * y - (S[i + 1] ? 2 : 0), sz.height); }
+    c.globalAlpha = 1;
+  }
   // Yüzde ekseninde kitaplık her seriyi kendi ilk değerine göre çevirir: ortalama fiyatın altında ya da üstünde yanlış yerde durur. Göstergeler orada fiyatın ölçeğiyle buradan çizilir.
   each(q, a, z, f) { for (let i = Math.max(0, Math.floor(a)), n = Math.min(q.v.length - 1, Math.ceil(z)); i <= n; i++) if (q.v[i] != null) f(q.v[i], i); }
   autoscaleInfo(a, z) { let lo = Infinity, hi = -Infinity; for (const q of this.lines) this.each(q, a, z, v => { lo = Math.min(lo, v); hi = Math.max(hi, v); }); return hi > lo ? { priceRange: { minValue: lo, maxValue: hi } } : null; }
@@ -168,7 +176,9 @@ export function mount(root, data, bk) {
     im = null; isle();
     for (const l of D.lines) main.createPriceLine({ price: l.p, color: css('--accent'), lineWidth: 1, lineStyle: 2, title: l.ad });
     if (D.intra && D.prev) main.createPriceLine({ price: D.prev, color: css('--ink2'), lineWidth: 1, lineStyle: 2, title: tt('Önceki') });
-    prim = new Drawings({ index, dec: D.dec, sel, olc: olcum, k }); prim.items = D.draw; prim.tmp = RS?.tmp || null; main.attachPrimitive(prim); soyle();
+    if (D.intra && D.kap) main.createPriceLine({ price: D.kap, color: css('--ink2'), lineWidth: 1, lineStyle: 1, title: tt('Kapanış') });
+    if (!D.intra && D.dis && !D.cmp.length) main.createPriceLine({ price: D.dis.px, color: css('--ink2'), lineWidth: 1, lineStyle: 1, title: DIS[D.dis.k] });
+    prim = new Drawings({ index, dec: D.dec, sel, olc: olcum, k }); prim.items = D.draw; prim.ses = D.intra ? D.ses : null; prim.tmp = RS?.tmp || null; main.attachPrimitive(prim); soyle();
     scale();
     // Fiyat ekseninin genişliği ilk çizimden sonra belli olur; aralık bir kez daha uygulanmazsa sol kenar kesilir.
     const place = () => { if (!chart) return; if (lr) chart.timeScale().setVisibleLogicalRange(lr); else range(RG.find(r => r[0] === st.rn)?.[1] ?? 366); };
@@ -223,7 +233,7 @@ export function mount(root, data, bk) {
   function legend(i) {
     const n = D.d.length - 1; if (i == null) i = n; const p = before(i) ?? (D.intra ? D.prev : null), c = D.c[i], ch = p && c != null ? (c / p - 1) * 100 : null, ev = D.ev.v.filter(e => Math.min(n, index(e.d)) === i);
     const it = (l, v, col, cls) => h('span', null, col ? h('i', { style: { background: col } }) : null, l + ' ', h('b', { class: cls || '' }, v));
-    clear(leg).append(h('div', null, D.cmp.length ? h('i', { style: { background: css('--s1') } }) : null, h('b', null, D.code), ' ', h('span', { class: 'mute' }, (D.intra ? F.dt(D.d[i]) + yerel(D.d[i]) : F.date(D.d[i])) + (D.unit ? ' · ' + D.unit : '')), ' ', D.ohlc && D.o[i] != null ? [it(HARF[0], F.px(D.o[i], D.dec)), it(HARF[1], F.px(D.h[i], D.dec)), it(HARF[2], F.px(D.l[i], D.dec))] : null, it(HARF[3], F.px(c, D.dec)), it('', F.pct(ch, 2, true), null, F.tone(ch, 'pct'))),
+    clear(leg).append(h('div', null, D.cmp.length ? h('i', { style: { background: css('--s1') } }) : null, h('b', null, D.code), ' ', h('span', { class: 'mute' }, (D.intra ? F.dt(D.d[i]) + yerel(D.d[i]) + (D.ses?.[i] ? ' · ' + DIS[D.ses[i] === 1 ? 'pre' : 'post'] : '') : F.date(D.d[i])) + (D.unit ? ' · ' + D.unit : '')), ' ', D.ohlc && D.o[i] != null ? [it(HARF[0], F.px(D.o[i], D.dec)), it(HARF[1], F.px(D.h[i], D.dec)), it(HARF[2], F.px(D.l[i], D.dec))] : null, it(HARF[3], F.px(c, D.dec)), it('', F.pct(ch, 2, true), null, F.tone(ch, 'pct'))),
       h('div', null, series.map(q => it(q.n, q.vol ? F.big(q.v[i]) : F.px(q.v[i], q.pane ? 2 : D.dec), q.c))), donem() || '', imlec != null && ev.length ? h('div', { class: 'olm' }, ev.map(e => e.t).join(' · ')) : '');
   }
   const key = e => { if ((e.key === 'Delete' || e.key === 'Backspace') && sel && !/INPUT/.test(e.target.tagName)) { e.preventDefault(); e.stopPropagation(); D.draw = D.draw.filter(x => x !== sel); sel = null; saveDraw(); } else if (e.key === 'Escape' && (st.tool || pend || prim.tmp)) { st.tool = ''; pend = null; prim.tmp = null; prim.update(); soyle(); toolbar(); } };

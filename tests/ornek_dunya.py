@@ -172,6 +172,20 @@ class _Kur:
             mdb.ex("INSERT OR REPLACE INTO quotes(sym,px,prev,vol,val,ts,fetched,src,delay,extra) VALUES(?,?,?,?,?,?,?,'Yahoo',15,?)", _sym(c), px, prev, q["vol"], q["vol"] * px, ts, self.simdi, json.dumps({"ld": ld, "avg_vol": q["avg_vol"], "av_d": ld}))
         else:
             quotes._put([yurtdisi.row(_sym(c), q, self.simdi)])
+        if c == "AAPL":
+            self.gunici(b, c, px, prev, ld)
+
+    def gunici(self, b, c: str, px: float, prev: float, ld: int) -> None:
+        """Son seansın dakikaları, seans öncesi ve kapanış sonrasıyla."""
+        from bt.core import cache, tr
+        from bt.model import borsa
+        g = tr.to_date(ld)
+        (on, son), (ilk, bit) = (tuple(int(t.timestamp()) for t in x) for x in (borsa.sessions(b, g)[0], borsa.extended(b, g)))
+        bit, v = min(bit, int(self.simdi)), []
+        for t in range(ilk, bit, 60):
+            x, s = prev + (px - prev) * (t - ilk) / (bit - ilk), 1 if t < on else 2 if t >= son else 0
+            v.append(dict({"t": t, "o": x, "h": x * 1.0005, "l": x * 0.9995, "c": x, "v": None if s else 1000.0}, **({"s": s} if s else {})))
+        cache.write(f"gip:y:{_sym(c)}:1:1:sd", {"src": "Yahoo Finance", "v": v}, "Yahoo Finance")
 
     def olay(self, m: str, c: str, temettu: float) -> None:
         """Üç yılın temettüleri ve bölünme."""

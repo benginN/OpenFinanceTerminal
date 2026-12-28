@@ -56,10 +56,10 @@ SCREENS: Dict[str, dict] = {
         what="Son günlerin seans içi grafiği, 1 dakikalıktan 1 saatliğe kadar mumlarla.",
         read=[("Önceki", "Kesik çizgi önceki günün kapanışıdır; üstündeyse hisse günü artıda geçiriyor."),
               ("Göstergeler", "Fiyat grafiğindeki (`THYAO GP`) göstergeler burada seçtiğin adım üzerinden hesaplanır.")],
-        opts=[("Dönem", "Kaç işlem günü geriye gidileceği."), ("Adım", "Bir mumun süresi.")],
-        yab="Eksen kendi saatinledir; imlecin yanında oranın saati de yazar. Tokyo, Hong Kong ve Çin borsaları öğle arası verir, grafik orada boş kalır. ABD'de seans öncesi ve sonrası işlemler gösterilmez.",
+        opts=[("Dönem", "Kaç işlem günü geriye gidileceği."), ("Adım", "Bir mumun süresi."), ("Saatler", "Yalnız ABD hisse ve fonlarında: seans öncesini ve kapanış sonrasını gösterir ya da gizler. O saatlerde işlem azdır, fiyat küçük işlemlerle oynar; kaynak hacim vermez.")],
+        yab="Eksen kendi saatinledir; imlecin yanında oranın saati de yazar. Tokyo, Hong Kong ve Çin borsaları öğle arası verir, grafik orada boş kalır. ABD hisse ve fonlarında seans öncesi (New York saatiyle 4.00–9.30) ve kapanış sonrası (16.00–20.00) işlemler de çizilir, zemini gölgelidir.",
         care="BIST fiyatı 15 dakika gecikmelidir. Seans içi veri saklanmaz, istediğin an çekilir; bu yüzden açılması bir iki saniye sürebilir.",
-        see="GP HP LIKI", demo=[("THYAO GIP", "bugünün seansı"), ("THYAO GIP 5 gün", "son beş gün")]),
+        see="GP HP LIKI", demo=[("THYAO GIP", "bugünün seansı"), ("THYAO GIP 5 gün", "son beş gün"), ("AAPL GIP", "seans öncesi ve kapanış sonrasıyla")]),
     "HP": dict(
         what="Geçmiş fiyatların tablosu: her günün açılışı, en yükseği, en düşüğü, kapanışı, hacmi ve XU100'e göre farkı.",
         read=[("Dönem getirisi", "Temettü dahil kazanç; altında XU100'e göre fark."),

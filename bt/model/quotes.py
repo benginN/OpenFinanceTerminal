@@ -202,6 +202,22 @@ def _q(r: dict) -> Optional[dict]:
     return q
 
 
+def off_hours(q: dict, now: Optional[dt.datetime] = None) -> Optional[dict]:
+    """Seans dışındaki son fiyat, son kapanışa göre değişimiyle: {px, chg, pct, ts, k: pre | post}. Yalnız ABD kâğıtlarında vardır; seans açıkken, fiyat
+    kapanıştan eskiyse ve dört günden uzun süre yenilenmediyse yoktur."""
+    e, now = (q.get("extra") or {}).get("ext") or {}, now or cal.now()
+    if q.get("kind") not in inst.FOREIGN or not e.get("px") or not q.get("px") or (e.get("ts") or 0) <= (q.get("ts") or 0) or not 0 <= now.timestamp() - e["ts"] + 120 < 4 * 86400:
+        return None
+    b = borsa.of(inst.get(q["sym"]))
+    if b is None or b.id not in borsa.UZUN:
+        return None
+    t = borsa.local(b, tr.an(e["ts"], borsa.UTC))
+    ss = borsa.sessions(b, t.date())
+    if not ss or borsa.state(b, now)[0] == borsa.ACIK and e.get("type") != "POST_MKT":          # yarım günde takvim seansı açık sanır; kaynak "kapanış sonrası" diyorsa kapanmıştır
+        return None
+    return {"px": e["px"], "chg": e["px"] - q["px"], "pct": (e["px"] / q["px"] - 1) * 100, "ts": e["ts"], "k": borsa.ONCESI if t < ss[0][0] else borsa.SONRASI}
+
+
 def _pack(r: dict, px, prev, **kw) -> dict:
     out = {"sym": r["sym"], "code": r["code"], "name": r["name"], "kind": r["kind"], "ccy": r["ccy"], "dec": inst.decimals(r), "px": px, "prev": prev, "chg": None, "pct": None}
     out.update({k: kw.get(k) for k in ("o", "h", "l", "vol", "val", "bid", "ask", "ts", "d", "status", "src", "delay", "note")})

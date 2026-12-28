@@ -1,0 +1,12 @@
+{
+"Seans öncesi": "Pre-market",
+"Kapanış sonrası": "After hours",
+"Saatler": "Hours",
+"Seans dışı dahil": "Extended",
+"Yalnız seans": "Regular only",
+"{0}, son kapanışa göre · {1}": "{0}, compared with the last close · {1}",
+"; gölgeli bölüm seans dışıdır": "; the shaded part is outside regular hours",
+"seans öncesi ve kapanış sonrasıyla": "with pre-market and after hours",
+"Yalnız ABD hisse ve fonlarında: seans öncesini ve kapanış sonrasını gösterir ya da gizler. O saatlerde işlem azdır, fiyat küçük işlemlerle oynar; kaynak hacim vermez.": "US stocks and funds only: shows or hides pre-market and after-hours trading. Few trades happen then, so small orders move the price; the source gives no volume.",
+"Eksen kendi saatinledir; imlecin yanında oranın saati de yazar. Tokyo, Hong Kong ve Çin borsaları öğle arası verir, grafik orada boş kalır. ABD hisse ve fonlarında seans öncesi (New York saatiyle 4.00–9.30) ve kapanış sonrası (16.00–20.00) işlemler de çizilir, zemini gölgelidir.": "The axis is in your own time; the exchange's local time is shown next to the cursor as well. The exchanges in Tokyo, Hong Kong and China break for lunch, and the chart is empty during the break. For US stocks and funds, pre-market (4:00–9:30 New York time) and after-hours (16:00–20:00) trades are drawn too, on a shaded background."
+}
