@@ -57,6 +57,15 @@ def olc(ad: str) -> None:
     print("\n" + json.dumps(out, ensure_ascii=False))
 
 
+def zincir(xs) -> float:
+    """Birbirinin ardından gelen beklemelerin en uzun toplamı. xs: [(başı, sonu, izin verilen süre)]. Aynı anda beklenenler toplanmaz: yüklü makinede
+    yirmi iş parçacığının geç geç başlaması ekranın beklemesi değildir."""
+    son = []
+    for a, b, sn in sorted(xs, key=lambda x: x[1]):
+        son.append((b, sn + max((y for z, y in son if z <= a + 0.01), default=0.0)))
+    return max((y for _, y in son), default=0.0)
+
+
 def beklet() -> None:
     """Kaynaklar 30 saniye susar; her ekranın susan kaynak başında geçirdiği süre. Hesap süresi sayılmaz, sonuç makinenin yüküne bağlı olmasın."""
     from tests import ornek
@@ -85,12 +94,13 @@ def beklet() -> None:
     asil = req.run
 
     def olcen(key, *a, **k):
-        t = time.monotonic()
+        t, r = time.monotonic(), req._req.get()
         try:
             return asil(key, *a, **k)
         except errors.Slow:
             if "arka " + key in susan:
-                ara.setdefault(id(req._req.get()), []).append((t, time.monotonic()))
+                izin = k.get("wait", a[1] if len(a) > 1 else 0.0)
+                ara.setdefault(id(r), []).append((t, time.monotonic(), izin if r is None else min(izin, max(0.0, r.until - t))))
             raise
     req.run = olcen
 
@@ -98,9 +108,7 @@ def beklet() -> None:
         f = fn.REG[kod]
         with req.screen() as q:
             r = fn.run(kod, {"s": "EQ:THYAO" if "EQ" in (f.kinds or ()) else ""})
-            sn, son = 0.0, 0.0
-            for a, b in sorted(ara.pop(id(q), [])):          # aynı anda beklenenler bir kez sayılır
-                sn, son = sn + max(0.0, b - max(a, son)), max(son, b)
+            sn = zincir(ara.pop(id(q), []))
         return kod, round(sn, 1), (r.get("error") or {}).get("msg") or ""
     with ThreadPoolExecutor(12) as ex:
         out = list(ex.map(bir, sorted(fn.REG)))
@@ -150,6 +158,13 @@ class Kesinti(unittest.TestCase):
         """Boş kalan sayının nedeni ekranda görünür."""
         self.assertIn("TLREF", self.r["tlref"]["COMP|EQ:GARAN|"][1])
         self.assertNotIn("okunamayan", self.r["tam"]["COMP|EQ:GARAN|"][1])
+
+    def test_zincir(self):
+        yan = [(i * 0.13, i * 0.13 + 5.1, 5.0) for i in range(23)]                      # 23 kaynak yan yana, sonuncusu üç saniye geç başlamış
+        self.assertEqual(zincir(yan), 5.0)
+        self.assertEqual(zincir(yan + [(8.0, 10.6, 2.5)]), 7.5)                          # ardından gelen gerçek bekleme sayılır
+        self.assertEqual(zincir([(0, 5, 5.0), (0, 2.5, 2.5), (2.5, 5, 2.5), (5, 7.5, 2.5)]), 7.5)
+        self.assertEqual(zincir([]), 0.0)
 
     def test_kaynak_yanit_vermezse(self):
         r = self.r["beklet"]
