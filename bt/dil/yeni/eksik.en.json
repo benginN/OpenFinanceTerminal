@@ -1072,5 +1072,8 @@
 "dividend stocks": "dividend stocks",
 "SEC'in teslim edilemeyen paylar dosyasında gün bulunamadı.": "No days were found in the SEC fails-to-deliver file.",
 "F/S": "P/S",
-"Dolar ve dünya": "Dollar and world"
+"Dolar ve dünya": "Dollar and world",
+"SEC için e-posta adresin": "Your email for SEC filings",
+"isteğe bağlı": "optional",
+"ABD'nin sermaye piyasası kurumu, belgelerini okuyan programlardan bir iletişim adresi ister ve vermeyeni geri çevirebilir. Adresin bu bilgisayarda durur, yalnız sec.gov'a gider.": "The US regulator asks programs that read its filings for a contact address and may refuse those without one. Your address stays on this computer and is sent only to sec.gov."
 }

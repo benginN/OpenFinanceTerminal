@@ -52,15 +52,18 @@ export function secim(el, D, { bitti } = {}) {
       h('details', { open: acikListe, ontoggle: e => { acikListe = e.target.open; } }, h('summary', null, tt('Bütün kaynakları tek tek seç')), bol(tt('Resmî ve açık'), acik), bol(tt('Kısıtlı: koşulunu okuyup kendin aç'), kisitli))].filter(Boolean));
     if (odak) govde.querySelector(`[data-k="${odak}"]`)?.focus({ preventScroll: true });
   }
+  // SEC adresini bildirmeyen programı zaman zaman geri çevirir; boş bırakılabilir, ABD ekranı reddedilince yeniden sorar
+  const posta = D.sec ? h('input', { class: 'in', type: 'email', placeholder: 'name@example.com', autocomplete: 'email', 'data-k': 'sec_ad', 'aria-label': tt('SEC için e-posta adresin') }) : null;
   const go = h('button', { class: 'bt go', type: 'button', onclick: async () => {
     go.disabled = true; hata.hidden = true;
-    try { await act('kaynaksec', { kapat: [...off] }); if (!D.yeni) toast(tt('Seçimin saklandı; veriler inmeye başlıyor.'), 'good'); bitti?.(); } catch (e) { hata.textContent = tell(e); hata.hidden = false; go.disabled = false; }
+    try { await act('kaynaksec', { kapat: [...off], ...(posta?.value.trim() ? { sec_ad: posta.value.trim() } : {}) }); if (!D.yeni) toast(tt('Seçimin saklandı; veriler inmeye başlıyor.'), 'good'); bitti?.(); } catch (e) { hata.textContent = tell(e); hata.hidden = false; go.disabled = false; }
   } }, tt('Başla'));
   el.classList.add('kyk'); el.setAttribute('role', 'region'); el.setAttribute('aria-label', tt('Veriler nereden gelsin?'));
   clear(el).append(h('b', { class: 'kyb' }, tt('Veriler nereden gelsin?')),
     h('p', null, D.yeni ? tt('Program veri dağıtmaz: seçtiğin sitelere senin bilgisayarın bağlanır ve inen veri yalnız sende kalır. “Başla” diyene kadar hiçbir istek gitmez.')
       : tt('Kaynakların koşulları ya da bu metin değişti. Eski seçimin sürüyor; bir kez daha bakıp onayla.')),
-    govde, hata, h('div', { class: 'kyd' }, go),
-    h('p', { class: 'mute' }, tt('Seçimini sonra `AYAR veri kaynakları` ekranından değiştirebilirsin. Veriler gecikmeli ya da hatalı olabilir; hiçbir şey yatırım tavsiyesi değildir.').split('`').map((x, i) => i % 2 ? h('code', null, x) : x)));
+    govde, posta ? h('div', { class: 'kyt' }, h('label', null, h('b', null, tt('SEC için e-posta adresin')), h('span', { class: 'mute' }, tt('isteğe bağlı')), posta), h('p', null, tt('ABD\'nin sermaye piyasası kurumu, belgelerini okuyan programlardan bir iletişim adresi ister ve vermeyeni geri çevirebilir. Adresin bu bilgisayarda durur, yalnız sec.gov\'a gider.'))) : null,
+    hata, h('div', { class: 'kyd' }, go),
+    h('p', { class: 'mute' }, tt('Seçimini sonra `AYAR veri kaynakları` ekranından değiştirebilirsin. Veriler gecikmeli ya da hatalı olabilir; hiçbir şey yatırım tavsiyesi değildir.').split('`').map((x, i) => i % 2 ? h('code', null, x.replace(/^AYAR(?= )/, window.bt?.fns.get('AYAR')?.kod || 'AYAR')) : x)));
   ciz();
 }

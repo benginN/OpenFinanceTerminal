@@ -7,6 +7,7 @@ Her ölçüm kendi sürecinde ve kendi geçici klasöründe yürür: python3 -m 
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -142,7 +143,8 @@ class Kesinti(unittest.TestCase):
             with self.subTest(kaynak=ad):
                 self.assertGreater(len(self.r[ad]), 200)
                 olagan = lambda k: k in ekran.split() or k.split("|")[0] in ekran.split() or k.split("|")[1].split(":")[0] in tur.split()
-                kotu = [f"{k}: {x[1]} {x[2]}" for k, x in self.r[ad].items() if x[0] == "hata" or x[0] and not tam[k][0] and not olagan(k)]
+                kotu = [f"{k}: {x[1]} {x[2]}" for k, x in self.r[ad].items() if x[0] == "hata" or x[0] and not tam[k][0] and not olagan(k)
+                        and not re.search(r"hazırlanıyor, %\d", x[1])]                       # yavaş makinede süren hesap kapalı ekran değildir
                 self.assertEqual(kotu, [], f"{ad} kaynağı yokken kapanan ekranlar")
 
     def test_eksik_veri_ekranda_yazar(self):

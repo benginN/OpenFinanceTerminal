@@ -73,6 +73,17 @@ class Ulke(Temel):
 
 
 class Kart(Temel):
+    def test_ilk_ekran_secimle_acilir(self):
+        """Hiç veri yokken ABD ana ekranı “liste inmedi” demez, kaynak seçimini gösterir; seçilince neyin beklendiğini yazar."""
+        settings.set("kaynak_onay", kaynak.BEKLIYOR)
+        self.assertEqual([b.get("mod") for b in fn.run("TOP", {})["blocks"]], ["kaynaksec"])
+        fn.ACTIONS["kaynaksec"]({"kapat": [], "sec_ad": "biri@ornek.com"})
+        self.addCleanup(settings.set, "sec_ad", "")
+        self.assertEqual(settings.get("sec_ad"), "biri@ornek.com")
+        out = fn.run("TOP", {})
+        self.assertNotIn("error", out)
+        self.assertIn("inmedi", out["blocks"][0]["text"])
+
     def test_kaynak_secimi_bir_kez(self):
         """Yeni kurulumda ana ekranın başında yalnız kaynak seçimi durur; seçilince başka bir davet gelmez."""
         settings.set("kaynak_onay", kaynak.BEKLIYOR)

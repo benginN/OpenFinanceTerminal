@@ -23,13 +23,18 @@ def kapi(e: Exception, ne: str) -> List[dict]:
             U.form("sec_ad", [{"id": "ad", "label": "E-posta adresin", "w": 240}], "Kaydet ve yeniden dene")]
 
 
-@action("sec_ad")
-def yaz(b):
-    a = str(b.get("ad") or "").strip()
+def adres(a: str) -> None:
+    """Adresi saklar ve SEC'e hemen yeniden sorulmasını sağlar."""
     try:
         settings.set("sec_ad", a)
     except ValueError:
         raise UserError("Bu bir e-posta adresine benzemiyor", hint="ornek@ornek.com biçiminde yaz.")
     sec.serbest()
     bus.publish("user", {"action": "settings"})
+
+
+@action("sec_ad")
+def yaz(b):
+    a = str(b.get("ad") or "").strip()
+    adres(a)
     return {"msg": "Adresin saklandı; SEC'e yeniden soruluyor" if a else "Adresin silindi"}

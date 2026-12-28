@@ -98,7 +98,12 @@ def top(c):
     """Üst kutuların sembolleri ve hangi bölümlerin görüneceği AYAR ana ekran bölümünden seçilir."""
     b = pick(c, default=ev.ev().id)
     var = {k for k, _ in PARCA} - set(settings.get("top_hide"))
-    p, yorum = pazar(c, b=b) if b.id != "TR" else None, settings.get("yorum")
+    try:
+        p, yorum = pazar(c, b=b) if b.id != "TR" else None, settings.get("yorum")
+    except (NoData, FetchError) as e:
+        if b.id != ev.ev().id:
+            raise
+        return _ilk(c, b, e, var)
     out = [invite(), U.note("Terminal yenilendi: şirketler, portföyün ve piyasa için yeni ekranlar var. `YENI|Neler eklendiğini gör`") if settings.eski() and yenilik.yeni() else None, _bugun.blok(c, b, var, p) if yorum else None, _tiles(b) if "kutu" in var else None]
     haber = lambda **k: _news(c, **k) if "haber" in var else None
     takvim = lambda: _calendar(c) if "takvim" in var else None
@@ -129,6 +134,22 @@ def top(c):
     out.append(_yan((U.items("KAP: özel durum ve finansal raporlar", kap_items(ks), days=True) if "kap" in var else None, 1), (haber(), 1)))
     out.append(_yan((takvim(), 1), (_alt(own, dunya), 1)))
     return out if any(out[1:]) else U.note("Bu ekranın bütün bölümlerini gizledin. Geri getirmek için `AYAR ana ekran` yaz ya da sağ üstteki Kişiselleştir düğmesine bas.")
+
+
+def _ilk(c, b: borsa.Borsa, e: Exception, var: set) -> list:
+    """Kullanıcının borsası daha inmemişken: önce kaynak seçimi, seçildiyse neyin beklendiği ve gelmiş olan bölümler"""
+    from ..core import kaynak as kutuk
+    c.title = f"Piyasa özeti: {b.country}"
+    if kutuk.sor():
+        return [invite()]
+
+    def dene(f):
+        try:
+            return f()
+        except (NoData, FetchError):
+            return None
+    son = f"{e.message() if isinstance(e, FetchError) else e}. {getattr(e, 'hint', '') or ''}".strip()
+    return [invite() or U.note(son, "warn"), _yan((dene(lambda: _news(c)) if "haber" in var else None, 3), (dene(lambda: _calendar(c)) if "takvim" in var else None, 2))]
 
 
 def _harita(sn: Dict[str, dict]) -> dict:
@@ -180,9 +201,14 @@ def _news(c, n: int = 14) -> dict:
     return U.items("Haberler", [{"ts": x["ts"], "title": dil.Ham(x["t"]), "url": x["u"], "src": dil.Ham(" · ".join(a for a, _ in x["s"][:3]))} for x in K[:n]], empty="Son üç günde açık haber kaynaklarında yeni başlık yok", days=False)
 
 
-def _calendar(c) -> dict:
+def _calendar(c) -> Optional[dict]:
     from .makro import ONEM                        # makro ekranları bu dosyayı içe aktarabilir; döngü olmasın
-    rows = [{"ts": x["ts"], "c": x["yer"], "t": U.cell(x["ad"], x["oz"], cmd=x["cmd"] or None), "imp": U.cell(ONEM[x["onem"]][0], c=ONEM[x["onem"]][1]), "f": x["b"] or None, "p": x["p"] or None} for x in _bugun.olaylar(c)[:12]]
+    tr_, n = ev.ev().id == "TR", len(c.warns)
+    xs = [x for x in _bugun.olaylar(c) if tr_ or x["yer"] != "Türkiye"]          # Türkiye dışında ana ekran Türkiye'nin takvimiyle dolmasın
+    if not xs and not tr_:                                                      # dünya takvimi kendi isteğiyle kapalı: bölüm de uyarısı da görünmez
+        del c.warns[n:]
+        return None
+    rows = [{"ts": x["ts"], "c": x["yer"], "t": U.cell(x["ad"], x["oz"], cmd=x["cmd"] or None), "imp": U.cell(ONEM[x["onem"]][0], c=ONEM[x["onem"]][1]), "f": x["b"] or None, "p": x["p"] or None} for x in xs[:12]]
     return U.table("Yaklaşan veriler", [U.col("ts", "Saat", "dt", al="l"), U.col("c", "Ülke", nm=True), U.col("t", "Veri", "str", w="wide"), U.col("imp", "Önem", nm=True), U.col("f", "Beklenti", "str", al="r"), U.col("p", "Önceki", "str", al="r", nm=True)], rows, search=False, csv=False, nosort=True, cmd="ECO", empty="Önümüzdeki iki haftada önemli veri yok")
 
 

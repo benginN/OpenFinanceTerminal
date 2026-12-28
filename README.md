@@ -67,6 +67,8 @@ To turn them on, tick **“US and world stock prices”** on the first screen, o
 | Türkiye | End-of-day prices, indices and filings come from the exchange and KAP either way | The same. Financial statements need İş Yatırım, a separate switch in the same list |
 | Macro, currencies, crypto | Yes | Mostly |
 
+**SEC filings** are free, but the SEC asks every program for a contact address and may refuse those without one. Type your email in the optional box on the first screen, or later under `SETTINGS`. It stays on your computer and is sent only to sec.gov.
+
 Prices are **end of day or delayed**, not real time. The first download takes time: minutes for the main screens, days for every exchange in the world. You can use the program meanwhile.
 
 ## Use

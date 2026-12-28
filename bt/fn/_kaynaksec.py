@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import List, Optional
 
-from ..core import bus, health, kaynak
+from ..core import bus, health, kaynak, settings
 from ..core.errors import UserError
 from ..core.jobs import scheduler
 from . import action
@@ -24,7 +24,7 @@ def kart() -> Optional[dict]:
     """Seçim yapılana kadar ana ekranın başında durur. Kaydı olan eski kullanıcıya sorulmaz."""
     if not kaynak.sor():
         return None
-    return U.custom("kaynaksec", {"kaynak": satirlar(), "yeni": kaynak.bekler(), "kapali": [k for k in kaynak.hepsi() if kaynak.kapali(k)]})
+    return U.custom("kaynaksec", {"kaynak": satirlar(), "yeni": kaynak.bekler(), "sec": not settings.get("sec_ad"), "kapali": [k for k in kaynak.hepsi() if kaynak.kapali(k)]})
 
 
 FIYAT = ("cnbc", "yahoo")              # ABD ve dünya hisselerinin fiyatı yalnız bu ikisinden gelir
@@ -42,7 +42,10 @@ def sec(b):
     """kapat: kapalı kalacak kaynakların kodları. Seçim saklanır, bekleyen işler hemen başlar."""
     if not isinstance(b.get("kapat"), list):
         raise UserError("Kaynak seçimi okunamadı")
-    ilk = kaynak.bekler()
+    ilk, ad = kaynak.bekler(), str(b.get("sec_ad") or "").strip()
+    if ad:
+        from ._sec import adres
+        adres(ad)
     kaynak.onayla([str(k) for k in b["kapat"]])
     bus.publish("user", {"action": "settings"})
     scheduler.wake.set()

@@ -56,6 +56,8 @@ Yeni kopya yalnız resmî ve açık kaynaklarla başlar: SEC, merkez bankaları,
 
 Açmak için ilk ekrandaki **“ABD ve dünya hisse fiyatları”** kutusunu işaretle ya da sonradan `AYAR veri kaynakları` yaz. Bilgisayarın o sitelere doğrudan bağlanır; koşullarını oku, uymak senin sorumluluğundadır. BIST mali tabloları için aynı listede İş Yatırım'ı ayrıca açman gerekir.
 
+**SEC belgeleri** ücretsizdir, ama kurum programlardan bir iletişim adresi ister ve vermeyeni geri çevirebilir. E-postanı ilk ekrandaki isteğe bağlı kutuya ya da sonradan `AYAR` ekranına yaz; bilgisayarında durur, yalnız sec.gov'a gider.
+
 Fiyatlar gerçek zamanlı değildir: **gün sonu ya da gecikmeli**. İlk indirme sürer: ana ekranlar dakikalar, dünyanın bütün borsaları günler. O sırada programı kullanabilirsin.
 
 ## Kullan
