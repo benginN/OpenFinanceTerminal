@@ -205,6 +205,41 @@ If the folder is synced by iCloud, Google Drive or OneDrive (the Desktop often i
 
 **Updating:** download the new version and copy your old `data` folder into it, or run `git pull`.
 
+## FAQ
+
+**How does the terminal store my data?**
+Only on your own computer, in the `data` folder: one file for your portfolio, trades, notes and settings, another for downloaded market data. There is no server behind the program, so nobody else, including its author, can see your data. In the online demo you can't save a portfolio; only display settings are remembered, in your own browser.
+
+**Why are the companies in the demo invented? Couldn't you download real data once and show that?**
+Not the stock prices. The problem is publishing them, not how often they are refreshed: most price sources don't allow their data to be republished, so even one old copy would break their terms. Some official data, such as SEC filings, may be republished, but real companies next to invented prices would be misleading. The installed program downloads real data straight to your computer.
+
+**Is it really free?**
+Yes. No subscription, account, ads or paid version, and the source code is open. If you like it, you can [buy me a coffee](https://ko-fi.com/bengin).
+
+**Do I need to know programming?**
+No. Download, unzip, double-click: [Start in three steps](#start-in-three-steps).
+
+**Why are the stock screens empty?**
+Stock prices are off in a new copy. [Turning on stock prices](#turning-on-stock-prices) explains why and how to turn them on. The first download then takes a few minutes.
+
+**Are the prices real time?**
+No, they are end of day or delayed. Don't use them for fast trading.
+
+**Can I buy and sell with it?**
+No. It has no broker connection. You can record your own trades to follow your portfolio.
+
+**Does it use AI? Are the “What if” results predictions?**
+No AI service is called, and no language model produces the numbers. “What if” measures how assets moved with rates, the dollar, oil, gold and stocks since 2012 and shows a likely range. Past relationships can change, so it is not a forecast. If you want, you can connect your own AI program on the `API` screen; it can't see your portfolio unless you allow it.
+
+**Can I use it on my phone?**
+The demo works in a phone browser. The program itself needs a computer; start it with `--lan` and devices on your home network can open it with a key.
+
+**Will updating delete my portfolio?**
+Not if you keep the `data` folder: see [Where your data lives](#where-your-data-lives).
+
+**Can I use the code in my own project?**
+Yes, under the [AGPL-3.0](#license). The license covers the code, not the data you download with it.
+
 ## If something looks wrong
 
 1. Type `STATUS`. Anything not green comes with a reason and what to do.

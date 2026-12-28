@@ -194,6 +194,41 @@ Klasör iCloud, Google Drive ya da OneDrive ile eşitleniyorsa (masaüstü çoğ
 
 **Güncelleme:** yeni sürümü indir, eski `data` klasörünü içine kopyala; ya da `git pull`.
 
+## Sık sorulan sorular
+
+**Terminal verilerimi nasıl saklıyor?**
+Yalnız kendi bilgisayarında, `data` klasöründe: bir dosyada portföyün, işlemlerin, notların ve ayarların, ötekinde inen piyasa verisi durur. Programın arkasında bir sunucu yoktur; yazarı dahil hiç kimse verilerini göremez. Çevrimiçi denemede portföy kaydedilmez, yalnız görünüm ayarları kendi tarayıcında hatırlanır.
+
+**Denemedeki şirketler neden uydurma? Gerçek veri bir kez indirilip gösterilemez mi?**
+Hisse fiyatları için hayır. Sorun ne sıklıkta yenilendiği değil, yayımlanması: fiyat kaynaklarının çoğu verisinin yeniden yayımlanmasına izin vermiyor, tek bir eski kopya bile koşullarına aykırı olur. SEC belgeleri gibi bazı resmî veriler yayımlanabilir, ama gerçek şirketin yanında uydurma fiyat yanıltıcı olurdu. Kurulan program gerçek veriyi doğrudan bilgisayarına indirir.
+
+**Gerçekten ücretsiz mi?**
+Evet. Abonelik, hesap, reklam ya da ücretli sürüm yok; kaynak kodu açık. Beğenirsen [bir kahve ısmarlayabilirsin](https://ko-fi.com/bengin).
+
+**Programlama bilmem gerekiyor mu?**
+Hayır. İndir, aç, çift tıkla: [Üç adımda başla](#üç-adımda-başla).
+
+**Hisse ekranları neden boş?**
+Yeni kopyada ABD ve dünya hisse fiyatları kapalıdır. Nedeni ve nasıl açılacağı: [Hisse fiyatlarını aç](#hisse-fiyatlarını-aç). İlk indirme birkaç dakika sürer.
+
+**Fiyatlar gerçek zamanlı mı?**
+Hayır, gün sonu ya da gecikmeli. Hızlı alım satım için kullanma.
+
+**Buradan alım satım yapabilir miyim?**
+Hayır, aracı kurum bağlantısı yok. Portföyünü izlemek için işlemlerini kaydedebilirsin.
+
+**Yapay zekâ kullanıyor mu? “Ne olur” sonuçları tahmin mi?**
+Hiçbir yapay zekâ servisi çağrılmaz, sayıları bir dil modeli üretmez. “Ne olur”, varlıkların 2012'den beri faiz, dolar, petrol, altın ve borsayla nasıl oynadığını ölçer ve olası aralığı gösterir. Geçmişteki ilişki değişebilir, yani bu bir öngörü değildir. İstersen `API` ekranından kendi yapay zekâ programını bağlayabilirsin; izin vermedikçe portföyünü göremez.
+
+**Telefonda kullanabilir miyim?**
+Deneme telefon tarayıcısında açılır. Programın kendisi bilgisayar ister; `--lan` ile başlatırsan ev ağındaki cihazlar bir anahtarla bağlanır.
+
+**Güncelleyince portföyüm silinir mi?**
+`data` klasörünü korursan hayır: [Veri nerede](#veri-nerede).
+
+**Kodu kendi projemde kullanabilir miyim?**
+Evet, [AGPL-3.0](#lisans) koşullarıyla. Lisans kodu kapsar, programla indirdiğin veriyi değil.
+
 ## Bir şey yanlış görünürse
 
 1. `DURUM` yaz. Yeşil olmayan her şeyin yanında nedeni ve ne yapılacağı yazar.
