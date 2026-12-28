@@ -54,6 +54,13 @@ def _sabit(an: str) -> None:
         saat(an)
 
 
+def _gezgin(an: str) -> None:
+    """Gezinin her çalışan süreci: hesap yavaş makinede de bitene kadar beklenir. Ayar burada verilir; yeni süreç ana süreçtekini görmez."""
+    _sabit(an)
+    from bt.fn import strateji
+    strateji.SABIR = 60
+
+
 # --- üretim --------------------------------------------------------------------------------------------------------
 def _yol(r: random.Random, n: int, p0: float, yillik: float, oynaklik: float, piyasa: List[float] = None, beta: float = 1.0) -> List[float]:
     """Günlük kapanışlar: ortak piyasa hareketi + kendi hareketi."""
@@ -601,9 +608,8 @@ def main(a: List[str]) -> int:
         from bt.server.main import main as calistir
         return calistir(["--no-browser", "--offline"] + a[2:])
     from functools import partial
-    from bt.fn import _gez, strateji
-    strateji.SABIR = 60
-    return 1 if _gez.scan([x.upper() for x in a[2:] if not x.startswith("-")] or None, deep="--sig" not in a, full="--tam" in a, start=partial(_sabit, an)) else 0
+    from bt.fn import _gez
+    return 1 if _gez.scan([x.upper() for x in a[2:] if not x.startswith("-")] or None, deep="--sig" not in a, full="--tam" in a, start=partial(_gezgin, an)) else 0
 
 
 if __name__ == "__main__":

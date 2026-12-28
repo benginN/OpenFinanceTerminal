@@ -7,7 +7,6 @@ Her ölçüm kendi sürecinde ve kendi geçici klasöründe yürür: python3 -m 
 """
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
