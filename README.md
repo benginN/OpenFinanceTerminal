@@ -237,7 +237,7 @@ python3 -m bt [--port 8787] [--no-browser] [--offline] [--no-jobs] [--lan] [--ve
 Issues, translations and new sources are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) · [translate it into your language](docs/translating.md) · [SECURITY.md](SECURITY.md). Source comments and [architecture notes](docs/mimari.md) are in Turkish.
 
 ```
-python3 -m unittest        # no network, your real data is not touched
+python3 -m tests.hepsi     # no network, your real data is not touched
 ```
 
 Most of the code was written with an AI assistant (Claude), directed and checked by a person. If you find a wrong number, please report it.

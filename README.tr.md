@@ -226,7 +226,7 @@ python3 -m bt [--port 8787] [--no-browser] [--offline] [--no-jobs] [--lan] [--ve
 [CONTRIBUTING.md](CONTRIBUTING.md) · [kendi diline çevir](docs/translating.md) · [SECURITY.md](SECURITY.md) · [mimari](docs/mimari.md)
 
 ```
-python3 -m unittest        # internete çıkmaz, gerçek verine dokunmaz
+python3 -m tests.hepsi     # internete çıkmaz, gerçek verine dokunmaz
 ```
 
 Kodun çoğu bir yapay zekâ yardımcısıyla (Claude) yazıldı; bir insan yönlendirdi ve denetledi. Yanlış bir sayı bulursan lütfen bildir.

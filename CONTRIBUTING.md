@@ -30,7 +30,7 @@ BT_DATA_DIR=/tmp/bt-test-sample python3 -m tests.ornek sun 2026-12-24T19:30 --po
 ## Tests
 
 ```
-python3 -m unittest                       # all of them
+python3 -m tests.hepsi                    # all of them, about a minute
 python3 -m unittest tests.test_kaynak     # only one
 python3 -m tests.baslatici                # the launcher itself: starts the program, asks it a question, stops it
 python3 -m tests.goruntu                  # takes the README pictures again from the sample market

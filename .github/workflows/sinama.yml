@@ -23,6 +23,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.9", "3.x"]
+        exclude:                                  # yeni Ubuntu'da Python 3.9 yok; onu eskisi sınar
+          - {os: ubuntu-latest, python: "3.9"}
+        include:
+          - {os: ubuntu-22.04, python: "3.9"}
     defaults:
       run:
         shell: bash
@@ -47,11 +51,7 @@ jobs:
       # test_arayuz Chrome ister, yerelde çalıştırılır; test_ekranlar aşağıda
       - name: Birim testleri
         run: |
-          for f in tests/test_*.py; do
-            case "$f" in *test_arayuz.py|*test_ekranlar.py) continue;; esac
-            set -- "$@" "tests.$(basename "$f" .py)"
-          done
-          "$PY" -W ignore -m unittest "$@"
+          "$PY" -W ignore -m tests.hepsi
 
       # uydurma piyasayla her ekran, her seçeneğiyle; beş ayrı gün ve saatte, bir de boş depoyla
       - name: Bütün ekranlar

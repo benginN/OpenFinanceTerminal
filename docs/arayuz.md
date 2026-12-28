@@ -140,7 +140,7 @@ Kullanıcının seçtiği her şey `user.db` içinde durur, tarayıcıda değil;
 
 ```
 python3 -m bt --denetle              # her ekranı, her düğmesiyle, eldeki veriyle dener
-python3 -m unittest                  # hesaplar, kesinti ve tarayıcı testleri
+python3 -m tests.hepsi               # hesaplar, kesinti ve tarayıcı testleri
 ```
 
 `--denetle` çöken ekranı, "NaN" yazan sayıyı, boyu tutmayan seriyi, hiçbir yere gitmeyen bağlantıyı ve yardımda önerilip açılmayan komutu bulur. Görünümü ise bakmadan geçme: geniş ekranda (1500), telefonda (390) ve yazdırma görünümünde aç.
