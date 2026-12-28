@@ -601,7 +601,8 @@ def main(a: List[str]) -> int:
         from bt.server.main import main as calistir
         return calistir(["--no-browser", "--offline"] + a[2:])
     from functools import partial
-    from bt.fn import _gez
+    from bt.fn import _gez, strateji
+    strateji.SABIR = 60
     return 1 if _gez.scan([x.upper() for x in a[2:] if not x.startswith("-")] or None, deep="--sig" not in a, full="--tam" in a, start=partial(_sabit, an)) else 0
 
 

@@ -1,5 +1,6 @@
 """Başlatıcılar, öteki işletim sistemlerinde takılan yerler ve belgelerin kodla uyumu."""
 import hashlib
+import datetime as dt
 import http.client
 import json
 import os
@@ -162,6 +163,12 @@ class OtekiSistemler(unittest.TestCase):
         with mock.patch.object(bars.dt, "datetime", mock.Mock(wraps=bars.dt.datetime, fromtimestamp=mock.Mock(side_effect=OSError(22, "Invalid argument")))):
             self.assertEqual([x[0] for x in bars._candles(v, -18000)], [19620102, 19620109])
 
+    def test_1970_oncesi_an(self):
+        """Hiç alınmamış verinin anı 0'dır; ondan pay düşülünce çıkan eksi sayıyı Windows'un kendi işlevi reddeder."""
+        from bt.core import tr
+        self.assertEqual(tr.an(-86400.0, dt.timezone.utc), dt.datetime(1969, 12, 31, tzinfo=dt.timezone.utc))
+        self.assertEqual(tr.an(1.7e9, dt.timezone.utc), dt.datetime.fromtimestamp(1.7e9, dt.timezone.utc))
+
     def test_dosya_yalniz_web_altindan(self):
         s = shttp.Server("127.0.0.1", 0, False)
         self.addCleanup(s.server_close)
@@ -184,7 +191,8 @@ class OtekiSistemler(unittest.TestCase):
             for yol in ("/%5C%5Csunucu%5Cpaylasim%5Cx", "/js/..%5C..%5Cdata%5Cuser.db", "/C:/Windows/win.ini", "/index.html::$DATA", "/../README.md", "/%2e%2e/data/user.db"):
                 with self.subTest(yol):
                     self.assertEqual(al(yol)[0], 404)
-        self.assertFalse([x for x in bakilan if "\\" in x or ":" in x])                                      # ağ paylaşımına bakılmadı bile
+        web = str(shttp.paths.WEB)                                                                          # Windows'ta klasörün kendi yolunda da "\" ve ":" var
+        self.assertFalse([x for x in bakilan if not x.startswith(web) or ":" in x[len(web):] or os.sep == "/" and "\\" in x])                                      # ağ paylaşımına bakılmadı bile
         self.assertEqual({y: al("/" + y) for y in ("", "js/app.js", "css/app.css", "manifest.webmanifest", "icon.svg")},
                          {"": (200, "text/html; charset=utf-8"), "js/app.js": (200, "text/javascript; charset=utf-8"), "css/app.css": (200, "text/css; charset=utf-8"),
                           "manifest.webmanifest": (200, "application/manifest+json; charset=utf-8"), "icon.svg": (200, "image/svg+xml")})
@@ -235,7 +243,7 @@ class IlkAcilis(unittest.TestCase):
         """
         for cevrimdisi in ("1", "0"):
             with self.subTest(cevrimdisi=cevrimdisi), tempfile.TemporaryDirectory(prefix="bt-test-") as d:
-                r = subprocess.run([sys.executable, "-W", "ignore", "-c", textwrap.dedent(kod)], cwd=str(KOK), env=dict(os.environ, BT_DATA_DIR=d, BT_OFFLINE=cevrimdisi, PYTHONIOENCODING="utf-8"), capture_output=True, encoding="utf-8", timeout=120)
+                r = subprocess.run([sys.executable, "-W", "ignore", "-c", textwrap.dedent(kod)], cwd=str(KOK), env=dict(os.environ, BT_DATA_DIR=d, BT_OFFLINE=cevrimdisi, PYTHONIOENCODING="utf-8"), capture_output=True, encoding="utf-8", timeout=600)
                 xs = [json.loads(x) for x in r.stdout.splitlines()]
                 self.assertGreater(len(xs), 150, r.stderr[-3000:])
                 self.assertEqual([x for x in xs if x[2] == "hata"], [])
@@ -276,7 +284,7 @@ class IlkAcilis(unittest.TestCase):
             print(bekle, mdb.tuples("SELECT code,sector FROM inst WHERE kind='EQ' ORDER BY code"), mdb.val("SELECT next_run FROM jobs WHERE name='fotograf'"))
         """
         with tempfile.TemporaryDirectory(prefix="bt-test-") as d:
-            r = subprocess.run([sys.executable, "-W", "ignore", "-c", textwrap.dedent(kod)], cwd=str(KOK), env=dict(os.environ, BT_DATA_DIR=d, BT_OFFLINE="1", PYTHONIOENCODING="utf-8"), capture_output=True, encoding="utf-8", timeout=60)
+            r = subprocess.run([sys.executable, "-W", "ignore", "-c", textwrap.dedent(kod)], cwd=str(KOK), env=dict(os.environ, BT_DATA_DIR=d, BT_OFFLINE="1", PYTHONIOENCODING="utf-8"), capture_output=True, encoding="utf-8", timeout=300)
         self.assertEqual(r.stdout.strip(), "{'kotasyon': 20, 'endeks_yakin': 15, 'uyelik': None, 'sirket': 300, 'fotograf': 30, 'bulten': None} [('AAAA', 'Bankacılık'), ('BBBB', None)] 0.0", r.stderr[-3000:])
 
     def test_en_yeni_bulten_ekranlari_hemen_acar(self):

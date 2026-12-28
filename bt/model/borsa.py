@@ -181,7 +181,7 @@ def local(b: Borsa, t: Optional[dt.datetime] = None) -> dt.datetime:
 
 def day_of(b: Borsa, ts: float) -> int:
     """Unix anının borsadaki günü."""
-    return tr.ymd(local(b, dt.datetime.fromtimestamp(ts, UTC)))
+    return tr.ymd(local(b, tr.an(ts, UTC)))
 
 
 def sessions(b: Borsa, d: dt.date) -> List[Tuple[dt.datetime, dt.datetime]]:

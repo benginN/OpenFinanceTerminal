@@ -12,7 +12,7 @@ from bisect import bisect_right
 from functools import lru_cache
 from typing import Any, Tuple, Union
 
-from . import settings
+from . import settings, tr
 
 An = Union[float, dt.datetime]
 Cizelge = Tuple[Tuple[int, int], ...]          # (bu andan başlayarak, UTC farkı sn)
@@ -60,7 +60,7 @@ def _borsa(id: str, yil: int) -> Cizelge:
         return SABIT
     from ..model import borsa                  # borsa core'u içe aktarır; döngü olmasın
     b = borsa.need(id)
-    f = lambda t: int(borsa.zone(b, dt.datetime.fromtimestamp(t, UTC)).utcoffset(None).total_seconds())          # type: ignore[union-attr]
+    f = lambda t: int(borsa.zone(b, tr.an(t, UTC)).utcoffset(None).total_seconds())          # type: ignore[union-attr]
     out, t, son = [(0, f(1420070400))], 1420070400, int(dt.datetime(yil + 3, 1, 1, tzinfo=UTC).timestamp())
     while b.dst and t < son:
         n = t + 14 * 86400
@@ -104,7 +104,7 @@ def fark(t: float) -> int:
 def yerel(t: An = 0) -> dt.datetime:
     """Anın kullanıcının saatindeki karşılığı; verilmezse şimdi."""
     s = t.timestamp() if isinstance(t, dt.datetime) else float(t or time.time())
-    return dt.datetime.fromtimestamp(s, dt.timezone(dt.timedelta(seconds=fark(s))))
+    return tr.an(s, dt.timezone(dt.timedelta(seconds=fark(s))))
 
 
 def hm(t: An = 0) -> str:

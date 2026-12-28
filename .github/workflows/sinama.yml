@@ -54,19 +54,21 @@ jobs:
           "$PY" -W ignore -m tests.hepsi
 
       # uydurma piyasayla her ekran, her seçeneğiyle; beş ayrı gün ve saatte, bir de boş depoyla
+      # biri başarısız olsa da sonrakiler çalışır: tek gönderide bütün sorunlar görünsün
       - name: Bütün ekranlar
+        if: ${{ !cancelled() }}
         run: |
           "$PY" -W ignore -m unittest tests.test_ekranlar
 
       # Python'u başlatıcı kendisi bulsun
       - name: Başlatıcı (Mac, Linux)
-        if: runner.os != 'Windows'
+        if: ${{ !cancelled() && runner.os != 'Windows' }}
         env:
           BT_DENEME: "1"
         run: sh start.sh
 
       - name: Başlatıcı (Windows)
-        if: runner.os == 'Windows'
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
         shell: cmd
         env:
           BT_DENEME: "1"
@@ -76,6 +78,7 @@ jobs:
 
       # boş veri klasörü, ağ kapalı: açılıyor, /api/ping yanıt veriyor, düzgün kapanıyor mu
       - name: Başlatıcıyla aç, sor, kapat
+        if: ${{ !cancelled() }}
         timeout-minutes: 5
         run: |
           "$PY" -W ignore -m tests.baslatici

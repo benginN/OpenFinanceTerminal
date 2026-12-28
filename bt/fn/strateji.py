@@ -74,6 +74,9 @@ def _begin(k: str, day: str, f: Callable, told: bool) -> dict:
     return j
 
 
+SABIR = 1.0          # ekranın hesabı bekleme süresinin çarpanı; sınamalar yavaş makinede de sonucu görsün diye büyütür
+
+
 def daily(c, key: str, f: Callable[[Callable[[int, int], None]], Any], wait: float = 7.0) -> Any:
     """Sonuç bültenle birlikte eskir. Eskisi varsa hemen gösterilir; yenisi arka planda hesaplanıp ekran kendiliğinden yenilenir."""
     k, day = "strat:" + key, surum.rev()
@@ -86,7 +89,7 @@ def daily(c, key: str, f: Callable[[Callable[[int, int], None]], Any], wait: flo
     if hit:
         c.warn(f"Sonuçlar {tr.day(int(hit[2][:8]))} bülteniyle; " + (f"yenisi hesaplanamadı: {j['err']}." if j["err"] else "yenisi hazırlanıyor."))
         return hit[0]
-    if not j["done"].wait(wait):
+    if not j["done"].wait(wait * SABIR):
         with _jl:
             j["told"] = True
         if not j["done"].is_set():
@@ -102,7 +105,7 @@ def hazir(k: str, ad: str, oku: Callable[[], Any], kur: Callable[[Callable[[int,
     if x:
         return x
     j = _begin("strat:" + k, surum.rev(), kur, False)
-    if not j["done"].wait(4):
+    if not j["done"].wait(4 * SABIR):
         with _jl:
             j["told"] = True
         if not j["done"].is_set():

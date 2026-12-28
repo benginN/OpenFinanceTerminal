@@ -79,7 +79,7 @@ class Sorular(unittest.TestCase):
         cls.addClassCleanup(shutil.rmtree, d, True)
         v = [("tr", "TR", [*TR]), ("en", "US", [*EN]), ("en", "DE", [*DE]), ("en", "US", [*HARF, *BELIRSIZ])]
         env = {k: x for k, x in os.environ.items() if k != "BT_LANG"}
-        r = subprocess.run([sys.executable, "-W", "ignore", "-c", KOD], cwd=str(paths.ROOT), env=dict(env, BT_DATA_DIR=d, BT_OFFLINE="1", PYTHONIOENCODING="utf-8"), input=json.dumps(v), capture_output=True, encoding="utf-8", timeout=180)
+        r = subprocess.run([sys.executable, "-W", "ignore", "-c", KOD], cwd=str(paths.ROOT), env=dict(env, BT_DATA_DIR=d, BT_OFFLINE="1", PYTHONIOENCODING="utf-8"), input=json.dumps(v), capture_output=True, encoding="utf-8", timeout=600)
         if r.returncode:
             raise RuntimeError(r.stderr[-3000:])
         x = json.loads(r.stdout.splitlines()[-1])

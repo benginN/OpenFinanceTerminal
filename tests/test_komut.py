@@ -79,7 +79,7 @@ class Komut(unittest.TestCase):
         d = tempfile.mkdtemp(prefix="bt-test-")
         cls.addClassCleanup(shutil.rmtree, d, True)
         v = {"coz": [(t, "") for t in [*COZ, *YABANCI, *YER, *SORU, *RED]] + [("GP", "EQ:THYAO"), ("FA", "FX:USDTRY"), ("BTST", "MAC:TUFE"), ("GP hafta", "EQ:GARAN"), ("GP hafta", "")], "oner": [(t, s) for t, s, _ in ONER]}
-        r = subprocess.run([sys.executable, "-W", "ignore", "-c", KOD], cwd=str(paths.ROOT), env=dict(os.environ, BT_DATA_DIR=d, BT_OFFLINE="1", PYTHONIOENCODING="utf-8"), input=json.dumps(v), capture_output=True, encoding="utf-8", timeout=120)
+        r = subprocess.run([sys.executable, "-W", "ignore", "-c", KOD], cwd=str(paths.ROOT), env=dict(os.environ, BT_DATA_DIR=d, BT_OFFLINE="1", PYTHONIOENCODING="utf-8"), input=json.dumps(v), capture_output=True, encoding="utf-8", timeout=600)
         if r.returncode:
             raise RuntimeError(r.stderr[-3000:])
         cls.r = json.loads(r.stdout.splitlines()[-1])

@@ -10,6 +10,7 @@ on_ ve oq önceki çeyrekte; top = zlib(JSON [[cik, adet], …]), en büyük 40 
 """
 from __future__ import annotations
 
+import contextlib
 import csv
 import datetime as dt
 import heapq
@@ -78,7 +79,7 @@ def topla(z: zipfile.ZipFile) -> Dict[str, Any]:
 def yaz(v: Dict[str, Any], cikti: Path, onceki: Path = Path()) -> Tuple[int, int]:
     eski: Dict[str, Tuple[int, float]] = {}
     if onceki.is_file():
-        with sqlite3.connect(f"file:{onceki}?mode=ro", uri=True) as o:
+        with contextlib.closing(sqlite3.connect(f"file:{onceki}?mode=ro", uri=True)) as o:          # kapanmayan dosyayı Windows değiştirtmez
             eski = {c: (n, q) for c, n, q in o.execute("SELECT c,n,q FROM h")}
     if cikti.exists():
         cikti.unlink()

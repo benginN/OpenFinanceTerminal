@@ -128,6 +128,14 @@ def utc(ts: float) -> dt.datetime:
     return dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc) + dt.timedelta(seconds=ts)
 
 
+_SIFIR = dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc)
+
+
+def an(t: float, tz: dt.tzinfo) -> dt.datetime:
+    """Zaman damgasından tarih. Windows'ta datetime.fromtimestamp 1970 öncesini kabul etmez; bu eder."""
+    return (_SIFIR + dt.timedelta(seconds=t)).astimezone(tz)
+
+
 def ymd(d) -> int:
     """date/datetime/'YYYY-MM-DD'/'DD.MM.YYYY'/'DD/MM/YYYY'/'YYYYMMDD' → 20261224"""
     if isinstance(d, int):

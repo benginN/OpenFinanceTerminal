@@ -201,7 +201,9 @@ class PiyasaDeposu(unittest.TestCase):
         k = [k for k in range(1, len(b) // boy) if b[k * boy] == 0x0A and int.from_bytes(b[k * boy + 3:k * boy + 5], "big") > 40][5]
         b[k * boy:(k + 1) * boy] = b"\xff" * boy
         d.path.write_bytes(bytes(b))
-        self.assertEqual(self.depo().recovered, "")                                        # düzgün kapanmış dosya denetlenmez, açılış beklemez
+        d2 = self.depo()
+        self.assertEqual(d2.recovered, "")                                        # düzgün kapanmış dosya denetlenmez, açılış beklemez
+        d2.close()                                                                         # Windows açık dosyayı sildirmez
         self.sil()
         d.path.write_bytes(bytes(b))
         paths.Path(str(d.path) + "-wal").write_bytes(b"\0" * 4096)

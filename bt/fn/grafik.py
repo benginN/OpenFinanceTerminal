@@ -287,7 +287,7 @@ def intraday(r: dict, days: int, step: int) -> Tuple[List[dict], str]:
         v = [x for x in cnbc.chart(src, "5D") if x["t"]]
     b = borsa.by_index(r["sym"])
     # kaynağın günü New York'undur; Asya'da seansı ikiye böler
-    day = lambda x: borsa.day_of(b, x["t"]) if b else tr.ymd(dt.datetime.fromtimestamp(x["t"] + 8 * 3600, dt.timezone.utc)) if r["grp"] == "Asya" else x["d"]
+    day = lambda x: borsa.day_of(b, x["t"]) if b else tr.ymd(tr.an(x["t"] + 8 * 3600, dt.timezone.utc)) if r["grp"] == "Asya" else x["d"]
     keep = set(sorted({day(x) for x in v})[-days:])     # "1D" bazen önceki günün sonunu da taşır
     return [{q: x[q] for q in ("t", "o", "h", "l", "c", "v")} for x in v if day(x) in keep], "CNBC"
 
@@ -393,7 +393,7 @@ def gip(c):
                 for y in x["s"]:
                     y["v"] = wide(y["v"])
         for t in d:
-            o = int(borsa.zone(b, dt.datetime.fromtimestamp(t, borsa.UTC)).utcoffset(None).total_seconds())
+            o = int(borsa.zone(b, tr.an(t, borsa.UTC)).utcoffset(None).total_seconds())
             if not tz or tz[-1][1] != o:
                 tz.append([t, o])
         c.sub = _saat(b, borsa.day_of(b, d[-1]))

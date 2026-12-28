@@ -64,7 +64,7 @@ class Ortam(NamedTuple):
 
 # --- söz -----------------------------------------------------------------------------------------------------------------
 def an(t: float) -> dt.datetime:
-    return dt.datetime.fromtimestamp(t, cal.TZ)
+    return tr.an(t, cal.TZ)
 
 
 def sure(s: float) -> str:
@@ -446,7 +446,7 @@ def _piyasa_arasi(ts: float, t: float) -> float:
     x, son = 0.0, min(t, ts + 14 * GUN)
     while ts < son:
         n = min(son, ts + SA)
-        d = dt.datetime.fromtimestamp(ts, dt.timezone.utc)
+        d = tr.an(ts, dt.timezone.utc)
         g = d.weekday() * 24 + d.hour
         x += 0 if 4 * 24 + 22 <= g < 6 * 24 + 22 else n - ts
         ts = n
