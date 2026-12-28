@@ -54,6 +54,19 @@ python3 -m bt
 ```
 </details>
 
+<details>
+<summary><b>I want it on my home server, with Docker</b></summary>
+
+```
+git clone https://github.com/benginN/OpenFinanceTerminal.git
+cd OpenFinanceTerminal
+docker compose up -d
+docker compose logs
+```
+
+Open `http://your-server:8787` with the server's IP address and enter the access key shown in the log. Names, HTTPS, updates and backups: [Docker guide](docs/docker.md).
+</details>
+
 ## Turning on stock prices
 
 A new copy starts with official and open sources only: SEC filings, central banks, statistics offices, crypto, news headlines. **US and world stock prices are off**, because the sites they come from (Yahoo Finance, CNBC) restrict automated access in their terms.
@@ -233,6 +246,9 @@ No AI service is called, and no language model produces the numbers. â€œWhat ifâ
 
 **Can I use it on my phone?**
 The demo works in a phone browser. The program itself needs a computer; start it with `--lan` and devices on your home network can open it with a key.
+
+**Can I host it on my own server?**
+Yes, with Docker: see the [Docker guide](docs/docker.md). It always asks for an access key. One copy is for one person, because everyone with the key shares the same portfolio. Don't open it to the public: most price sources allow personal use only.
 
 **Will updating delete my portfolio?**
 Not if you keep the `data` folder: see [Where your data lives](#where-your-data-lives).

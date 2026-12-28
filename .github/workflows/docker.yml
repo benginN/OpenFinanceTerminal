@@ -39,6 +39,7 @@ jobs:
           ol() { [ "$1" = "$2" ] || { echo "HATA: $3: beklenen $1, gelen $2"; exit 1; }; echo "tamam: $3"; }
           ol 1000 "$(docker exec $C id -u)" "root değil"
           ol yok "$(docker exec $C sh -c '[ -e /app/data ] && echo var || echo yok')" "klasördeki veri kapta yok"
+          ol True "$(docker exec $C python -c "import ssl; print(ssl.create_default_context().cert_store_stats()['x509_ca'] > 50)")" "güvenli bağlantı sertifikaları var"
           ol 200 "$(kod $U/)" "giriş sayfası"
           ol 401 "$(kod $U/api/boot)" "anahtarsız veri yok"
           ol 401 "$(docker exec $C python -c "

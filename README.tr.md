@@ -50,6 +50,19 @@ python3 -m bt
 ```
 </details>
 
+<details>
+<summary><b>Ev sunucumda Docker ile çalıştıracağım</b></summary>
+
+```
+git clone https://github.com/benginN/OpenFinanceTerminal.git
+cd OpenFinanceTerminal
+docker compose up -d
+docker compose logs
+```
+
+Sunucunun IP adresiyle `http://sunucun:8787` sayfasını aç, günlükte yazan bağlantı anahtarını gir. Alan adı, HTTPS, güncelleme ve yedek: [Docker rehberi](docs/docker.md) (İngilizce).
+</details>
+
 ## Hisse fiyatlarını aç
 
 Yeni kopya yalnız resmî ve açık kaynaklarla başlar: SEC, merkez bankaları, istatistik kurumları, Borsa İstanbul, KAP, kripto, haber başlıkları. **ABD ve dünya hisse fiyatları kapalı gelir**, çünkü geldikleri siteler (Yahoo Finance, CNBC) koşullarında programla okumayı kısıtlıyor.
@@ -222,6 +235,9 @@ Hiçbir yapay zekâ servisi çağrılmaz, sayıları bir dil modeli üretmez. �
 
 **Telefonda kullanabilir miyim?**
 Deneme telefon tarayıcısında açılır. Programın kendisi bilgisayar ister; `--lan` ile başlatırsan ev ağındaki cihazlar bir anahtarla bağlanır.
+
+**Kendi sunucumda barındırabilir miyim?**
+Evet, Docker ile: [Docker rehberi](docs/docker.md). Her zaman bağlantı anahtarı ister. Bir kopya bir kişi içindir, çünkü anahtarı bilen herkes aynı portföyü görür. Herkese açma: fiyat kaynaklarının çoğu yalnız kişisel kullanıma izin veriyor.
 
 **Güncelleyince portföyüm silinir mi?**
 `data` klasörünü korursan hayır: [Veri nerede](#veri-nerede).
